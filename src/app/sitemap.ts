@@ -29,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: path === "subscriptions/" ? 0.9 : 0.7,
     })),
+    { url: `${PAGE_URL}/privacy/` },
+    { url: `${PAGE_URL}/privacy/ios/` },
     {
       url: `${PAGE_URL}/compare/`,
       lastModified: CONTENT_UPDATED,
