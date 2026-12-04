@@ -230,6 +230,14 @@ export function Footer({ home = "" }: { home?: string }) {
             © 2026 Vstorm Sp. z o.o. AgenticOS is open source under Apache-2.0.
           </p>
           <p>
+            <a href={asset("/privacy/")} className="hover:text-white">
+              Privacy Policy
+            </a>
+            <span className="px-2">·</span>
+            <a href={asset("/privacy/ios/")} className="hover:text-white">
+              iOS Privacy Policy
+            </a>
+            <span className="px-2">·</span>
             <a
               href={links.licence}
               target="_blank"
