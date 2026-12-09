@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowDownToLine, ArrowRight, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
@@ -118,13 +118,23 @@ export function Nav({ home = "", solid: alwaysSolid = false }: { home?: string; 
 
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
-            <GithubStars tone={light ? "light" : "dark"} />
+            <GithubStars tone={light ? "light" : "dark"} compact />
           </div>
+          <a
+            href={`${home}#desktop-install`}
+            title="Download the desktop app"
+            className={`hidden h-9 shrink-0 items-center gap-1.5 rounded-full border px-4 text-[14px] font-medium transition-colors sm:inline-flex ${
+              light ? "border-white/40 text-white hover:bg-white/10" : "border-ink/15 text-ink hover:bg-ink/[0.05]"
+            }`}
+          >
+            <ArrowDownToLine className="size-4" aria-hidden />
+            Download
+          </a>
           <a
             href={vstorm.contact}
             target="_blank"
             rel="noreferrer"
-            className={`shine hidden h-9 items-center gap-1.5 rounded-full px-4 text-[14px] font-medium transition-colors sm:inline-flex ${
+            className={`shine hidden h-9 shrink-0 items-center whitespace-nowrap gap-1.5 rounded-full px-4 text-[14px] font-medium transition-colors sm:inline-flex ${
               light ? "bg-white text-ink hover:bg-blob" : "bg-ink text-white hover:bg-violet"
             }`}
           >
@@ -172,8 +182,16 @@ export function Nav({ home = "", solid: alwaysSolid = false }: { home?: string; 
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 flex items-center gap-2">
+              <div className="mt-5 flex flex-wrap items-center gap-2">
                 <GithubStars tone="dark" />
+                <a
+                  href={`${home}#desktop-install`}
+                  onClick={() => setOpen(false)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-4 text-[14px] font-medium text-ink"
+                >
+                  <ArrowDownToLine className="size-4" aria-hidden />
+                  Download the app
+                </a>
                 <a
                   href={vstorm.contact}
                   target="_blank"

@@ -1,10 +1,10 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { ArrowDownToLine, ArrowUpRight, Check } from "lucide-react";
 import { ServiceIcon, type LogoName } from "@/components/brand-icon";
 import { CopyButton } from "@/components/copy-button";
-import { links, RELEASE, REPO } from "@/content";
+import { links, REPO } from "@/content";
 
 const systems = [
   { id: "mac", name: "macOS", icon: "apple" },
@@ -15,23 +15,29 @@ type System = (typeof systems)[number]["id"];
 const brewCommand = "brew install --cask vstorm-co/agenticos/agenticos";
 const packages: Record<System, ReadonlyArray<{ name: string; detail: string; file: string }>> = {
   mac: [
-    { name: "Mac · Apple silicon", detail: "M-series chips · DMG", file: `AgenticOS_${RELEASE}_aarch64.dmg` },
-    { name: "Mac · Intel", detail: "Intel processor · DMG", file: `AgenticOS_${RELEASE}_x64.dmg` },
+    { name: "Mac · Apple silicon", detail: "M-series chips · DMG", file: "AgenticOS_aarch64.dmg" },
+    { name: "Mac · Intel", detail: "Intel processor · DMG", file: "AgenticOS_x64.dmg" },
   ],
   windows: [
-    { name: "Windows installer", detail: "64-bit · EXE · recommended", file: `AgenticOS_${RELEASE}_x64-setup.exe` },
-    { name: "Windows · IT deployment", detail: "64-bit · MSI package", file: `AgenticOS_${RELEASE}_x64_en-US.msi` },
+    { name: "Windows installer", detail: "64-bit · EXE · recommended", file: "AgenticOS_x64-setup.exe" },
+    { name: "Windows · IT deployment", detail: "64-bit · MSI package", file: "AgenticOS_x64_en-US.msi" },
   ],
   linux: [
-    { name: "Ubuntu / Debian", detail: "64-bit Intel / AMD · DEB", file: `AgenticOS_${RELEASE}_amd64.deb` },
-    { name: "Fedora / RHEL", detail: "64-bit Intel / AMD · RPM", file: `AgenticOS-${RELEASE}-1.x86_64.rpm` },
-    { name: "Other distributions", detail: "64-bit Intel / AMD · AppImage", file: `AgenticOS_${RELEASE}_amd64.AppImage` },
+    { name: "Ubuntu / Debian", detail: "64-bit Intel / AMD · DEB", file: "AgenticOS_amd64.deb" },
+    { name: "Fedora / RHEL", detail: "64-bit Intel / AMD · RPM", file: "AgenticOS.x86_64.rpm" },
+    { name: "Other distributions", detail: "64-bit Intel / AMD · AppImage", file: "AgenticOS_amd64.AppImage" },
   ],
 };
 
 export function DesktopInstall() {
   const [system, setSystem] = useState<System>("mac");
   const instance = useId();
+  // The page is prerendered with macOS selected; the visitor's own system is known only in the browser.
+  useEffect(() => {
+    const agent = navigator.userAgent;
+    if (/Windows/i.test(agent)) setSystem("windows");
+    else if (/Linux/i.test(agent) && !/Android/i.test(agent)) setSystem("linux");
+  }, []);
   return (
     <article id="desktop-install" className="install-panel install-desktop">
       <p className="install-kicker">02 / On your computer</p>
@@ -58,7 +64,7 @@ export function DesktopInstall() {
       <div id={`${instance}-panel`} role="tabpanel" aria-labelledby={`${instance}-${system}`} className="install-os-panel">
         <div className="install-downloads">
           {packages[system].map(({ name, detail, file }) => (
-            <a key={file} href={`${REPO}/releases/download/v${RELEASE}/${file}`} className="install-download">
+            <a key={file} href={`${REPO}/releases/latest/download/${file}`} className="install-download">
               <span><strong>{name}</strong><small>{detail}</small></span><ArrowDownToLine size={18} aria-hidden />
             </a>
           ))}
@@ -66,13 +72,13 @@ export function DesktopInstall() {
         {system === "mac" && <>
           <p className="install-os-tip">Which Mac? Apple menu → About This Mac. Look for an Apple M-series chip or an Intel processor.</p>
           <div className="install-brew"><span className="install-kicker">Or use Homebrew</span><div><code>{brewCommand}</code><CopyButton text={brewCommand} label="Copy Homebrew installation command" tone="light" /></div></div>
-          <details className="install-note"><summary>Opening the app on macOS</summary><p>Drag the app from the DMG into Applications. Builds are not yet Apple-notarized; macOS may ask you to allow opening in Privacy &amp; Security. The Homebrew cask clears this app’s download quarantine flag. <a href={links.desktop}>Read the Mac installation guide.</a></p></details>
+          <details className="install-note"><summary>Opening the app on macOS</summary><p>Drag the app from the DMG into Applications. Releases are signed with Vstorm’s Developer ID and notarized by Apple, so macOS opens them without a warning. <a href={links.desktop}>Read the Mac installation guide.</a></p></details>
         </>}
         {system === "windows" && <p className="install-os-tip">Open the EXE and follow the installer. Use MSI when your IT team manages software installations.</p>}
         {system === "linux" && <p className="install-os-tip">Open DEB or RPM in your software installer. For AppImage, allow execution in the file’s properties, then open it.</p>}
       </div>
       <p className="install-footnote"><Check size={14} aria-hidden /> No coding tools or Docker needed to connect to an existing server.</p>
-      <a href={links.downloads} className="install-text-link">All release files · v{RELEASE}<ArrowUpRight size={14} aria-hidden /></a>
+      <a href={links.downloads} className="install-text-link">All release files<ArrowUpRight size={14} aria-hidden /></a>
     </article>
   );
 }
