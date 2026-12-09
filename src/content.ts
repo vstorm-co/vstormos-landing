@@ -41,6 +41,7 @@ export const links = {
   voice: `${DOCS}/voice/`,
   desktop: `${DOCS}/desktop/`,
   mobile: `${DOCS}/mobile/`,
+  appStore: "https://apps.apple.com/app/agenticos-by-vstorm/id6841941462",
   deploy: `${DOCS}/deploy/`,
   downloads: `${REPO}/releases/latest`,
   securityPolicy: `${REPO}/blob/main/SECURITY.md`,
@@ -514,7 +515,7 @@ export const faq = [
   },
   {
     q: "Can I use AgenticOS on iPhone or Android?",
-    a: "Yes, through your deployment's mobile browser console, which can be added to the home screen. Native iOS and Android source is also included, with platform features such as biometrics, widgets and native notifications, but it currently requires a development build and your own signing where needed. There are no public App Store, Google Play, TestFlight or supported native release downloads yet.",
+    a: "Yes. The iPhone app is on the App Store: sign in to your company's deployment and keep chats, approvals and notifications with you, with biometrics, widgets and native notifications. On Android, use the deployment's mobile browser console, which can be added to the home screen; the native Android app is not on Google Play yet.",
   },
   {
     q: "Is AgenticOS free for commercial use?",
