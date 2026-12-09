@@ -12,7 +12,8 @@ import { STARS_AT_BUILD } from "@/lib/contributors.generated";
  * from GitHub once in the browser. If GitHub refuses (rate limit) the build's
  * figure stays, which is the last real number rather than a guess.
  */
-export function GithubStars({ tone, size = "md" }: { tone: "light" | "dark"; size?: "md" | "lg" }) {
+/** `compact` drops the word "GitHub" beside the full nav link row, where the bar runs out of room. */
+export function GithubStars({ tone, size = "md", compact = false }: { tone: "light" | "dark"; size?: "md" | "lg"; compact?: boolean }) {
   const [stars, setStars] = useState<number>(STARS_AT_BUILD);
 
   useEffect(() => {
@@ -45,7 +46,7 @@ export function GithubStars({ tone, size = "md" }: { tone: "light" | "dark"; siz
     >
       <span className={`inline-flex items-center gap-2 pl-3.5 pr-3 transition-colors ${light ? "group-hover:bg-white/10" : "group-hover:bg-ink/[0.04]"}`}>
         <BrandIcon name="github" mono className="size-4" />
-        GitHub
+        <span className={compact ? "xl:max-2xl:hidden" : undefined}>GitHub</span>
       </span>
       <span
         className={`inline-flex items-center gap-1.5 border-l pl-2.5 pr-3.5 tabular-nums ${

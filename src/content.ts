@@ -510,7 +510,7 @@ export const setups = [
 export const faq = [
   {
     q: "Does AgenticOS have a desktop app?",
-    a: "Yes. GitHub releases provide installers for macOS, Windows and Linux. Connect the app to your organization's HTTPS deployment or create a local Docker instance. Desktop adds Quick Ask, approved local files and computer access, and local Claude Code or Codex. macOS builds are not Apple-notarized; the installation guide explains the available installation methods.",
+    a: "Yes. GitHub releases provide installers for macOS, Windows and Linux. Connect the app to your organization's HTTPS deployment or create a local Docker instance. Desktop adds Quick Ask, approved local files and computer access, and local Claude Code or Codex. macOS builds are signed with Vstorm's Developer ID and notarized by Apple.",
   },
   {
     q: "Can I use AgenticOS on iPhone or Android?",
