@@ -583,52 +583,6 @@ export const faq = [
   },
 ] as const;
 
-/** The demo organization's agents, as the screenshots show them: names, colours and what each one does there. */
-export const teammates = [
-  {
-    name: "Chief of Staff",
-    color: "#d8c84a",
-    job: "Hands parts of a task to colleagues and writes up the brief.",
-    ask: "Before tomorrow’s board call: ask Support Desk about the refund rule and Sales Researcher about Neno, then give me two bullets.",
-    tools: ["Subagents", "Planning"],
-  },
-  {
-    name: "Support Desk",
-    color: "#f2b8c6",
-    job: "Answers from the support handbook and says which page it used.",
-    ask: "Who has to approve a $520 refund on day 3 under our handbook?",
-    tools: ["Knowledge search", "Slack"],
-  },
-  {
-    name: "Sales Researcher",
-    color: "#f5cdb6",
-    job: "Opens sites in a real browser and reports what it found.",
-    ask: "What is the latest news about our competitor Neno?",
-    tools: ["Web browser", "Web search"],
-  },
-  {
-    name: "Finance Analyst",
-    color: "#1fb58f",
-    job: "Turns a spreadsheet into a chart and publishes the board dashboard.",
-    ask: "Chart our 2026 MRR by plan from this file and tell me what stands out.",
-    tools: ["Sandbox", "Charts", "Apps"],
-  },
-  {
-    name: "Architect",
-    color: "#4f7cf7",
-    job: "Drafts a new agent from your description, for a person to approve.",
-    ask: "Build me an agent that writes the weekly sales report.",
-    tools: ["Ask the user", "Approvals"],
-  },
-  {
-    name: "Onboarding Buddy",
-    color: "#a99cf2",
-    job: "Walks a new hire through the handbook and the first week.",
-    ask: "Hi! I just joined the Finance team. What should I read first?",
-    tools: ["Context", "Knowledge search"],
-  },
-] as const;
-
 /** Vstorm's offer around AgenticOS, in the words vstorm.co/agenticos uses. */
 export const vstorm = {
   site: "https://vstorm.co",
@@ -899,3 +853,160 @@ export const useCases = [
     ],
   },
 ] as const;
+
+export type ExplorerId =
+  | "agents"
+  | "chats"
+  | "projects"
+  | "memory"
+  | "computer"
+  | "tables"
+  | "workflows"
+  | "knowledge"
+  | "control"
+  | "triggers";
+
+export interface ExplorerTab {
+  id: ExplorerId;
+  tab: string;
+  title: string;
+  body: string;
+  points: readonly [string, string, string];
+  href: string;
+  /** Landing photograph behind the drawn window, from `public/images`. */
+  photo: string;
+}
+
+/** The capability explorer: one tab per part of the product, each with a drawn window over a landing photograph. */
+export const explorer: readonly ExplorerTab[] = [
+  {
+    id: "agents",
+    tab: "Agents",
+    title: "Build an agent in the browser, no code.",
+    body: "Give it instructions, a model and the capabilities it may use, then publish. Every published version is kept, and the spec exports as YAML into your own git repository.",
+    points: [
+      "Switch capabilities on one at a time: knowledge, memory, browser, sandbox",
+      "Set a budget and which tools wait for a person",
+      "Publish once, answer in chat, Slack, Teams, WhatsApp or the API",
+    ],
+    href: `${DOCS}/first-agent/`,
+    photo: "/images/hero-bg-1600.webp",
+  },
+  {
+    id: "chats",
+    tab: "Multiplayer chats",
+    title: "People and agents in the same chat.",
+    body: "Invite colleagues into a project chat and type @ to bring in more agents. Everyone sees who is typing, replies quote the message they answer, and each agent reads every turn under the name of the person who wrote it.",
+    points: [
+      "Several people and several agents in one thread",
+      "Each agent answers with its own model, tools and memory",
+      "The sidebar shows which agent is working or waiting on you",
+    ],
+    href: `${DOCS}/projects/`,
+    photo: "/images/meadow-bg-1600.webp",
+  },
+  {
+    id: "projects",
+    tab: "Projects",
+    title: "A home for ongoing work.",
+    body: "A project holds files and instructions that every chat in it shares, whichever agent answers. Upload a brief once and next week’s chat works on the same copy. A file an agent writes in one chat is there in the next.",
+    points: [
+      "Shared files, shared instructions, a default agent",
+      "A task table for the project, with automatic tracking",
+      "Members read and continue each other’s chats",
+    ],
+    href: `${DOCS}/projects/`,
+    photo: "/images/storm-1600.webp",
+  },
+  {
+    id: "memory",
+    tab: "Memory",
+    title: "Agents that remember, and show you what.",
+    body: "An agent keeps notes across conversations and records facts, preferences and decisions as plain sentences, each with its source. You can read them, correct them and make it forget.",
+    points: [
+      "Facts, preferences and decisions with where they came from",
+      "Search past conversations and read back what was said",
+      "Private to you, or shared with the team, by access rule",
+    ],
+    href: `${DOCS}/reference/capabilities/#memory-files`,
+    photo: "/images/night-1600.webp",
+  },
+  {
+    id: "computer",
+    tab: "Browser and computer use",
+    title: "Agents that click, type and operate apps.",
+    body: "An agent drives a real browser through sites that need clicking, in a panel beside the chat. With the desktop app it can also use your computer’s screen, mouse and keyboard, on a device you paired and with your operating system’s consent.",
+    points: [
+      "Fill forms, filter, sign in and move across pages",
+      "Operate any desktop application, not only web pages",
+      "Require approval for each batch of actions, against a screenshot",
+    ],
+    href: `${DOCS}/reference/capabilities/#browser-automation`,
+    photo: "/images/cta-1400.webp",
+  },
+  {
+    id: "tables",
+    tab: "Tables",
+    title: "Typed tables your agents and workflows share.",
+    body: "Keep orders to reconcile, leads to follow up or files to process in tables. People edit them in the console, agents read and write them through tools, and workflows and the API use the same records.",
+    points: [
+      "Typed columns, select options, defaults and views",
+      "Every record shows who created and changed it",
+      "Import and export CSV, or open a record as a document",
+    ],
+    href: `${DOCS}/virtual-tables/`,
+    photo: "/images/hero-bg-1600.webp",
+  },
+  {
+    id: "workflows",
+    tab: "Workflows",
+    title: "Jobs that take more than one step.",
+    body: "Build a sequence on a canvas: read a record, call an agent, branch on what it says, loop over a list, wait for a person. Publish it as a version, like an agent, and start it on a schedule or an event.",
+    points: [
+      "Drag steps in and wire one step’s output into the next",
+      "Approval steps that tell the person where they chose to hear it",
+      "A failed test run continues from the step that failed",
+    ],
+    href: `${DOCS}/workflows/`,
+    photo: "/images/meadow-bg-1600.webp",
+  },
+  {
+    id: "knowledge",
+    tab: "Knowledge",
+    title: "Answers from your own documents.",
+    body: "Upload documents or sync a Google Drive folder or an S3 bucket. AgenticOS parses, chunks and embeds them into your own Postgres, and agents answer with citations. Before a PDF is indexed you can see each page beside the text the agent will read.",
+    points: [
+      "Choose the PDF parser, chunking and OCR per collection",
+      "Scans can go through a vision model you choose",
+      "Embeddings stay in your database, separated per organization",
+    ],
+    href: `${DOCS}/file-processing/`,
+    photo: "/images/storm-1600.webp",
+  },
+  {
+    id: "control",
+    tab: "Approvals and budgets",
+    title: "A person decides where it matters.",
+    body: "Choose which tools wait for a person before they run: per capability, per tool, per MCP server. Budgets are checked before each model request, so a run stops at its limit instead of being counted afterwards.",
+    points: [
+      "Approve from the console, your phone or a chat app",
+      "An approval is decided once, never twice",
+      "Alerts at the spending thresholds you set, per agent",
+    ],
+    href: `${DOCS}/governance/`,
+    photo: "/images/night-1600.webp",
+  },
+  {
+    id: "triggers",
+    tab: "Triggers and schedules",
+    title: "Agents that run without anyone typing.",
+    body: "Schedule a run, or fire one when something happens: a GitHub issue, a HubSpot or Zendesk event, new mail in Gmail or Outlook, a file in Drive or OneDrive, a calendar event. Same agent, same budget, same record.",
+    points: [
+      "Weekly reports, digests and checks on a schedule",
+      "Pushed events by webhook, or polled from connected accounts",
+      "Results posted to the chat or channel your team reads",
+    ],
+    href: `${DOCS}/triggers/`,
+    photo: "/images/cta-1400.webp",
+  },
+];

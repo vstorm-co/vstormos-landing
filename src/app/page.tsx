@@ -15,10 +15,9 @@ import { Spotlights } from "@/components/spotlights";
 import { FloatingCta } from "@/components/floating-cta";
 import { Statement } from "@/components/statement";
 import { Subscriptions } from "@/components/subscriptions";
-import { Teammates } from "@/components/teammates";
+import { Explorer } from "@/components/explorer";
 import { Together } from "@/components/together";
 import { Coding } from "@/components/coding";
-import { Soon } from "@/components/soon";
 import { UseCases } from "@/components/use-cases";
 import { Pricing } from "@/components/pricing";
 import { News } from "@/components/news";
@@ -49,13 +48,12 @@ export default function Home() {
         <News />
         <Subscriptions />
         <Statement />
-        <Teammates />
+        <Explorer />
         <Together />
         <Coding />
         <HowItWorks />
         <Capabilities />
         <Integrations />
-        <Soon />
         <Control />
         <Ownership />
         <UseCases />

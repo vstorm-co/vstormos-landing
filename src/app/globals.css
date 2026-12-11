@@ -580,3 +580,26 @@ details > summary::-webkit-details-marker {
 .install-mobile strong { color: var(--color-ink); }
 .install-mobile > a { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 640px) { .install-mobile { flex-wrap: wrap; padding-inline: 4px; } .install-mobile p { flex-basis: calc(100% - 64px); } .install-mobile > a { margin-inline-start: 62px; } }
+
+/* Capability explorer (components/explorer.tsx): the tab's progress bar and the drawn windows' small motions. */
+@keyframes explorer-progress { from { width: 0; } to { width: 100%; } }
+.explorer-progress { animation: explorer-progress linear forwards; }
+@keyframes explorer-dot { 0%, 60%, 100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-2px); } }
+.explorer-dots i { display: block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: explorer-dot 1.2s infinite; }
+.explorer-dots i:nth-child(2) { animation-delay: .15s; }
+.explorer-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes explorer-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(91, 91, 214, .45); } 70% { box-shadow: 0 0 0 6px rgba(91, 91, 214, 0); } }
+.explorer-pulse { animation: explorer-pulse 1.6s infinite; }
+@keyframes explorer-cursor { 0%, 15% { left: 70%; top: 80%; } 45%, 70% { left: 88%; top: 52px; } 100% { left: 70%; top: 80%; } }
+.explorer-cursor { animation: explorer-cursor 4.5s ease-in-out infinite; }
+@keyframes explorer-dash { to { stroke-dashoffset: -20; } }
+.explorer-wire path { stroke-dasharray: 5 5; animation: explorer-dash 1s linear infinite; }
+@keyframes explorer-wait { 0%, 100% { box-shadow: 0 0 0 0 rgba(229, 165, 10, .35); } 60% { box-shadow: 0 0 0 7px rgba(229, 165, 10, 0); } }
+.explorer-wait { animation: explorer-wait 2s infinite; }
+@keyframes explorer-new { from { background: #f4f3ff; } to { background: transparent; } }
+.explorer-new td { animation: explorer-new 2.4s .6s ease-out both; }
+@keyframes explorer-meter { from { width: 0; } }
+.explorer-meter { animation: explorer-meter 1.2s .2s cubic-bezier(.22, 1, .36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .explorer-progress, .explorer-dots i, .explorer-pulse, .explorer-cursor, .explorer-wire path, .explorer-wait, .explorer-new td, .explorer-meter { animation: none; }
+}
