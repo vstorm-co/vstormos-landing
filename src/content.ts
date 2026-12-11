@@ -245,7 +245,7 @@ export const capabilityGroups = [
   {
     art: "sandbox",
     title: "Files, code and output",
-    body: "Its own computer with files and a shell, Claude Code, Codex or another installed coding agent for software work, and drawings and pages people can open.",
+    body: "Its own computer with files and a shell, a coding agent for software work, and pages people can open.",
     names: [
       "Calculations",
       "Sandbox",
@@ -294,7 +294,7 @@ export const capabilityGroups = [
   {
     art: "channel_tools",
     title: "Channels and calls",
-    body: "Agents answer in Slack, Teams, WhatsApp, Google Chat, Discord, Telegram, Mattermost, Matrix, SMS, email and iMessage, and can call an opted-in person on the phone. Channel tools and account linking depend on the integration.",
+    body: "Agents answer in Slack, Teams, WhatsApp, email and seven more channels, and can call an opted-in person on the phone.",
     names: ["Telephone calls"],
   },
 ] as const;
@@ -457,7 +457,7 @@ export const subscriptionRoutes: readonly {
   {
     id: "sign-in",
     title: "Sign in from the console",
-    body: "Connect a personal account under Settings, or straight from the model picker. The person's agents then run on that plan, with no API key.",
+    body: "Connect a personal account in Settings or the model picker. That person’s agents then run on it.",
     plans: [
       { name: "Claude (Pro, Max)", logo: "claude" },
       { name: "ChatGPT (Codex)", logo: "openai" },
@@ -485,7 +485,7 @@ export const subscriptionRoutes: readonly {
   {
     id: "desktop",
     title: "Hand work to your coding agent",
-    body: "In the desktop app, a chat can pass software work to the coding agent you already use, with its own sign-in, in a folder you approve.",
+    body: "A chat in the desktop app passes software work to your coding agent, in a folder you approve.",
     plans: [
       { name: "Claude Code", logo: "claudecode" },
       { name: "Codex", logo: "codex" },
@@ -505,21 +505,21 @@ export const subscriptionRoutes: readonly {
 /** What sits beside personal plans, so the subscription angle never stands alone. */
 export const companyModels = {
   title: "For the whole company",
-  body: "Shared agents, schedules, workflows and your website run on company keys from 40+ providers, your Azure, Bedrock or Vertex contract, or open models through Ollama and vLLM on your own hardware.",
+  body: "Shared agents, schedules and workflows run on keys from 40+ providers, your Azure, Bedrock or Vertex contract, or open models on your hardware.",
 } as const;
 
 export const subscriptionTerms =
-  "A subscription stays personal: a chat uses the signed-in person’s accounts and nobody else’s. Schedules, workflows, API calls and website visitors have no person behind them, so they run on company keys or your own models. Providers set their own terms for using a plan outside their apps; check them before relying on one.";
+  "A subscription stays personal: only the signed-in person’s chats use it. Schedules, workflows and the API run on company keys or your own models. Check each provider’s terms for using a plan outside its apps.";
 
 export const setups = [
   {
     title: "Self-hosted, with hosted models",
-    body: "AgenticOS, documents, vectors and logs run on your servers. Models come from a provider under your own contract and keys, including Azure, Bedrock and Vertex.",
+    body: "AgenticOS, documents and logs on your servers; models under your own contract, including Azure, Bedrock and Vertex.",
     tags: ["Your servers", "Your contract", "Your keys"],
   },
   {
     title: "Fully local",
-    body: "The same layer with open models through Ollama or vLLM on your hardware, local embeddings and local document parsers. Your prompts and documents stay on your network, and you can switch off the only outbound report.",
+    body: "Open models through Ollama or vLLM, local embeddings and parsers. Prompts and documents stay on your network.",
     tags: ["Ollama", "vLLM", "Local parsers"],
   },
 ] as const;
@@ -883,7 +883,7 @@ export const explorer: readonly ExplorerTab[] = [
     id: "agents",
     tab: "Agents",
     title: "Build an agent in the browser, no code.",
-    body: "Give it instructions, a model and the capabilities it may use, then publish. Every published version is kept, and the spec exports as YAML into your own git repository.",
+    body: "Give it instructions, a model and capabilities, then publish. Every version is kept and exports as YAML to your git.",
     points: [
       "Switch capabilities on one at a time: knowledge, memory, browser, sandbox",
       "Set a budget and which tools wait for a person",
@@ -896,7 +896,7 @@ export const explorer: readonly ExplorerTab[] = [
     id: "chats",
     tab: "Multiplayer chats",
     title: "People and agents in the same chat.",
-    body: "Invite colleagues into a project chat and type @ to bring in more agents. Everyone sees who is typing, replies quote the message they answer, and each agent reads every turn under the name of the person who wrote it.",
+    body: "Invite colleagues and type @ to bring in agents. Each agent knows who wrote every message.",
     points: [
       "Several people and several agents in one thread",
       "Each agent answers with its own model, tools and memory",
@@ -909,7 +909,7 @@ export const explorer: readonly ExplorerTab[] = [
     id: "projects",
     tab: "Projects",
     title: "A home for ongoing work.",
-    body: "A project holds files and instructions that every chat in it shares, whichever agent answers. Upload a brief once and next week’s chat works on the same copy. A file an agent writes in one chat is there in the next.",
+    body: "Files and instructions every chat in the project shares, whichever agent answers.",
     points: [
       "Shared files, shared instructions, a default agent",
       "A task table for the project, with automatic tracking",
@@ -922,7 +922,7 @@ export const explorer: readonly ExplorerTab[] = [
     id: "memory",
     tab: "Memory",
     title: "Agents that remember, and show you what.",
-    body: "An agent keeps notes across conversations and records facts, preferences and decisions as plain sentences, each with its source. You can read them, correct them and make it forget.",
+    body: "Facts, preferences and decisions as plain sentences with their source. Read them, correct them, make it forget.",
     points: [
       "Facts, preferences and decisions with where they came from",
       "Search past conversations and read back what was said",
@@ -935,7 +935,7 @@ export const explorer: readonly ExplorerTab[] = [
     id: "computer",
     tab: "Browser and computer use",
     title: "Agents that click, type and operate apps.",
-    body: "An agent drives a real browser through sites that need clicking, in a panel beside the chat. With the desktop app it can also use your computer’s screen, mouse and keyboard, on a device you paired and with your operating system’s consent.",
+    body: "An agent clicks through websites in a real browser, and with the desktop app it can use your computer too.",
     points: [
       "Fill forms, filter, sign in and move across pages",
       "Operate any desktop application, not only web pages",
@@ -948,7 +948,7 @@ export const explorer: readonly ExplorerTab[] = [
     id: "tables",
     tab: "Tables",
     title: "Typed tables your agents and workflows share.",
-    body: "Keep orders to reconcile, leads to follow up or files to process in tables. People edit them in the console, agents read and write them through tools, and workflows and the API use the same records.",
+    body: "Orders, leads or files to process, in tables that people, agents, workflows and the API all use.",
     points: [
       "Typed columns, select options, defaults and views",
       "Every record shows who created and changed it",
@@ -961,7 +961,7 @@ export const explorer: readonly ExplorerTab[] = [
     id: "workflows",
     tab: "Workflows",
     title: "Jobs that take more than one step.",
-    body: "Build a sequence on a canvas: read a record, call an agent, branch on what it says, loop over a list, wait for a person. Publish it as a version, like an agent, and start it on a schedule or an event.",
+    body: "Steps on a canvas: call an agent, branch, loop, wait for a person. Start it on a schedule or an event.",
     points: [
       "Drag steps in and wire one step’s output into the next",
       "Approval steps that tell the person where they chose to hear it",
@@ -974,7 +974,7 @@ export const explorer: readonly ExplorerTab[] = [
     id: "knowledge",
     tab: "Knowledge",
     title: "Answers from your own documents.",
-    body: "Upload documents or sync a Google Drive folder or an S3 bucket. AgenticOS parses, chunks and embeds them into your own Postgres, and agents answer with citations. Before a PDF is indexed you can see each page beside the text the agent will read.",
+    body: "Upload files or sync Drive and S3. Agents answer with citations, and the vectors stay in your Postgres.",
     points: [
       "Choose the PDF parser, chunking and OCR per collection",
       "Scans can go through a vision model you choose",
@@ -987,7 +987,7 @@ export const explorer: readonly ExplorerTab[] = [
     id: "control",
     tab: "Approvals and budgets",
     title: "A person decides where it matters.",
-    body: "Choose which tools wait for a person before they run: per capability, per tool, per MCP server. Budgets are checked before each model request, so a run stops at its limit instead of being counted afterwards.",
+    body: "Pick which tools wait for a person. Budgets are checked before each model request, so a run stops at its limit.",
     points: [
       "Approve from the console, your phone or a chat app",
       "An approval is decided once, never twice",
@@ -1000,7 +1000,7 @@ export const explorer: readonly ExplorerTab[] = [
     id: "triggers",
     tab: "Triggers and schedules",
     title: "Agents that run without anyone typing.",
-    body: "Schedule a run, or fire one when something happens: a GitHub issue, a HubSpot or Zendesk event, new mail in Gmail or Outlook, a file in Drive or OneDrive, a calendar event. Same agent, same budget, same record.",
+    body: "Run on a schedule, or when something happens: a GitHub issue, new mail, a file in Drive.",
     points: [
       "Weekly reports, digests and checks on a schedule",
       "Pushed events by webhook, or polled from connected accounts",

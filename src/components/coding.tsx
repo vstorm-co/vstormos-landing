@@ -244,7 +244,7 @@ export function Coding() {
           eyebrow="New · Coding agents"
           title="Claude Code and Codex,"
           muted="on your team."
-          body="Any agent can hand software work to Claude Code or Codex in its sandbox. In the desktop app, choose your own computer and the coding agent you already use, from OpenCode and Cursor to Gemini through Antigravity, each with its own sign-in, in a folder you approve and with a native confirmation before it starts."
+          body="Any agent can hand software work to Claude Code or Codex in its sandbox, or to the coding agent on your own computer, in a folder you approve."
         />
         <Reveal
           delay={0.1}
@@ -253,14 +253,14 @@ export function Coding() {
           <Card
             className="lg:row-span-2"
             title="Hand the code to the right colleague"
-            body="A request in Slack reaches the Tech Lead agent, the fix goes to Claude Code in the sandbox, and the diff comes back to the thread. Nobody copies a ticket between five tools."
+            body="A request in Slack reaches the Tech Lead agent, Claude Code makes the fix and the diff comes back to the thread."
           >
             <HandOff />
           </Card>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             <Card
               title="Your coding agent, your sign-in"
-              body="Claude Code, Codex, OpenCode, Cursor, Cline, Kimi Code, Qwen, Devin, Mistral Vibe and Grok Build run on your computer from the desktop app, on the plan each one is signed in to."
+              body="Claude Code, Codex, Cursor and seven more run from the desktop app, each on the plan it is signed in to."
             >
               <LocalAgents />
             </Card>

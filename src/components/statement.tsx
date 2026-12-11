@@ -27,9 +27,8 @@ export function Statement() {
                 </span>
               ))}
             </span>{" "}
-            that work with files, run code, browse the web and use your company’s tools and knowledge,
-            under company sign-in, budgets, approvals and an audit log. Built in a browser, shared with
-            colleagues, run on servers you own, on any model or the plans your people already pay for.
+            with your company’s tools and knowledge, under company sign-in, budgets, approvals and an
+            audit log, on servers you own.
           </p>
         </Reveal>
 

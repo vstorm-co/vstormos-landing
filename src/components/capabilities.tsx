@@ -42,7 +42,7 @@ export function Capabilities() {
           eyebrow="What ships today"
           title="39 built-in capabilities,"
           muted="switched on per agent."
-          body="Each one is a card in the agent’s toolbox: switch it on, set it up, test it in the chat beside it. Plus any tool from a connected MCP server, and capabilities your engineers add in typed Python."
+          body="Switch each one on per agent and test it in the chat beside it. Plus any MCP tool, and capabilities your engineers write in Python."
         />
 
         <div className="rail sm:grid mt-14 gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -481,7 +481,7 @@ export function Together() {
           eyebrow="New · Projects"
           title="Your team and your agents,"
           muted="in one live room."
-          body="A project gives everyone the same files, instructions and a shared computer for the agents. Invite your colleagues and work the way a team works: see who is here, watch an agent's answer as it is written, reply to anyone and bring any tool in with an @."
+          body="People and agents share one project: the same files, instructions and computer. See who is here, reply to anyone and bring in an agent with @."
         />
 
         <Reveal
