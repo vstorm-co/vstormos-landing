@@ -24,7 +24,7 @@ export function News() {
             All release notes <ArrowUpRight aria-hidden className="size-3.5" />
           </a>
         </Reveal>
-        <ul className="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 lg:grid-cols-6">
+        <ul className="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
           {whatsNew.map((item, index) => {
             const Icon = ICONS[index] ?? Bell;
             return (

@@ -235,7 +235,8 @@ export function Hero() {
                 className="inline-flex h-9 items-center gap-2 rounded-full bg-white/10 px-3.5 text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-white/[0.16]"
               >
                 <Award aria-hidden className="size-4 text-blob" strokeWidth={1.8} />
-                AAIF Open Agentic AI Innovation Award 2026
+                <span className="sm:hidden">AAIF Innovation Award 2026</span>
+                <span className="hidden sm:inline">AAIF Open Agentic AI Innovation Award 2026</span>
                 <ArrowUpRight aria-hidden className="size-3.5 opacity-70" />
               </a>
             </li>
@@ -247,9 +248,12 @@ export function Hero() {
                 className="inline-flex h-9 items-center gap-2 rounded-full bg-white/10 px-3.5 text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-white/[0.16]"
               >
                 <ServiceIcon name="ycombinator" className="size-4 rounded-[3px]" />
-                <span>
-                  Multiplayer AI is on YC’s Fall 2026 RFS.{" "}
-                  <span className="text-white/70">It ships here, open source.</span>
+                <span className="whitespace-nowrap">
+                  <span className="sm:hidden">Multiplayer AI · YC Fall 2026 RFS</span>
+                  <span className="hidden sm:inline">
+                    Multiplayer AI is on YC’s Fall 2026 RFS.{" "}
+                    <span className="text-white/70">It ships here, open source.</span>
+                  </span>
                 </span>
               </a>
             </li>
@@ -468,24 +472,21 @@ export function Hero() {
               <a href={asset("/use-cases/ai-shopping-assistant/")} className="inline-flex items-center gap-1 rounded text-white underline decoration-white/40 underline-offset-4 hover:decoration-white focus-visible:outline-white">Explore this use case <ArrowRight className="size-3" /></a>
             </p>
         <p className="sr-only">Works with the AI subscriptions and models you already use:</p>
-        {/* Phones: one moving line instead of three wrapped ones over the screenshot. */}
+        <p
+          aria-hidden
+          className="mb-4 hidden text-center text-[13px] font-medium text-white/65 lg:block"
+        >
+          Works with the AI subscriptions and models you already use
+        </p>
+        {/* One moving line on every width: the list is longer than a laptop screen. */}
         <div
-          className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] lg:hidden"
+          className="mx-auto max-w-[1240px] overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]"
           aria-hidden
         >
-          <div className="flex w-max animate-[marquee_28s_linear_infinite] gap-8 pr-8">
-            <ModelList className="gap-8" />
-            <ModelList className="gap-8" />
+          <div className="flex w-max animate-[marquee_36s_linear_infinite] gap-9 pr-9 motion-reduce:animate-none">
+            <ModelList className="gap-9" />
+            <ModelList className="gap-9" />
           </div>
-        </div>
-        <div className="mx-auto hidden max-w-[1240px] items-center justify-between gap-8 px-8 lg:flex">
-          <p
-            aria-hidden
-            className="max-w-[22ch] text-[13.5px] font-medium leading-snug text-white/65"
-          >
-            Works with the AI subscriptions and models you already use
-          </p>
-          <ModelList className="gap-x-7 xl:gap-x-9" />
         </div>
       </motion.div>
     </section>
