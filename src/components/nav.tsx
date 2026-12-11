@@ -85,8 +85,8 @@ export function Nav({ home = "", solid: alwaysSolid = false }: { home?: string; 
       >
         Skip to content
       </a>
-      <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between px-5 md:h-[72px] md:px-8">
-        <a href={`${home}#top`} aria-label="AgenticOS home" onClick={() => setOpen(false)}>
+      <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-4 px-5 md:h-[72px] md:px-8">
+        <a href={`${home}#top`} aria-label="AgenticOS home" className="shrink-0" onClick={() => setOpen(false)}>
           <Logo tone={light ? "light" : "dark"} />
         </a>
 
@@ -100,7 +100,7 @@ export function Nav({ home = "", solid: alwaysSolid = false }: { home?: string; 
                   href={item.href.startsWith("#") ? `${home}${item.href}` : item.href}
                   aria-current={current ? "true" : undefined}
                   {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className={`relative rounded-full px-3.5 py-2 text-[14.5px] font-medium transition-colors ${
+                  className={`relative rounded-full px-3 py-2 text-[14.5px] 2xl:px-3.5 font-medium transition-colors ${
                     light
                       ? "text-white/80 hover:text-white"
                       : current

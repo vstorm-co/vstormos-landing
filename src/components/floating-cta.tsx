@@ -42,6 +42,7 @@ export function FloatingCta() {
       {shown ? (
         <motion.a
           href={vstorm.contact}
+          aria-label="Book a demo"
           target="_blank"
           rel="noreferrer"
           initial={{ opacity: 0, y: 16, scale: 0.96 }}
@@ -55,7 +56,9 @@ export function FloatingCta() {
               <img key={host.name} src={asset(host.photo)} alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-2 ring-ink" />
             ))}
           </span>
-          Book a demo
+          {/* Short on phones so the pill covers less of the column it floats over. */}
+          <span className="sm:hidden">Demo</span>
+          <span className="hidden sm:inline">Book a demo</span>
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </motion.a>
       ) : null}

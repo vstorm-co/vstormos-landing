@@ -225,7 +225,7 @@ export function Hero() {
           <motion.ul
             {...rise(0.64, 8)}
             aria-label="Recognition"
-            className="mt-6 flex max-w-[760px] flex-wrap items-center justify-center gap-2"
+            className="mt-6 flex max-w-[920px] flex-wrap items-center justify-center gap-2"
           >
             <li>
               <a
@@ -257,7 +257,8 @@ export function Hero() {
                 </span>
               </a>
             </li>
-            <li>
+            {/* The navigation carries the star count from the small breakpoint up. */}
+            <li className="sm:hidden">
               <GithubStars tone="light" />
             </li>
           </motion.ul>

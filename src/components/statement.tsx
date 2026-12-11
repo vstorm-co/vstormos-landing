@@ -42,7 +42,7 @@ export function Statement() {
                 </div>
                 <div className="flex flex-1 flex-col-reverse justify-end p-5 md:p-6">
                   <dt className="mt-1.5 text-pretty text-[13.5px] leading-snug text-muted md:text-[14.5px]">{figure.label}</dt>
-                  <dd className="display-tight text-[clamp(2.2rem,4vw,3.25rem)] font-medium text-ink">
+                  <dd className="display-tight text-[clamp(2.2rem,4vw,3.25rem)] font-medium text-ink lg:whitespace-nowrap lg:text-[clamp(2.2rem,3vw,3rem)]">
                     <CountUp value={figure.value} />
                   </dd>
                 </div>
