@@ -15,6 +15,8 @@ const SURFACE_MARK: Record<(typeof surfaces)[number], { icon: LucideIcon } | { b
   Mattermost: { brand: "mattermost" },
   Telegram: { brand: "telegram" },
   "Microsoft Teams": { brand: "teams" },
+  WhatsApp: { icon: MessageCircle },
+  "Google Chat": { icon: MessageSquare },
   Discord: { icon: MessageSquare },
   Matrix: { icon: MessageSquare },
   SMS: { icon: Smartphone },

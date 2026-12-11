@@ -1,12 +1,14 @@
 "use client";
 
-import { ArrowRight, Check, LayoutGrid } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Check, LayoutGrid } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useRef } from "react";
 
 import { BlobAgent } from "@/components/blob";
-import { Mark, providerGlyph } from "@/components/brand-icon";
+import { Mark, ServiceIcon, providerGlyph } from "@/components/brand-icon";
+import { GithubStars } from "@/components/github-stars";
+import { AAIF_AWARD_SOURCE } from "@/components/recognition";
 import { ButtonLink } from "@/components/ui";
 import { heroModels, vstorm } from "@/content";
 import { asset, assetSet } from "@/lib/site";
@@ -57,6 +59,9 @@ function ModelList({ className = "" }: { className?: string }) {
           </span>
         </li>
       ))}
+      <li className="shrink-0 rounded-full bg-white/10 px-3 py-1 font-display text-[14px] font-medium text-white ring-1 ring-white/20">
+        40+ providers
+      </li>
     </ul>
   );
 }
@@ -123,7 +128,7 @@ export function Hero() {
         />
       </motion.div>
 
-      <div className="relative z-30 mx-auto flex max-w-[1240px] flex-col items-center px-5 pt-[128px] text-center md:px-8 md:pt-[184px]">
+      <div className="relative z-30 mx-auto flex max-w-[1240px] flex-col items-center px-5 pt-[104px] text-center md:px-8 md:pt-[168px]">
         <motion.div
           style={{ opacity: copyOpacity, y: copyY }}
           className="flex flex-col items-center"
@@ -215,6 +220,43 @@ export function Hero() {
             </a>{" "}
             when you want help.
           </motion.p>
+
+          {/* Proof up front: on a phone this row sits in the first screen, not after the whole scene. */}
+          <motion.ul
+            {...rise(0.64, 8)}
+            aria-label="Recognition"
+            className="mt-6 flex max-w-[760px] flex-wrap items-center justify-center gap-2"
+          >
+            <li>
+              <a
+                href={AAIF_AWARD_SOURCE}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center gap-2 rounded-full bg-white/10 px-3.5 text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-white/[0.16]"
+              >
+                <Award aria-hidden className="size-4 text-blob" strokeWidth={1.8} />
+                AAIF Open Agentic AI Innovation Award 2026
+                <ArrowUpRight aria-hidden className="size-3.5 opacity-70" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.ycombinator.com/rfs"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center gap-2 rounded-full bg-white/10 px-3.5 text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-white/[0.16]"
+              >
+                <ServiceIcon name="ycombinator" className="size-4 rounded-[3px]" />
+                <span>
+                  Multiplayer AI is on YC’s Fall 2026 RFS.{" "}
+                  <span className="text-white/70">It ships here, open source.</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <GithubStars tone="light" />
+            </li>
+          </motion.ul>
         </motion.div>
 
         <motion.div
@@ -233,7 +275,7 @@ export function Hero() {
                   animate: { opacity: 1, y: 0 },
                   transition: { duration: 1.6, delay: 0.5, ease: EASE },
                 })}
-            className="relative mt-24 w-full max-w-[1120px] md:mt-28"
+            className="relative mt-20 w-full max-w-[1120px] md:mt-24"
           >
             {/* Three agents sitting on the window's top edge, one with something to say. */}
             <div
@@ -443,7 +485,7 @@ export function Hero() {
           >
             Works with the AI subscriptions and models you already use
           </p>
-          <ModelList className="gap-x-8 lg:gap-x-10" />
+          <ModelList className="gap-x-7 xl:gap-x-9" />
         </div>
       </motion.div>
     </section>

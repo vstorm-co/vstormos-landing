@@ -21,7 +21,7 @@ import { Coding } from "@/components/coding";
 import { Soon } from "@/components/soon";
 import { UseCases } from "@/components/use-cases";
 import { Pricing } from "@/components/pricing";
-import { Recognition } from "@/components/recognition";
+import { News } from "@/components/news";
 import { faq } from "@/content";
 import { PAGE_URL } from "@/lib/site";
 
@@ -46,9 +46,9 @@ export default function Home() {
       <Nav />
       <main id="content">
         <Hero />
-        <Statement />
-        <Recognition />
+        <News />
         <Subscriptions />
+        <Statement />
         <Teammates />
         <Together />
         <Coding />

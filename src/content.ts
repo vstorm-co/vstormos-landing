@@ -1,10 +1,11 @@
-// Product statements checked against AgenticOS v1.95.0 (27 November 2026).
+// Product statements checked against AgenticOS v1.95.0 (27 November 2026); the hero models, `whatsNew`,
+// the channel list and RELEASE against v1.120.0 (10 December 2026).
 // The MCP count is the gallery's number and nothing else.
 import type { LogoName } from "@/components/brand-icon";
 import { asset } from "@/lib/site";
 
 /** The product release the page describes; update it with the figures below at each release. */
-export const RELEASE = "1.95.0";
+export const RELEASE = "1.120.0";
 
 export const DOCS = "https://vstorm-co.github.io/agenticos";
 export const REPO = "https://github.com/vstorm-co/agenticos";
@@ -67,14 +68,27 @@ export const nav = [
 
 /** Keys of `PROVIDER_GLYPHS`; a missing one fails the build in `providerGlyph`. */
 export const heroModels: readonly { name: string; provider: string }[] = [
-  { name: "Claude", provider: "anthropic" },
-  { name: "ChatGPT", provider: "openai" },
-  { name: "Gemini", provider: "google" },
+  { name: "Claude Code", provider: "anthropic" },
+  { name: "ChatGPT Codex", provider: "openai" },
   { name: "GitHub Copilot", provider: "github" },
+  { name: "Kimi Code", provider: "moonshotai" },
+  { name: "Gemini", provider: "google" },
   { name: "Grok", provider: "xai" },
+  { name: "Z.AI", provider: "zai" },
   { name: "Mistral", provider: "mistral" },
+  { name: "DeepSeek", provider: "deepseek" },
   { name: "Bedrock", provider: "bedrock" },
   { name: "Ollama", provider: "ollama" },
+];
+
+/** Shipped between v1.112.0 and v1.120.0 (7–10 December 2026), each from that release's CHANGELOG entry. */
+export const whatsNew: readonly { title: string; body: string; version: string }[] = [
+  { title: "Several agents in one chat", body: "Type @ to bring another agent in. Each answers with its own instructions, tools and memory.", version: "1.114" },
+  { title: "Who’s waiting on you", body: "The chat sidebar shows which agent is working, which waits for your approval and which stopped.", version: "1.114" },
+  { title: "Answers that draw", body: "Diagrams, formulas, contract redlines and tables you sort by the header, right in the chat.", version: "1.114" },
+  { title: "Check a PDF before it’s indexed", body: "Each page beside the text the agent will read. Scans can go through a vision model you choose.", version: "1.115–1.120" },
+  { title: "Workflows that wait for people", body: "A waiting step tells the person where they chose to hear it; a failed test run continues from the failed step.", version: "1.117–1.120" },
+  { title: "WhatsApp and Google Chat", body: "A published agent answers on a WhatsApp Business number and in Google Chat.", version: "1.110–1.112" },
 ];
 
 /** Early teams, described without their names until they agree to be named. */
@@ -280,7 +294,7 @@ export const capabilityGroups = [
   {
     art: "channel_tools",
     title: "Channels and calls",
-    body: "Agents answer in Slack, Teams, Discord, Telegram, Mattermost, Matrix, SMS, email and iMessage, and can call an opted-in person on the phone. Channel tools and account linking depend on the integration.",
+    body: "Agents answer in Slack, Teams, WhatsApp, Google Chat, Discord, Telegram, Mattermost, Matrix, SMS, email and iMessage, and can call an opted-in person on the phone. Channel tools and account linking depend on the integration.",
     names: ["Telephone calls"],
   },
 ] as const;
@@ -295,6 +309,8 @@ export const surfaces = [
   "Mattermost",
   "Telegram",
   "Microsoft Teams",
+  "WhatsApp",
+  "Google Chat",
   "Discord",
   "Matrix",
   "SMS",

@@ -88,7 +88,7 @@ export function Subscriptions({ onPage = false }: { onPage?: boolean }) {
             eyebrow="Your subscriptions"
             title="It works with the AI subscriptions"
             muted="you already pay for."
-            body="Each person signs in with the Claude, ChatGPT, Gemini or Copilot plan they already have, and their agents run on it with no API key. Everything the company shares runs on company keys or your own models."
+            body="Each person signs in with the Claude Code, ChatGPT Codex, GitHub Copilot, Kimi Code, Grok or Antigravity plan they already have, and their agents run on it with no API key. Everything the company shares runs on keys from 40+ providers or on your own models."
           />
         )}
 

@@ -6,7 +6,7 @@ import { figures, pilots } from "@/content";
 
 export function Statement() {
   return (
-    <section className="relative z-40 -mt-7 rounded-t-[28px] bg-paper px-5 pb-24 pt-16 md:-mt-9 md:rounded-t-[36px] md:px-8 md:pb-32 md:pt-32">
+    <section className="relative bg-paper px-5 pb-24 pt-8 md:px-8 md:pb-32 md:pt-12">
       <div className="mx-auto max-w-[1240px]">
         <Reveal className="flex flex-col items-center text-center">
           <Eyebrow>From shadow AI to company AI</Eyebrow>
