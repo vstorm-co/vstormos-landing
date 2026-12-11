@@ -15,13 +15,12 @@ import { Spotlights } from "@/components/spotlights";
 import { FloatingCta } from "@/components/floating-cta";
 import { Statement } from "@/components/statement";
 import { Subscriptions } from "@/components/subscriptions";
-import { Teammates } from "@/components/teammates";
+import { Explorer } from "@/components/explorer";
 import { Together } from "@/components/together";
 import { Coding } from "@/components/coding";
-import { Soon } from "@/components/soon";
 import { UseCases } from "@/components/use-cases";
 import { Pricing } from "@/components/pricing";
-import { Recognition } from "@/components/recognition";
+import { News } from "@/components/news";
 import { faq } from "@/content";
 import { PAGE_URL } from "@/lib/site";
 
@@ -46,16 +45,15 @@ export default function Home() {
       <Nav />
       <main id="content">
         <Hero />
-        <Statement />
-        <Recognition />
+        <News />
         <Subscriptions />
-        <Teammates />
+        <Statement />
+        <Explorer />
         <Together />
         <Coding />
         <HowItWorks />
         <Capabilities />
         <Integrations />
-        <Soon />
         <Control />
         <Ownership />
         <UseCases />

@@ -21,7 +21,7 @@ export function Ownership() {
           eyebrow="Sovereignty"
           title="Your servers, your models,"
           muted="your rules."
-          body="AgenticOS is Apache-2.0 software you can inspect, modify and operate. AI teammates are arriving in every vendor’s cloud; this is the one you run yourself, on any model, with the source open."
+          body="Apache-2.0 software you can inspect, change and run yourself, on any model, with the source open."
         />
 
         <Reveal delay={0.05} className="mt-14">

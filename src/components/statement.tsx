@@ -6,7 +6,7 @@ import { figures, pilots } from "@/content";
 
 export function Statement() {
   return (
-    <section className="relative z-40 -mt-7 rounded-t-[28px] bg-paper px-5 pb-24 pt-16 md:-mt-9 md:rounded-t-[36px] md:px-8 md:pb-32 md:pt-32">
+    <section className="relative bg-paper px-5 pb-24 pt-8 md:px-8 md:pb-32 md:pt-12">
       <div className="mx-auto max-w-[1240px]">
         <Reveal className="flex flex-col items-center text-center">
           <Eyebrow>From shadow AI to company AI</Eyebrow>
@@ -27,9 +27,8 @@ export function Statement() {
                 </span>
               ))}
             </span>{" "}
-            that work with files, run code, browse the web and use your company’s tools and knowledge,
-            under company sign-in, budgets, approvals and an audit log. Built in a browser, shared with
-            colleagues, run on servers you own, on any model or the plans your people already pay for.
+            with your company’s tools and knowledge, under company sign-in, budgets, approvals and an
+            audit log, on servers you own.
           </p>
         </Reveal>
 
@@ -42,7 +41,7 @@ export function Statement() {
                 </div>
                 <div className="flex flex-1 flex-col-reverse justify-end p-5 md:p-6">
                   <dt className="mt-1.5 text-pretty text-[13.5px] leading-snug text-muted md:text-[14.5px]">{figure.label}</dt>
-                  <dd className="display-tight text-[clamp(2.2rem,4vw,3.25rem)] font-medium text-ink">
+                  <dd className="display-tight text-[clamp(2.2rem,4vw,3.25rem)] font-medium text-ink lg:whitespace-nowrap lg:text-[clamp(2.2rem,3vw,3rem)]">
                     <CountUp value={figure.value} />
                   </dd>
                 </div>

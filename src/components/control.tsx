@@ -50,7 +50,7 @@ export function Control() {
           eyebrow="Control"
           title="Every request passes"
           muted="the same controls."
-          body="Roles, budgets, approvals, guardrails and a recorded run, whether the request came from chat, Slack, a schedule or the API. Administrators decide who uses each agent, what it may spend and which actions wait for a person."
+          body="Roles, budgets, approvals and a record of every run, from chat, Slack, a schedule or the API. Administrators decide what waits for a person."
         />
 
         <div className="rail sm:grid mt-14 gap-4 lg:grid-cols-2 lg:gap-5">

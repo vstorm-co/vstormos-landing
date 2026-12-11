@@ -1,10 +1,11 @@
-// Product statements checked against AgenticOS v1.95.0 (27 November 2026).
+// Product statements checked against AgenticOS v1.95.0 (27 November 2026); the hero models, `whatsNew`,
+// the channel list and RELEASE against v1.120.0 (10 December 2026).
 // The MCP count is the gallery's number and nothing else.
 import type { LogoName } from "@/components/brand-icon";
 import { asset } from "@/lib/site";
 
 /** The product release the page describes; update it with the figures below at each release. */
-export const RELEASE = "1.95.0";
+export const RELEASE = "1.120.0";
 
 export const DOCS = "https://vstorm-co.github.io/agenticos";
 export const REPO = "https://github.com/vstorm-co/agenticos";
@@ -67,14 +68,27 @@ export const nav = [
 
 /** Keys of `PROVIDER_GLYPHS`; a missing one fails the build in `providerGlyph`. */
 export const heroModels: readonly { name: string; provider: string }[] = [
-  { name: "Claude", provider: "anthropic" },
-  { name: "ChatGPT", provider: "openai" },
-  { name: "Gemini", provider: "google" },
+  { name: "Claude Code", provider: "anthropic" },
+  { name: "ChatGPT Codex", provider: "openai" },
   { name: "GitHub Copilot", provider: "github" },
+  { name: "Kimi Code", provider: "moonshotai" },
+  { name: "Gemini", provider: "google" },
   { name: "Grok", provider: "xai" },
+  { name: "Z.AI", provider: "zai" },
   { name: "Mistral", provider: "mistral" },
+  { name: "DeepSeek", provider: "deepseek" },
   { name: "Bedrock", provider: "bedrock" },
   { name: "Ollama", provider: "ollama" },
+];
+
+/** Shipped between v1.112.0 and v1.120.0 (7–10 December 2026), each from that release's CHANGELOG entry. */
+export const whatsNew: readonly { title: string; body: string; version: string }[] = [
+  { title: "Several agents in one chat", body: "Type @ to bring another agent in. Each answers with its own instructions, tools and memory.", version: "1.114" },
+  { title: "Who’s waiting on you", body: "The chat sidebar shows which agent is working, which waits for your approval and which stopped.", version: "1.114" },
+  { title: "Answers that draw", body: "Diagrams, formulas, contract redlines and tables you sort by the header, right in the chat.", version: "1.114" },
+  { title: "Check a PDF before it’s indexed", body: "Each page beside the text the agent will read. Scans can go through a vision model you choose.", version: "1.115–1.120" },
+  { title: "Workflows that wait for people", body: "A waiting step tells the person where they chose to hear it; a failed test run continues from the failed step.", version: "1.117–1.120" },
+  { title: "WhatsApp and Google Chat", body: "A published agent answers on a WhatsApp Business number and in Google Chat.", version: "1.110–1.112" },
 ];
 
 /** Early teams, described without their names until they agree to be named. */
@@ -231,7 +245,7 @@ export const capabilityGroups = [
   {
     art: "sandbox",
     title: "Files, code and output",
-    body: "Its own computer with files and a shell, Claude Code, Codex or another installed coding agent for software work, and drawings and pages people can open.",
+    body: "Its own computer with files and a shell, a coding agent for software work, and pages people can open.",
     names: [
       "Calculations",
       "Sandbox",
@@ -280,7 +294,7 @@ export const capabilityGroups = [
   {
     art: "channel_tools",
     title: "Channels and calls",
-    body: "Agents answer in Slack, Teams, Discord, Telegram, Mattermost, Matrix, SMS, email and iMessage, and can call an opted-in person on the phone. Channel tools and account linking depend on the integration.",
+    body: "Agents answer in Slack, Teams, WhatsApp, email and seven more channels, and can call an opted-in person on the phone.",
     names: ["Telephone calls"],
   },
 ] as const;
@@ -295,6 +309,8 @@ export const surfaces = [
   "Mattermost",
   "Telegram",
   "Microsoft Teams",
+  "WhatsApp",
+  "Google Chat",
   "Discord",
   "Matrix",
   "SMS",
@@ -441,7 +457,7 @@ export const subscriptionRoutes: readonly {
   {
     id: "sign-in",
     title: "Sign in from the console",
-    body: "Connect a personal account under Settings, or straight from the model picker. The person's agents then run on that plan, with no API key.",
+    body: "Connect a personal account in Settings or the model picker. That person’s agents then run on it.",
     plans: [
       { name: "Claude (Pro, Max)", logo: "claude" },
       { name: "ChatGPT (Codex)", logo: "openai" },
@@ -469,7 +485,7 @@ export const subscriptionRoutes: readonly {
   {
     id: "desktop",
     title: "Hand work to your coding agent",
-    body: "In the desktop app, a chat can pass software work to the coding agent you already use, with its own sign-in, in a folder you approve.",
+    body: "A chat in the desktop app passes software work to your coding agent, in a folder you approve.",
     plans: [
       { name: "Claude Code", logo: "claudecode" },
       { name: "Codex", logo: "codex" },
@@ -489,21 +505,21 @@ export const subscriptionRoutes: readonly {
 /** What sits beside personal plans, so the subscription angle never stands alone. */
 export const companyModels = {
   title: "For the whole company",
-  body: "Shared agents, schedules, workflows and your website run on company keys from 40+ providers, your Azure, Bedrock or Vertex contract, or open models through Ollama and vLLM on your own hardware.",
+  body: "Shared agents, schedules and workflows run on keys from 40+ providers, your Azure, Bedrock or Vertex contract, or open models on your hardware.",
 } as const;
 
 export const subscriptionTerms =
-  "A subscription stays personal: a chat uses the signed-in person’s accounts and nobody else’s. Schedules, workflows, API calls and website visitors have no person behind them, so they run on company keys or your own models. Providers set their own terms for using a plan outside their apps; check them before relying on one.";
+  "A subscription stays personal: only the signed-in person’s chats use it. Schedules, workflows and the API run on company keys or your own models. Check each provider’s terms for using a plan outside its apps.";
 
 export const setups = [
   {
     title: "Self-hosted, with hosted models",
-    body: "AgenticOS, documents, vectors and logs run on your servers. Models come from a provider under your own contract and keys, including Azure, Bedrock and Vertex.",
+    body: "AgenticOS, documents and logs on your servers; models under your own contract, including Azure, Bedrock and Vertex.",
     tags: ["Your servers", "Your contract", "Your keys"],
   },
   {
     title: "Fully local",
-    body: "The same layer with open models through Ollama or vLLM on your hardware, local embeddings and local document parsers. Your prompts and documents stay on your network, and you can switch off the only outbound report.",
+    body: "Open models through Ollama or vLLM, local embeddings and parsers. Prompts and documents stay on your network.",
     tags: ["Ollama", "vLLM", "Local parsers"],
   },
 ] as const;
@@ -564,52 +580,6 @@ export const faq = [
   {
     q: "What does it take to run?",
     a: "A host with 4 vCPU and 8 GB of RAM, Docker Compose and access to a model provider. A server that size typically costs $10 to $50 a month at a cloud provider, and the cost does not grow with the number of people. Models are billed by the provider you choose, or run on a subscription you already pay for. Plan for someone to operate the deployment and for subject experts who maintain the instructions and documents.",
-  },
-] as const;
-
-/** The demo organization's agents, as the screenshots show them: names, colours and what each one does there. */
-export const teammates = [
-  {
-    name: "Chief of Staff",
-    color: "#d8c84a",
-    job: "Hands parts of a task to colleagues and writes up the brief.",
-    ask: "Before tomorrow’s board call: ask Support Desk about the refund rule and Sales Researcher about Neno, then give me two bullets.",
-    tools: ["Subagents", "Planning"],
-  },
-  {
-    name: "Support Desk",
-    color: "#f2b8c6",
-    job: "Answers from the support handbook and says which page it used.",
-    ask: "Who has to approve a $520 refund on day 3 under our handbook?",
-    tools: ["Knowledge search", "Slack"],
-  },
-  {
-    name: "Sales Researcher",
-    color: "#f5cdb6",
-    job: "Opens sites in a real browser and reports what it found.",
-    ask: "What is the latest news about our competitor Neno?",
-    tools: ["Web browser", "Web search"],
-  },
-  {
-    name: "Finance Analyst",
-    color: "#1fb58f",
-    job: "Turns a spreadsheet into a chart and publishes the board dashboard.",
-    ask: "Chart our 2026 MRR by plan from this file and tell me what stands out.",
-    tools: ["Sandbox", "Charts", "Apps"],
-  },
-  {
-    name: "Architect",
-    color: "#4f7cf7",
-    job: "Drafts a new agent from your description, for a person to approve.",
-    ask: "Build me an agent that writes the weekly sales report.",
-    tools: ["Ask the user", "Approvals"],
-  },
-  {
-    name: "Onboarding Buddy",
-    color: "#a99cf2",
-    job: "Walks a new hire through the handbook and the first week.",
-    ask: "Hi! I just joined the Finance team. What should I read first?",
-    tools: ["Context", "Knowledge search"],
   },
 ] as const;
 
@@ -883,3 +853,160 @@ export const useCases = [
     ],
   },
 ] as const;
+
+export type ExplorerId =
+  | "agents"
+  | "chats"
+  | "projects"
+  | "memory"
+  | "computer"
+  | "tables"
+  | "workflows"
+  | "knowledge"
+  | "control"
+  | "triggers";
+
+export interface ExplorerTab {
+  id: ExplorerId;
+  tab: string;
+  title: string;
+  body: string;
+  points: readonly [string, string, string];
+  href: string;
+  /** Landing photograph behind the drawn window, from `public/images`. */
+  photo: string;
+}
+
+/** The capability explorer: one tab per part of the product, each with a drawn window over a landing photograph. */
+export const explorer: readonly ExplorerTab[] = [
+  {
+    id: "agents",
+    tab: "Agents",
+    title: "Build an agent in the browser, no code.",
+    body: "Give it instructions, a model and capabilities, then publish. Every version is kept and exports as YAML to your git.",
+    points: [
+      "Switch capabilities on one at a time: knowledge, memory, browser, sandbox",
+      "Set a budget and which tools wait for a person",
+      "Publish once, answer in chat, Slack, Teams, WhatsApp or the API",
+    ],
+    href: `${DOCS}/first-agent/`,
+    photo: "/images/hero-bg-1600.webp",
+  },
+  {
+    id: "chats",
+    tab: "Multiplayer chats",
+    title: "People and agents in the same chat.",
+    body: "Invite colleagues and type @ to bring in agents. Each agent knows who wrote every message.",
+    points: [
+      "Several people and several agents in one thread",
+      "Each agent answers with its own model, tools and memory",
+      "The sidebar shows which agent is working or waiting on you",
+    ],
+    href: `${DOCS}/projects/`,
+    photo: "/images/meadow-bg-1600.webp",
+  },
+  {
+    id: "projects",
+    tab: "Projects",
+    title: "A home for ongoing work.",
+    body: "Files and instructions every chat in the project shares, whichever agent answers.",
+    points: [
+      "Shared files, shared instructions, a default agent",
+      "A task table for the project, with automatic tracking",
+      "Members read and continue each other’s chats",
+    ],
+    href: `${DOCS}/projects/`,
+    photo: "/images/storm-1600.webp",
+  },
+  {
+    id: "memory",
+    tab: "Memory",
+    title: "Agents that remember, and show you what.",
+    body: "Facts, preferences and decisions as plain sentences with their source. Read them, correct them, make it forget.",
+    points: [
+      "Facts, preferences and decisions with where they came from",
+      "Search past conversations and read back what was said",
+      "Private to you, or shared with the team, by access rule",
+    ],
+    href: `${DOCS}/reference/capabilities/#memory-files`,
+    photo: "/images/night-1600.webp",
+  },
+  {
+    id: "computer",
+    tab: "Browser and computer use",
+    title: "Agents that click, type and operate apps.",
+    body: "An agent clicks through websites in a real browser, and with the desktop app it can use your computer too.",
+    points: [
+      "Fill forms, filter, sign in and move across pages",
+      "Operate any desktop application, not only web pages",
+      "Require approval for each batch of actions, against a screenshot",
+    ],
+    href: `${DOCS}/reference/capabilities/#browser-automation`,
+    photo: "/images/cta-1400.webp",
+  },
+  {
+    id: "tables",
+    tab: "Tables",
+    title: "Typed tables your agents and workflows share.",
+    body: "Orders, leads or files to process, in tables that people, agents, workflows and the API all use.",
+    points: [
+      "Typed columns, select options, defaults and views",
+      "Every record shows who created and changed it",
+      "Import and export CSV, or open a record as a document",
+    ],
+    href: `${DOCS}/virtual-tables/`,
+    photo: "/images/hero-bg-1600.webp",
+  },
+  {
+    id: "workflows",
+    tab: "Workflows",
+    title: "Jobs that take more than one step.",
+    body: "Steps on a canvas: call an agent, branch, loop, wait for a person. Start it on a schedule or an event.",
+    points: [
+      "Drag steps in and wire one step’s output into the next",
+      "Approval steps that tell the person where they chose to hear it",
+      "A failed test run continues from the step that failed",
+    ],
+    href: `${DOCS}/workflows/`,
+    photo: "/images/meadow-bg-1600.webp",
+  },
+  {
+    id: "knowledge",
+    tab: "Knowledge",
+    title: "Answers from your own documents.",
+    body: "Upload files or sync Drive and S3. Agents answer with citations, and the vectors stay in your Postgres.",
+    points: [
+      "Choose the PDF parser, chunking and OCR per collection",
+      "Scans can go through a vision model you choose",
+      "Embeddings stay in your database, separated per organization",
+    ],
+    href: `${DOCS}/file-processing/`,
+    photo: "/images/storm-1600.webp",
+  },
+  {
+    id: "control",
+    tab: "Approvals and budgets",
+    title: "A person decides where it matters.",
+    body: "Pick which tools wait for a person. Budgets are checked before each model request, so a run stops at its limit.",
+    points: [
+      "Approve from the console, your phone or a chat app",
+      "An approval is decided once, never twice",
+      "Alerts at the spending thresholds you set, per agent",
+    ],
+    href: `${DOCS}/governance/`,
+    photo: "/images/night-1600.webp",
+  },
+  {
+    id: "triggers",
+    tab: "Triggers and schedules",
+    title: "Agents that run without anyone typing.",
+    body: "Run on a schedule, or when something happens: a GitHub issue, new mail, a file in Drive.",
+    points: [
+      "Weekly reports, digests and checks on a schedule",
+      "Pushed events by webhook, or polled from connected accounts",
+      "Results posted to the chat or channel your team reads",
+    ],
+    href: `${DOCS}/triggers/`,
+    photo: "/images/cta-1400.webp",
+  },
+];

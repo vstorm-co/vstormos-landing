@@ -15,6 +15,8 @@ const SURFACE_MARK: Record<(typeof surfaces)[number], { icon: LucideIcon } | { b
   Mattermost: { brand: "mattermost" },
   Telegram: { brand: "telegram" },
   "Microsoft Teams": { brand: "teams" },
+  WhatsApp: { icon: MessageCircle },
+  "Google Chat": { icon: MessageSquare },
   Discord: { icon: MessageSquare },
   Matrix: { icon: MessageSquare },
   SMS: { icon: Smartphone },
@@ -127,9 +129,8 @@ export function Integrations() {
                 Work in AgenticOS from Claude Code, Codex or Cursor
               </h3>
               <p className="mt-4 text-pretty text-[15.5px] leading-relaxed text-white/70">
-                Add it with one command. Your coding assistant can list and run agents, read runs
-                and what they cost, and search and fill knowledge bases, within what you allowed.
-                Publishing an agent and touching a credential stay in the console.
+                Add it with one command. Your coding assistant can run agents, read their runs and
+                costs, and fill knowledge bases, within what you allowed.
               </p>
             </div>
             <div className="min-w-0">

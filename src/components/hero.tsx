@@ -1,12 +1,14 @@
 "use client";
 
-import { ArrowRight, Check, LayoutGrid } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Check, LayoutGrid } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useRef } from "react";
 
 import { BlobAgent } from "@/components/blob";
-import { Mark, providerGlyph } from "@/components/brand-icon";
+import { Mark, ServiceIcon, providerGlyph } from "@/components/brand-icon";
+import { GithubStars } from "@/components/github-stars";
+import { AAIF_AWARD_SOURCE } from "@/components/recognition";
 import { ButtonLink } from "@/components/ui";
 import { heroModels, vstorm } from "@/content";
 import { asset, assetSet } from "@/lib/site";
@@ -57,6 +59,9 @@ function ModelList({ className = "" }: { className?: string }) {
           </span>
         </li>
       ))}
+      <li className="shrink-0 rounded-full bg-white/10 px-3 py-1 font-display text-[14px] font-medium text-white ring-1 ring-white/20">
+        40+ providers
+      </li>
     </ul>
   );
 }
@@ -123,7 +128,7 @@ export function Hero() {
         />
       </motion.div>
 
-      <div className="relative z-30 mx-auto flex max-w-[1240px] flex-col items-center px-5 pt-[128px] text-center md:px-8 md:pt-[184px]">
+      <div className="relative z-30 mx-auto flex max-w-[1240px] flex-col items-center px-5 pt-[104px] text-center md:px-8 md:pt-[168px]">
         <motion.div
           style={{ opacity: copyOpacity, y: copyY }}
           className="flex flex-col items-center"
@@ -215,6 +220,48 @@ export function Hero() {
             </a>{" "}
             when you want help.
           </motion.p>
+
+          {/* Proof up front: on a phone this row sits in the first screen, not after the whole scene. */}
+          <motion.ul
+            {...rise(0.64, 8)}
+            aria-label="Recognition"
+            className="mt-6 flex max-w-[920px] flex-wrap items-center justify-center gap-2"
+          >
+            <li>
+              <a
+                href={AAIF_AWARD_SOURCE}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center gap-2 rounded-full bg-white/10 px-3.5 text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-white/[0.16]"
+              >
+                <Award aria-hidden className="size-4 text-blob" strokeWidth={1.8} />
+                <span className="sm:hidden">AAIF Innovation Award 2026</span>
+                <span className="hidden sm:inline">AAIF Open Agentic AI Innovation Award 2026</span>
+                <ArrowUpRight aria-hidden className="size-3.5 opacity-70" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.ycombinator.com/rfs"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center gap-2 rounded-full bg-white/10 px-3.5 text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur-md transition-colors hover:bg-white/[0.16]"
+              >
+                <ServiceIcon name="ycombinator" className="size-4 rounded-[3px]" />
+                <span className="whitespace-nowrap">
+                  <span className="sm:hidden">Multiplayer AI · YC Fall 2026 RFS</span>
+                  <span className="hidden sm:inline">
+                    Multiplayer AI is on YC’s Fall 2026 RFS.{" "}
+                    <span className="text-white/70">It ships here, open source.</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+            {/* The navigation carries the star count from the small breakpoint up. */}
+            <li className="sm:hidden">
+              <GithubStars tone="light" />
+            </li>
+          </motion.ul>
         </motion.div>
 
         <motion.div
@@ -233,7 +280,7 @@ export function Hero() {
                   animate: { opacity: 1, y: 0 },
                   transition: { duration: 1.6, delay: 0.5, ease: EASE },
                 })}
-            className="relative mt-24 w-full max-w-[1120px] md:mt-28"
+            className="relative mt-20 w-full max-w-[1120px] md:mt-24"
           >
             {/* Three agents sitting on the window's top edge, one with something to say. */}
             <div
@@ -426,24 +473,21 @@ export function Hero() {
               <a href={asset("/use-cases/ai-shopping-assistant/")} className="inline-flex items-center gap-1 rounded text-white underline decoration-white/40 underline-offset-4 hover:decoration-white focus-visible:outline-white">Explore this use case <ArrowRight className="size-3" /></a>
             </p>
         <p className="sr-only">Works with the AI subscriptions and models you already use:</p>
-        {/* Phones: one moving line instead of three wrapped ones over the screenshot. */}
+        <p
+          aria-hidden
+          className="mb-4 hidden text-center text-[13px] font-medium text-white/65 lg:block"
+        >
+          Works with the AI subscriptions and models you already use
+        </p>
+        {/* One moving line on every width: the list is longer than a laptop screen. */}
         <div
-          className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] lg:hidden"
+          className="mx-auto max-w-[1240px] overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]"
           aria-hidden
         >
-          <div className="flex w-max animate-[marquee_28s_linear_infinite] gap-8 pr-8">
-            <ModelList className="gap-8" />
-            <ModelList className="gap-8" />
+          <div className="flex w-max animate-[marquee_36s_linear_infinite] gap-9 pr-9 motion-reduce:animate-none">
+            <ModelList className="gap-9" />
+            <ModelList className="gap-9" />
           </div>
-        </div>
-        <div className="mx-auto hidden max-w-[1240px] items-center justify-between gap-8 px-8 lg:flex">
-          <p
-            aria-hidden
-            className="max-w-[22ch] text-[13.5px] font-medium leading-snug text-white/65"
-          >
-            Works with the AI subscriptions and models you already use
-          </p>
-          <ModelList className="gap-x-8 lg:gap-x-10" />
         </div>
       </motion.div>
     </section>
