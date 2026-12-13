@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
 import { vstorm } from "@/content";
+import { watchPageScroll } from "@/lib/page-scroll";
 import { asset } from "@/lib/site";
 
 /**
@@ -17,24 +18,27 @@ export function FloatingCta() {
 
   useEffect(() => {
     const quiet = ["platform", "how", "workflow-motion", "pricing", "vstorm", "faq"];
-    const update = () => {
-      const hero = document.getElementById("top");
-      const pastHero = hero !== null && hero.getBoundingClientRect().bottom < 0;
-      const footer = document.querySelector("footer");
-      const nearEnd = footer !== null && footer.getBoundingClientRect().top < window.innerHeight;
-      const inQuiet = quiet.some((id) => {
+    const hero = document.getElementById("top");
+    if (!hero) return;
+    const footer = document.querySelector("footer");
+    let previous = false;
+    return watchPageScroll(() => {
+      const offset = window.scrollY;
+      const height = window.innerHeight;
+      const start = hero.getBoundingClientRect().bottom + offset;
+      const end = footer ? footer.getBoundingClientRect().top + offset - height : Infinity;
+      const excluded = quiet.flatMap((id) => {
         const box = document.getElementById(id)?.getBoundingClientRect();
-        return box !== undefined && box.top < window.innerHeight * 0.6 && box.bottom > window.innerHeight * 0.4;
+        return box ? [{ from: box.top + offset - height * 0.6, to: box.bottom + offset - height * 0.4 }] : [];
       });
-      setShown(pastHero && !nearEnd && !inQuiet);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+      return (y) => {
+        const show = y > start && y < end && !excluded.some(({ from, to }) => y > from && y < to);
+        if (show !== previous) {
+          previous = show;
+          setShown(show);
+        }
+      };
+    });
   }, []);
 
   return (

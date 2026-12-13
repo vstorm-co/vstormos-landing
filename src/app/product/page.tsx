@@ -10,7 +10,7 @@ import { Nav } from "@/components/nav";
 import { PageHero } from "@/components/page-hero";
 import { PlatformChoice } from "@/components/platform-choice";
 import { Showcase } from "@/components/showcase";
-import { SmoothScroll } from "@/components/smooth-scroll";
+import { VisibleMotion } from "@/components/visible-motion";
 import { Spotlights } from "@/components/spotlights";
 import { ButtonLink } from "@/components/ui";
 import { WorkflowMotion } from "@/components/workflow-motion";
@@ -30,7 +30,7 @@ export default function ProductPage() {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [breadcrumb(PATH, "Product")] }} />
-      <SmoothScroll />
+      <VisibleMotion />
       <Spotlights />
       <Nav home={asset("/")} solid />
       <main id="content">

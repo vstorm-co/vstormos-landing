@@ -10,7 +10,7 @@ import { Integrations } from "@/components/integrations";
 import { Nav } from "@/components/nav";
 import { Ownership } from "@/components/ownership";
 import { Quickstart } from "@/components/quickstart";
-import { SmoothScroll } from "@/components/smooth-scroll";
+import { VisibleMotion } from "@/components/visible-motion";
 import { Spotlights } from "@/components/spotlights";
 import { FloatingCta } from "@/components/floating-cta";
 import { Statement } from "@/components/statement";
@@ -39,7 +39,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={faqData} />
-      <SmoothScroll />
+      <VisibleMotion />
       <Spotlights />
       <FloatingCta />
       <Nav />

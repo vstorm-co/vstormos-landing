@@ -1,0 +1,69 @@
+/** Regression checks against the local static export, using the same tooling as check-workflow-motion.mjs. */
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { chromium, expect } = require(process.env.PLAYWRIGHT_PACKAGE ?? "@playwright/test");
+const base = process.env.PREVIEW_URL ?? "http://127.0.0.1:3100/";
+const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? "chrome" });
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto(base);
+  const capabilities = page.locator("#capabilities");
+  await expect(capabilities).toHaveAttribute("data-offscreen", "");
+  await expect(page.locator(".launch-track")).toHaveCSS("animation-play-state", "running");
+  await page.mouse.move(60, 420);
+  assert.notEqual(await page.locator("body").evaluate((body) => getComputedStyle(body).cursor), "none");
+
+  // A wheel gesture must belong to the browser. The document must not keep drifting once it ends.
+  await page.evaluate(() => {
+    document.addEventListener("wheel", (event) => {
+      queueMicrotask(() => {
+        document.body.dataset.wheel = event.defaultPrevented ? "prevented" : "native";
+      });
+    }, { once: true, passive: true });
+  });
+  await page.mouse.wheel(0, 320);
+  await expect(page.locator("body")).toHaveAttribute("data-wheel", "native");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  const movement = await page.evaluate(async () => {
+    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    for (let i = 0; i < 6; i++) await frame();
+    const position = scrollY;
+    for (let i = 0; i < 15; i++) await frame();
+    return Math.abs(scrollY - position);
+  });
+  assert.ok(movement < 2, "Unexpected scroll drift after a wheel event");
+
+  const nav = page.getByRole("navigation", { name: "Main", exact: true });
+  for (const id of ["control", "capabilities", "pricing"]) {
+    await nav.locator('a[href="#' + id + '"]').click();
+    await expect.poll(() => page.locator("#" + id).evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+      .toBe(88);
+    await expect(nav.locator('a[aria-current="true"]')).toHaveAttribute("href", "#" + id);
+    await expect(page.locator(".launch-track")).toHaveCSS("animation-play-state", "paused");
+    const demo = page.locator("a.fixed").filter({ hasText: "Book a demo" });
+    if (id === "pricing") await expect(demo).toBeHidden();
+    else await expect(demo).toBeVisible();
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await nav.getByRole("link", { name: "AgenticOS home" }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator("#top")).not.toHaveAttribute("data-offscreen", "");
+  await nav.getByRole("button", { name: "Open menu" }).click();
+  await page.keyboard.press("Escape");
+  await expect(nav.getByRole("button", { name: "Open menu" })).toBeVisible();
+  await page.getByRole("button", { name: /Watch the film/ }).click();
+  const video = page.locator("dialog[open] video");
+  await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(video).toHaveCount(0);
+  assert.deepEqual(errors, []);
+  console.log("Verified native scrolling, section navigation, off-screen animation, mobile menu and film.");
+} finally {
+  await browser.close();
+}

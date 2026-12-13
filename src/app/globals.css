@@ -28,19 +28,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-  }
-  /* Lenis drives the scroll; native smoothing would ease every frame twice. */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-stopped {
-    overflow: clip;
-  }
-  html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -63,15 +50,20 @@
     border-radius: 6px;
   }
 
-  /* <ArrowCursor /> draws the pointer; it sets this class only for a mouse without reduced motion. */
-  html.arrow-cursor,
-  html.arrow-cursor * {
-    cursor: none !important;
+  button:enabled {
+    cursor: pointer;
   }
 
   section[id] {
     scroll-margin-top: 88px;
   }
+}
+
+/* Keep looping decoration out of the rendering budget until it approaches the viewport. */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
 }
 
 /* Agent blobs: an idle hop with squash and stretch, a blink, a glance around. */

@@ -5,7 +5,7 @@ self-hosted agent layer built by [Vstorm](https://vstorm.co). One page, exported
 deployable to Vercel, GitHub Pages or any static host.
 
 - **Stack:** Next.js 16 (App Router, `output: "export"`), React 19, TypeScript, Tailwind CSS 4,
-  Motion, Lenis, lucide-react.
+  Motion, lucide-react. Scrolling and pointer tracking are native. Decorative animations pause off screen.
 - **Output:** a static site in `out/`, about 12 MB, with no server, database or API keys.
 - **Runtime calls:** one. The browser refreshes the GitHub star count from the public GitHub API;
   if that fails, the number recorded at build time stays.
@@ -174,7 +174,7 @@ is ignored by git.
 
 ## Workflow motion check
 
-The homepage's connected-work diagram is illustrative, separate from product
+The product page's connected-work diagram is illustrative, separate from product
 screenshots. Its traces play once on entry, finishing within 4.3 seconds, and stop outside
 the viewport. There is no playback button. Reduced motion keeps the diagram static. Mobile uses a vertical
 layout; tablets keep a compact horizontal one.
@@ -183,7 +183,8 @@ After building and serving the export, run the browser check with an existing
 Playwright installation (no model or external service calls):
 
 ```bash
-PLAYWRIGHT_PACKAGE=/path/to/node_modules/@playwright/test \
+PREVIEW_URL=http://127.0.0.1:3100/product/ \
+  PLAYWRIGHT_PACKAGE=/path/to/node_modules/@playwright/test \
   node scripts/check-workflow-motion.mjs
 ```
 
@@ -194,6 +195,11 @@ suspension and reduced motion. It writes screenshots and a compact JSON result.
 
 
 ### Homepage examples and film
+
+Run `node scripts/check-scroll.mjs` against the production preview at `http://127.0.0.1:3100/`.
+Set `PREVIEW_URL` to test a different URL and `PLAYWRIGHT_PACKAGE` to use an existing Playwright
+installation. The check covers wheel input, anchor offsets, the active navigation item, off-screen
+animations, the floating demo button, the mobile menu and film playback.
 
 The hero shows three interactive examples built in React. The prompts and figures illustrate Finance, Support and Operations. Existing product and control screenshots keep the complete console window.
 

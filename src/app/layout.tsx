@@ -4,7 +4,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./capability-art.css";
 
-import { ArrowCursor } from "@/components/arrow-cursor";
 import { links, RELEASE, vstorm } from "@/content";
 import { PAGE_URL } from "@/lib/site";
 
@@ -195,7 +194,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
-        <ArrowCursor />
       </body>
     </html>
   );

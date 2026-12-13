@@ -28,7 +28,6 @@ export function LaunchFilm() {
         ref={dialog}
         className="launch-viewer"
         aria-label="AgenticOS — After Hours"
-        data-lenis-prevent
         onClose={() => setWatching(false)}
         onClick={(event) => {
           if (event.currentTarget === event.target) dialog.current?.close();

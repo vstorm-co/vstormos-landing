@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { GithubStars } from "@/components/github-stars";
 import { Logo } from "@/components/logo";
 import { nav, vstorm } from "@/content";
+import { watchPageScroll } from "@/lib/page-scroll";
 
 const SECTION_IDS = nav.flatMap((item) => (item.href.startsWith("#") ? [item.href.slice(1)] : []));
 
@@ -15,27 +16,36 @@ const SECTION_IDS = nav.flatMap((item) => (item.href.startsWith("#") ? [item.hre
  * line a third of the way down the window. A link lands its section well under
  * the bar, so a line just under the bar would still name the section before it.
  */
-function useActiveSection(): string | null {
+function useNavigation(alwaysSolid: boolean) {
   const [active, setActive] = useState<string | null>(null);
+  const [solid, setSolid] = useState(alwaysSolid);
   useEffect(() => {
-    const update = () => {
-      const line = window.innerHeight * 0.35;
-      let current: string | null = null;
-      for (const id of SECTION_IDS) {
+    if (alwaysSolid) return;
+    let previous: string | null = null;
+    let wasSolid = false;
+    return watchPageScroll(() => {
+      const height = window.innerHeight;
+      const hero = document.getElementById("top");
+      const threshold = Math.min(hero ? hero.offsetHeight - 80 : height, height * 0.9);
+      // The order of the links in the header can differ from their order on the page.
+      const sections = SECTION_IDS.flatMap((id) => {
         const element = document.getElementById(id);
-        if (element !== null && element.getBoundingClientRect().top <= line) current = id;
-      }
-      setActive(current);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-  return active;
+        return element ? [{ id, top: element.getBoundingClientRect().top + window.scrollY }] : [];
+      }).sort((a, b) => b.top - a.top);
+      return (y) => {
+        const next = sections.find(({ top }) => top <= y + height * 0.35)?.id ?? null;
+        if (previous !== next) {
+          previous = next;
+          setActive(next);
+        }
+        if (wasSolid !== (y > threshold)) {
+          wasSolid = y > threshold;
+          setSolid(wasSolid);
+        }
+      };
+    });
+  }, [alwaysSolid]);
+  return { active, solid };
 }
 
 /**
@@ -45,20 +55,8 @@ function useActiveSection(): string | null {
  * paper bar from the start, for a page whose top band is light.
  */
 export function Nav({ home = "", solid: alwaysSolid = false }: { home?: string; solid?: boolean }) {
-  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-  const active = useActiveSection();
-
-  useEffect(() => {
-    const onScroll = () => {
-      const hero = document.getElementById("top");
-      const edge = hero === null ? window.innerHeight : hero.offsetHeight - 80;
-      setSolid(window.scrollY > Math.min(edge, window.innerHeight * 0.9));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const { active, solid } = useNavigation(alwaysSolid);
 
   useEffect(() => {
     if (!open) return;
@@ -73,10 +71,10 @@ export function Nav({ home = "", solid: alwaysSolid = false }: { home?: string; 
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-200 ${
         light
           ? "bg-transparent"
-          : "bg-paper/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl backdrop-saturate-150"
+          : "bg-paper shadow-[0_1px_0_var(--color-line)]"
       }`}
     >
       <a
