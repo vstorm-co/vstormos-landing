@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { ArtCard } from "@/components/art-card";
+
 
 import { Reveal } from "@/components/ui";
 import { controls, links } from "@/content";
@@ -28,7 +28,7 @@ function ScreenCard({
         </p>
       </div>
       {/* Preserve the entire console window, without edge fades or enlarged crops. */}
-      <div className="mx-7 mb-7 mt-7 overflow-hidden rounded-[14px] bg-[#f3f4f6] ring-1 ring-line md:mx-8 md:mb-8">
+      <a href={asset(src)} target="_blank" rel="noreferrer" aria-label={"Open full image · "+title} className="mx-7 mb-7 mt-7 block cursor-zoom-in overflow-hidden rounded-[14px] bg-[#f3f4f6] ring-1 ring-line md:mx-8 md:mb-8">
         <img
           src={asset(src)}
           alt={alt}
@@ -37,7 +37,7 @@ function ScreenCard({
           height={1000}
           className="aspect-[16/10] w-full object-contain"
         />
-      </div>
+      </a>
     </article>
   );
 }
@@ -52,7 +52,7 @@ export function Control() {
           <div className="max-w-[690px] md:w-[68%]">
             <p className="font-mono text-[12px] uppercase tracking-[.09em] text-blob">Permissions and budgets</p>
             <h2 className="display-tight mt-6 text-balance text-[clamp(2.35rem,5.1vw,4.7rem)] leading-[1.01] font-medium">
-              Your agents can work overnight. <span className="text-blob">You still decide.</span>
+              Decide what needs <span className="text-blob">your approval.</span>
             </h2>
             <p className="mt-6 max-w-[49ch] text-pretty text-[17px] leading-relaxed text-white/85">
               Choose which tools each agent can use, set a spending limit and require a person to approve sensitive actions.
@@ -65,7 +65,7 @@ export function Control() {
           <Reveal>
             <ScreenCard
               src="/screens/approvals.webp"
-              alt="Approval decisions and history, showing which requests were approved, rejected or expired in a demo organization"
+              alt="Activity shows reviewed requests, decisions and their timestamps"
               title="A person decides what matters"
               body="Sensitive tools wait for approval. The run pauses, the request lands here, and the decision is recorded with who made it."
             />
@@ -73,22 +73,19 @@ export function Control() {
           <Reveal delay={0.08}>
             <ScreenCard
               src="/screens/spend.webp"
-              alt="Spend over time and where the money went, by agent, with each agent’s share of the monthly budget"
+              alt="Daily spend and costs by agent, with a warning for unpriced runs"
               title="See what each run costs"
               body="Monthly budgets per agent and organization are checked before each model request, and every run records its tokens and cost."
             />
           </Reveal>
         </div>
 
-        <div className="rail sm:grid mt-4 gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-3">
+        <div className="mt-12 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
           {controls.map((item, index) => (
-            <Reveal
-              key={item.title}
-              delay={(index % 3) * 0.06}
-              className="h-full"
-            >
-              <ArtCard art={item.art} title={item.title} body={item.body} />
-            </Reveal>
+            <details key={item.title} className="control-detail">
+              <summary><span>0{index+1}</span>{item.title}</summary>
+              <p>{item.body}</p>
+            </details>
           ))}
         </div>
 

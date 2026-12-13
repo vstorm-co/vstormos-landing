@@ -1,13 +1,13 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { LeadDemo } from "@/components/lead-demo";
 
 import { Blob } from "@/components/blob";
 import { BrandIcon, Mark, ServiceIcon, providerGlyph } from "@/components/brand-icon";
 import type { ExplorerId } from "@/content";
 
 /*
- * Drawn AgenticOS windows for the capability explorer (DEC-189: the product is
- * shown as drawn windows over landing photographs, not as screenshots). Each
- * window has a fixed design width; the explorer scales it to the stage.
+ * The explorer scales fixed-width illustrations to fit the panel. Editable
+ * examples reflow on mobile so their controls stay usable.
  * Names, companies and figures are fictional demo data.
  */
 
@@ -42,7 +42,7 @@ export const WINDOW_WIDTH: Record<ExplorerId, number> = {
 
 function Win({ head, children }: { head: ReactNode; children: ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-2xl bg-white text-left text-[12.5px] leading-snug text-ink shadow-[0_40px_90px_-30px_rgba(0,0,0,0.75)] ring-1 ring-black/5">
+    <div className="overflow-hidden rounded-2xl bg-white text-left text-[12.5px] leading-snug text-ink shadow-[0_20px_45px_-22px_rgba(45,34,94,0.3)] ring-1 ring-black/5">
       <div className="flex items-center gap-2.5 border-b border-[#eeedf2] px-4 py-3">{head}</div>
       <div className="p-4">{children}</div>
     </div>
@@ -96,27 +96,19 @@ const Title = ({ children }: { children: ReactNode }) => (
 );
 const Spacer = () => <span className="flex-1" />;
 
-function Toggle({ on = true, children }: { on?: boolean; children: ReactNode }) {
-  return (
-    <span className="flex items-center justify-between gap-2 rounded-[10px] border border-[#e7e6ee] px-2.5 py-2 font-medium">
-      {children}
-      <i className={`relative h-[15px] w-[26px] shrink-0 rounded-full ${on ? "bg-accent" : "bg-[#dcdbe3]"}`}>
-        <i className={`absolute top-[2px] size-[11px] rounded-full bg-white ${on ? "left-[13px]" : "left-[2px]"}`} />
-      </i>
-    </span>
-  );
-}
-
 function AgentWindow() {
+  const [enabled, setEnabled] = useState(["Knowledge", "Memory", "Web browser", "Delegation", "Guardrails"]);
+  const [version, setVersion] = useState(7);
+  const [dirty, setDirty] = useState(false);
   return (
     <Win
       head={
         <>
           <Face color={AGENT.legal} />
           <Title>Contract Reviewer</Title>
-          <Chip tone="ok">Published · v7</Chip>
+          <Chip tone={dirty ? "warn" : "ok"}>{dirty ? "Draft" : "Published · v" + version}</Chip>
           <Spacer />
-          <span className="rounded-full bg-ink px-3 py-1 text-[11.5px] font-medium text-white">Publish</span>
+          <button type="button" disabled={!dirty} className="demo-action" onClick={()=>{ setVersion(version + 1); setDirty(false); }}>Publish</button>
         </>
       }
     >
@@ -139,12 +131,13 @@ function AgentWindow() {
       </div>
       <Label>Capabilities</Label>
       <div className="grid grid-cols-3 gap-2">
-        <Toggle>Knowledge</Toggle>
-        <Toggle>Memory</Toggle>
-        <Toggle>Web browser</Toggle>
-        <Toggle on={false}>Sandbox</Toggle>
-        <Toggle>Delegation</Toggle>
-        <Toggle>Guardrails</Toggle>
+        {["Knowledge","Memory","Web browser","Sandbox","Delegation","Guardrails"].map((item) => {
+          const on = enabled.includes(item);
+          return <button type="button" key={item} role="switch" aria-checked={on} className="demo-switch"
+            onClick={()=>{ setDirty(true); setEnabled(on ? enabled.filter(c=>c!==item) : [...enabled,item]); }}>
+            {item}<i />
+          </button>
+        })}
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#eeedf2] pt-3 text-[#5b5868]">
         Send email <Chip tone="warn">Ask first</Chip>
@@ -350,6 +343,16 @@ function Step({ state, children }: { state: "done" | "now" | "ask"; children: Re
   );
 }
 
+function Decision({ onChoose }: { onChoose?: (result: string) => void }) {
+  const [result, setResult] = useState("");
+  const pick = (outcome: string) => { setResult(outcome); onChoose?.(outcome); };
+  return <span className="demo-decision">
+    {result ? <><b role="status">{result}</b><button type="button" onClick={()=>pick("")}>Reset</button></> :
+      <><button type="button" className="demo-action" onClick={()=>pick("Approved")}>Approve</button>
+      <button type="button" onClick={()=>pick("Rejected")}>Reject</button></>}
+  </span>;
+}
+
 function BrowserWindow() {
   const rows = [
     ["INV-2207", "14 Dec", "€68,900"],
@@ -376,10 +379,7 @@ function BrowserWindow() {
           <Step state="now">Reading 3 open invoices</Step>
           <Step state="ask">
             Pay invoice INV-2207?
-            <span className="mt-1.5 flex gap-1.5">
-              <b className="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-medium text-white">Approve</b>
-              <b className="rounded-full border border-[#e7e6ee] px-2.5 py-0.5 text-[11px] font-medium">Reject</b>
-            </span>
+            <Decision />
           </Step>
         </ol>
         <div className="overflow-hidden rounded-xl border border-[#e7e6ee]">
@@ -420,71 +420,6 @@ function BrowserWindow() {
           </div>
         </div>
       </div>
-    </Win>
-  );
-}
-
-function Option({ bg, fg, children }: { bg: string; fg: string; children: ReactNode }) {
-  return (
-    <span className="rounded-md px-1.5 py-0.5 text-[11px] font-medium" style={{ background: bg, color: fg }}>
-      {children}
-    </span>
-  );
-}
-
-function TableWindow() {
-  const rows: readonly [string, ReactNode, keyof typeof PEOPLE, string, ReactNode][] = [
-    ["Baltic Logistics", <Option key="o" bg="#dbeafe" fg="#1d4ed8">Contacted</Option>, "MC", "€24,000", "agent"],
-    ["Aurora Packaging", <Option key="o" bg="#fef3c7" fg="#b45309">Qualified</Option>, "JR", "€41,500", "agent"],
-    ["Nordic Steel", <Option key="o" bg="#dcfce7" fg="#15803d">Won</Option>, "TB", "€68,900", "Tom"],
-    ["Kestrel Foods", <Option key="o" bg="#fee2e2" fg="#b91c1c">Lost</Option>, "MC", "€9,800", "agent"],
-    ["Helios Energy", <Option key="o" bg="#ede9fe" fg="#6d28d9">New</Option>, "JR", "€15,200", "Jakub"],
-  ];
-  return (
-    <Win
-      head={
-        <>
-          <span className="grid size-7 place-items-center rounded-lg bg-[#e3f5ec] text-[13px] text-[#167a4c]">▦</span>
-          <Title>Leads</Title>
-          <span className="flex rounded-full bg-[#f1f0f5] p-0.5 text-[11px]">
-            <b className="rounded-full bg-white px-2 py-0.5 font-medium shadow-sm">Table</b>
-            <span className="px-2 py-0.5 text-muted">Board</span>
-            <span className="px-2 py-0.5 text-muted">List</span>
-          </span>
-          <Spacer />
-          <Chip>124 records</Chip>
-        </>
-      }
-    >
-      <table className="w-full text-[12px]">
-        <thead>
-          <tr className="text-left text-[10.5px] uppercase tracking-[0.04em] text-faint">
-            <th className="pb-2 font-semibold">Company</th>
-            <th className="pb-2 font-semibold">Stage</th>
-            <th className="pb-2 font-semibold">Owner</th>
-            <th className="pb-2 font-semibold">Value</th>
-            <th className="pb-2 font-semibold">Updated by</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([company, stage, owner, value, by], index) => (
-            <tr key={company} className={`border-t border-[#f0eff4] ${index === 1 ? "explorer-new" : ""}`}>
-              <td className="py-2 font-semibold">{company}</td>
-              <td>{stage}</td>
-              <td><Person initials={owner} /></td>
-              <td>{value}</td>
-              <td>
-                {by === "agent" ? (
-                  <span className="flex items-center gap-1.5"><Face color={AGENT.sales} size="size-5" />Sales Researcher</span>
-                ) : (
-                  <span className="text-muted">{by}</span>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="mt-2 border-t border-dashed border-[#e7e6ee] pt-2 text-[11.5px] text-muted">+ Add record</p>
     </Win>
   );
 }
@@ -595,6 +530,7 @@ function KnowledgeWindow() {
 }
 
 function ControlWindow() {
+  const [decision, setDecision] = useState("");
   return (
     <div className="space-y-4">
       <Win
@@ -603,7 +539,7 @@ function ControlWindow() {
             <Face color={AGENT.sales} />
             <Title>Sales Researcher wants to send email</Title>
             <Spacer />
-            <Chip tone="warn">Waiting for you</Chip>
+            <Chip tone={decision === "Approved" ? "ok" : "warn"}>{decision || "Waiting for you"}</Chip>
           </>
         }
       >
@@ -616,9 +552,8 @@ function ControlWindow() {
           <dd className="text-[#3b3846]">Hi Anna, following our call, here are the three volume tiers we discussed…</dd>
         </dl>
         <div className="mt-3 flex items-center gap-2 border-t border-[#eeedf2] pt-3">
-          <b className="rounded-full bg-ink px-3 py-1 text-[11.5px] font-medium text-white">Approve</b>
-          <b className="rounded-full border border-[#e7e6ee] px-3 py-1 text-[11.5px] font-medium">Reject</b>
-          <span className="ml-1 text-[11px] text-faint">Decided once. The run continues on its own.</span>
+          <Decision onChoose={setDecision} />
+          <span className="ml-1 text-[11px] text-muted">{decision === "Rejected" ? "The email stays unsent." : decision ? "The run can continue." : "Check the recipient and the message."}</span>
         </div>
       </Win>
       <div className="ml-auto w-[78%]">
@@ -646,7 +581,8 @@ function ControlWindow() {
   );
 }
 
-function TriggerRow({ icon, title, detail, active = true }: { icon: ReactNode; title: string; detail: string; active?: boolean }) {
+function TriggerRow({ icon, title, detail, active: initial = true }: { icon: ReactNode; title: string; detail: string; active?: boolean }) {
+  const [active, setActive] = useState(initial);
   return (
     <div className="flex items-center gap-3 border-b border-[#f0eff4] py-2.5 last:border-0">
       {icon}
@@ -654,7 +590,7 @@ function TriggerRow({ icon, title, detail, active = true }: { icon: ReactNode; t
         <b className="block text-[12.5px]">{title}</b>
         <small className="text-[11px] text-faint">{detail}</small>
       </span>
-      <Chip tone={active ? "ok" : "plain"}>{active ? "Active" : "Paused"}</Chip>
+      <button type="button" className="demo-trigger" role="switch" aria-label={title} aria-checked={active} onClick={()=>setActive(!active)}><Chip tone={active ? "ok" : "plain"}>{active ? "Active" : "Paused"}</Chip></button>
     </div>
   );
 }
@@ -667,7 +603,7 @@ function TriggerWindow() {
           <span className="grid size-7 place-items-center rounded-lg bg-[#fdf1dc] text-[13px]">⏱</span>
           <Title>Triggers</Title>
           <Spacer />
-          <span className="rounded-full bg-ink px-3 py-1 text-[11.5px] font-medium text-white">New trigger</span>
+          <small>Click a status to change it</small>
         </>
       }
     >
@@ -693,7 +629,7 @@ export const EXPLORER_WINDOWS: Record<ExplorerId, () => ReactNode> = {
   projects: ProjectWindow,
   memory: MemoryWindow,
   computer: BrowserWindow,
-  tables: TableWindow,
+  tables: LeadDemo,
   workflows: FlowWindow,
   knowledge: KnowledgeWindow,
   control: ControlWindow,

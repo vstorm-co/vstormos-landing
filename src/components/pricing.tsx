@@ -1,12 +1,12 @@
 import { ArrowRight, Check } from "lucide-react";
 
-import { CapabilityArt } from "@/components/capability-art";
+import { StudioArt, type Artwork } from "@/components/studio-art";
 import { Reveal, SplitHeading } from "@/components/ui";
 import { links, vstorm } from "@/content";
 import { asset } from "@/lib/site";
 
 interface Plan {
-  art: string;
+  art: Artwork;
   name: string;
   price: string;
   priceNote: string;
@@ -77,7 +77,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       }`}
     >
       <div className={`relative overflow-hidden ${dark ? "" : "border-b border-line"}`}>
-        <CapabilityArt id={plan.art} />
+        <StudioArt id={plan.art} />
         {dark ? (
           <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] font-medium text-white shadow-sm">
             With the team that builds it
@@ -123,7 +123,7 @@ export function Pricing() {
           muted="Help when you want it."
           body={
             <>
-              No seat fees and no credits: AgenticOS is Apache-2.0 software. Run it yourself, or have the team that
+              AgenticOS has no seat fees or credit packs. Run it yourself, or have the team that
               builds it put it into production for you. Model usage is billed by your own provider, under your own
               contract.{" "}
               <a href={asset("/compare/")} className="font-medium text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">

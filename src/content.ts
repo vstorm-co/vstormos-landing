@@ -114,7 +114,7 @@ export const figures = [
     label: "built-in capabilities, switched on per agent",
   },
   {
-    value: "40+",
+    value: "28",
     art: "thinking",
     label: "model providers: hosted, your own subscription or local",
   },
@@ -147,9 +147,9 @@ export const showcase: readonly Showcase[] = [
     title: "Agents that work as a team",
     body: "A lead agent hands parts of a task to colleagues and writes up what they found. You see who it asked, and what each one said.",
     image: "/screens/highlight-subagents.webp",
-    alt: "A Chief of Staff agent’s pricing review brief, written from what Sales Researcher and Finance Analyst answered: Ramp and Bill.com pricing in dollars and three bullets for the meeting",
-    width: 2400,
-    height: 1500,
+    alt: "The Chief of Staff combines a quote, a duplicate payment check and a delivery update for the Aster renewal meeting",
+    width: 2880,
+    height: 1800,
     icon: "users",
     more: {
       label: "How subagents work",
@@ -162,7 +162,7 @@ export const showcase: readonly Showcase[] = [
     title: "A real browser, right in the chat",
     body: "Watch it click through sites, take over when a sign-in needs you, and point at a spot to comment.",
     image: "/screens/highlight-browser.webp",
-    alt: "The Sales Researcher’s recorded browser navigation steps and sourced answer about Ramp pricing",
+    alt: "Logistics compares haulage rates and available dates from three sources in chat",
     width: 3200,
     height: 2000,
     icon: "globe",
@@ -175,35 +175,35 @@ export const showcase: readonly Showcase[] = [
     id: "builder",
     tab: "Build and test",
     title: "Build, equip and test in one window",
-    body: "Switch tools on from illustrated cards, then give the draft a real job in the test chat beside them, before anyone else sees the agent.",
+    body: "Give the Finance Analyst instructions and test a supplier invoice beside the draft. Check the calculation before you publish.",
     image: "/screens/highlight-builder-test.webp",
-    alt: "The Finance Analyst’s capability cards beside the draft test panel, with starter questions before a test is sent",
-    width: 2400,
-    height: 1500,
+    alt: "Finance Analyst instructions beside a draft invoice test with a line-by-line calculation",
+    width: 2880,
+    height: 1800,
     icon: "flask",
     more: { label: "Build your first agent", href: `${DOCS}/first-agent/` },
   },
   {
     id: "apps",
     tab: "Apps",
-    title: "Apps, not just answers",
-    body: "Keep useful tools as Apps with stable links and versions. Northline combines a supplier map, delivery exceptions and assembly windows; its delay simulation uses fictional data without an ERP or carrier connection.",
+    title: "Turn a quote into a reusable app",
+    body: "Sales can change the number of seats and see the monthly total. Share the calculator with a link and keep its version history.",
     image: "/screens/highlight-app.webp",
-    alt: "Northline supply and production App with a European supplier map, delivery exceptions and assembly windows",
-    width: 2400,
-    height: 1500,
+    alt: "Client quote app with a seat selector, price calculation and a button to request a discount",
+    width: 2880,
+    height: 1800,
     icon: "layout",
     more: { label: "Share an app", href: `${DOCS}/artifacts/` },
   },
   {
     id: "workflows",
     tab: "Workflows",
-    title: "From a lead to a reviewed handoff",
-    body: "Connect agents, MCP tools, data steps and approvals on one canvas. The 30-step sales example is an illustrative draft with placeholder connections, not a running CRM integration.",
+    title: "Check invoices against payments",
+    body: "Follow the invoice through the workflow. Look up payments, compare the supplier and amount, then route a possible duplicate for review.",
     image: "/screens/highlight-workflows.webp",
-    alt: "A 30-step draft sales workflow with Google Workspace, Microsoft 365, HubSpot, Salesforce, Notion, Slack and human approvals; connections are demo placeholders",
-    width: 2400,
-    height: 1500,
+    alt: "Invoice checks workflow with payment lookup, matching and a branch for review",
+    width: 2880,
+    height: 1800,
     icon: "layout",
     more: { label: "Explore Workflows", href: `${DOCS}/workflows/` },
   },
@@ -214,8 +214,8 @@ export const showcase: readonly Showcase[] = [
     body: "Typed records give people, agents and workflows somewhere to read and write structured work. This fictional pipeline shows stages, fit scores and next actions, with table and kanban views.",
     image: "/screens/highlight-tables.webp",
     alt: "The complete AgenticOS window showing a fictional sales pipeline as a Kanban board",
-    width: 2400,
-    height: 1500,
+    width: 2880,
+    height: 1800,
     icon: "layout",
     more: { label: "Explore Virtual Tables", href: `${DOCS}/virtual-tables/` },
   },
@@ -378,32 +378,26 @@ export const logoCloud: readonly LogoName[] = [
 
 export const controls = [
   {
-    art: "channel_tools",
     title: "Roles and groups",
-    body: "Roles define what people may do; groups define who you share with. Company sign-in through OIDC, LDAP or Kerberos.",
+    body: "Roles define what people may do. Groups define who you share with. Company sign-in through OIDC, LDAP or Kerberos.",
   },
   {
-    art: "clock",
     title: "Budgets",
     body: "Monthly budgets per agent and organization, checked before each model request.",
   },
   {
-    art: "ask_user",
     title: "Approvals",
     body: "Sensitive tools wait for a person. Every decision is recorded with who made it.",
   },
   {
-    art: "conversation_search",
     title: "Audit log",
     body: "Hash-chained per organization, verifiable and exportable.",
   },
   {
-    art: "guardrails",
     title: "Vault",
     body: "Envelope-encrypted credentials with a data key per secret. Values are never shown again.",
   },
   {
-    art: "sandbox",
     title: "Sandboxes",
     body: "Code runs in isolated containers with no network unless needed, and CPU, process and time limits.",
   },
@@ -414,7 +408,7 @@ export const comparison = [
     name: "AgenticOS",
     where: "Your infrastructure",
     source: "Apache-2.0",
-    models: "40+ providers, your team’s own subscriptions or local models",
+    models: "28 model providers, including local models",
     own: true,
   },
   {
@@ -457,12 +451,11 @@ export const subscriptionRoutes: readonly {
   {
     id: "sign-in",
     title: "Sign in from the console",
-    body: "Connect a personal account in Settings or the model picker. That person’s agents then run on it.",
+    body: "Connect a personal account in Settings or the model picker. It applies only to that person’s chats.",
     plans: [
-      { name: "Claude (Pro, Max)", logo: "claude" },
+      { name: "Claude Code (Pro, Max)", logo: "claude" },
       { name: "ChatGPT (Codex)", logo: "openai" },
       { name: "Google Antigravity", logo: "antigravity" },
-      { name: "GitHub Copilot", logo: "copilot" },
       { name: "Grok", logo: "grok" },
       { name: "Kimi Code", logo: "kimi" },
       { name: "Devin", logo: "devin" },
@@ -505,7 +498,7 @@ export const subscriptionRoutes: readonly {
 /** What sits beside personal plans, so the subscription angle never stands alone. */
 export const companyModels = {
   title: "For the whole company",
-  body: "Shared agents, schedules and workflows run on keys from 40+ providers, your Azure, Bedrock or Vertex contract, or open models on your hardware.",
+  body: "Shared agents, schedules and workflows run on company accounts, your Azure, Bedrock or Vertex contract, or open models on your hardware.",
 } as const;
 
 export const subscriptionTerms =
@@ -514,12 +507,12 @@ export const subscriptionTerms =
 export const setups = [
   {
     title: "Self-hosted, with hosted models",
-    body: "AgenticOS, documents and logs on your servers; models under your own contract, including Azure, Bedrock and Vertex.",
+    body: "Run AgenticOS on your servers and send model requests through your own provider contract with Azure, Bedrock or Vertex.",
     tags: ["Your servers", "Your contract", "Your keys"],
   },
   {
     title: "Fully local",
-    body: "Open models through Ollama or vLLM, local embeddings and parsers. Prompts and documents stay on your network.",
+    body: "Run models with Ollama or vLLM. For local processing, use local embeddings and parsers, and check where connected tools send data.",
     tags: ["Ollama", "vLLM", "Local parsers"],
   },
 ] as const;
@@ -555,7 +548,7 @@ export const faq = [
   },
   {
     q: "Can it use the AI subscriptions we already pay for?",
-    a: "Yes. Each person can sign in from the console with Claude (Pro or Max), ChatGPT through Codex, Google Antigravity, GitHub Copilot, Grok, Kimi Code, Devin or Meta AI, or add a plan key such as OpenCode Go, Kimi Code or the Z.AI GLM Coding Plan, and run agents on that plan with no metered API key. In the desktop app, local coding agents such as Claude Code, Codex, OpenCode or Cursor keep their own sign-in. A subscription stays personal: schedules, workflows, API calls and website visitors have no person behind them, so they run on company keys or your own models through Ollama or vLLM. Providers set their own terms for using a plan outside their apps; check them before relying on one.",
+    a: "Yes. Each person can sign in from the console with Claude (Pro or Max), ChatGPT through Codex, Google Antigravity, Grok, Kimi Code, Devin or Meta AI, or add a plan key such as OpenCode Go, Kimi Code or the Z.AI GLM Coding Plan, and run agents on that plan with no metered API key. In the desktop app, local coding agents such as Claude Code, Codex, OpenCode or Cursor keep their own sign-in. A subscription stays personal: schedules, workflows, API calls and website visitors have no person behind them, so they run on company keys or your own models through Ollama or vLLM. Providers set their own terms for using a plan outside their apps; check them before relying on one.",
   },
   {
     q: "How do we move people off personal AI accounts?",
@@ -575,7 +568,7 @@ export const faq = [
   },
   {
     q: "How is it different from ChatGPT Enterprise, Copilot Studio or n8n?",
-    a: "AgenticOS runs on your infrastructure with any of 40+ model providers or your team’s own subscriptions, and has no seat or credit fee of its own. It builds agents for the organization, published to chat, websites and APIs, rather than assistant seats for individual employees. It also includes a visual workflow canvas, virtual tables and routines; compare the nodes and integrations your task requires with n8n’s ecosystem.",
+    a: "AgenticOS runs on your infrastructure with your choice of model provider, and has no seat or credit fee of its own. It builds agents for the organization, published to chat, websites and APIs, rather than assistant seats for individual employees. It also includes a visual workflow canvas, virtual tables and routines; compare the nodes and integrations your task requires with n8n’s ecosystem.",
   },
   {
     q: "What does it take to run?",
@@ -873,11 +866,9 @@ export interface ExplorerTab {
   body: string;
   points: readonly [string, string, string];
   href: string;
-  /** Landing photograph behind the drawn window, from `public/images`. */
-  photo: string;
 }
 
-/** The capability explorer: one tab per part of the product, each with a drawn window over a landing photograph. */
+/** The capability explorer: one tab per part of the product, each with a code-drawn example. */
 export const explorer: readonly ExplorerTab[] = [
   {
     id: "agents",
@@ -890,7 +881,6 @@ export const explorer: readonly ExplorerTab[] = [
       "Publish once, answer in chat, Slack, Teams, WhatsApp or the API",
     ],
     href: `${DOCS}/first-agent/`,
-    photo: "/images/hero-bg-1600.webp",
   },
   {
     id: "chats",
@@ -903,7 +893,6 @@ export const explorer: readonly ExplorerTab[] = [
       "The sidebar shows which agent is working or waiting on you",
     ],
     href: `${DOCS}/projects/`,
-    photo: "/images/meadow-bg-1600.webp",
   },
   {
     id: "projects",
@@ -916,7 +905,6 @@ export const explorer: readonly ExplorerTab[] = [
       "Members read and continue each other’s chats",
     ],
     href: `${DOCS}/projects/`,
-    photo: "/images/storm-1600.webp",
   },
   {
     id: "memory",
@@ -929,7 +917,6 @@ export const explorer: readonly ExplorerTab[] = [
       "Private to you, or shared with the team, by access rule",
     ],
     href: `${DOCS}/reference/capabilities/#memory-files`,
-    photo: "/images/night-1600.webp",
   },
   {
     id: "computer",
@@ -942,20 +929,18 @@ export const explorer: readonly ExplorerTab[] = [
       "Require approval for each batch of actions, against a screenshot",
     ],
     href: `${DOCS}/reference/capabilities/#browser-automation`,
-    photo: "/images/cta-1400.webp",
   },
   {
     id: "tables",
     tab: "Tables",
-    title: "Typed tables your agents and workflows share.",
-    body: "Orders, leads or files to process, in tables that people, agents, workflows and the API all use.",
+    title: "Keep your pipeline up to date.",
+    body: "Change a deal’s stage, then switch to Board to see where it went. Your team and your agents work on the same records.",
     points: [
       "Typed columns, select options, defaults and views",
       "Every record shows who created and changed it",
       "Import and export CSV, or open a record as a document",
     ],
     href: `${DOCS}/virtual-tables/`,
-    photo: "/images/hero-bg-1600.webp",
   },
   {
     id: "workflows",
@@ -968,7 +953,6 @@ export const explorer: readonly ExplorerTab[] = [
       "A failed test run continues from the step that failed",
     ],
     href: `${DOCS}/workflows/`,
-    photo: "/images/meadow-bg-1600.webp",
   },
   {
     id: "knowledge",
@@ -981,7 +965,6 @@ export const explorer: readonly ExplorerTab[] = [
       "Embeddings stay in your database, separated per organization",
     ],
     href: `${DOCS}/file-processing/`,
-    photo: "/images/storm-1600.webp",
   },
   {
     id: "control",
@@ -994,7 +977,6 @@ export const explorer: readonly ExplorerTab[] = [
       "Alerts at the spending thresholds you set, per agent",
     ],
     href: `${DOCS}/governance/`,
-    photo: "/images/night-1600.webp",
   },
   {
     id: "triggers",
@@ -1007,6 +989,5 @@ export const explorer: readonly ExplorerTab[] = [
       "Results posted to the chat or channel your team reads",
     ],
     href: `${DOCS}/triggers/`,
-    photo: "/images/cta-1400.webp",
   },
 ];

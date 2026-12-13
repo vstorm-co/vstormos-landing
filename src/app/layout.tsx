@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
 import "./globals.css";
+import "./editorial.css";
 import "./capability-art.css";
 
 import { links, RELEASE, vstorm } from "@/content";
@@ -17,15 +18,6 @@ const inter = localFont({
   display: "swap",
 });
 
-const bricolage = localFont({
-  src: [
-    { path: "./fonts/bricolage-grotesque-latin.woff2", weight: "300 700" },
-    { path: "./fonts/bricolage-grotesque-latin-ext.woff2", weight: "300 700" },
-  ],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
 const geistMono = localFont({
   src: [{ path: "./fonts/geist-mono-latin.woff2", weight: "400 500" }],
   variable: "--font-geist-mono",
@@ -34,7 +26,7 @@ const geistMono = localFont({
 
 const title = "AgenticOS: open-source, self-hosted AI agent platform";
 const description =
-  "Open-source, self-hosted AI agent platform. Run governed AI agents on your servers, on 40+ model providers or the Claude and ChatGPT plans your team has.";
+  "Open-source, self-hosted AI agent platform. Run agents on your servers, connect company tools and set budgets and approvals for your team.";
 const ogImage = {
   url: "/images/og.jpg",
   width: 1200,
@@ -157,7 +149,7 @@ const structuredData = {
         "39 built-in capabilities: knowledge search with citations, a real web browser, a code sandbox, a coding agent (Claude Code or Codex), telephone calls, drawings, charts, apps, subagents, guardrails",
         "4,700+ MCP servers in the gallery",
         "Visual workflows, virtual tables, routines and voice calls",
-        "40+ model providers, local models through Ollama and vLLM, and each person's own subscriptions: Claude (Pro, Max), ChatGPT (Codex), Google Antigravity, GitHub Copilot, Grok, Kimi Code and coding plan keys",
+        "28 model providers, local models through Ollama and vLLM, and each person's own subscriptions: Claude (Pro, Max), ChatGPT (Codex), Google Antigravity, Grok, Kimi Code and coding plan keys",
         "Projects: shared files, instructions and a sandbox, with several people and agents in one live chat",
         "Web chat, website widget, hosted page, HTTP API, WebSocket, Slack, Microsoft Teams, Mattermost, Telegram, Discord, Matrix, SMS, email, iMessage, telephone calls, desktop and phone apps",
         "Budgets checked before each model call, approvals, roles and groups, a hash-chained audit log",
@@ -185,7 +177,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${bricolage.variable} ${geistMono.variable}`}
+      className={`${inter.variable} ${geistMono.variable}`}
     >
       <body>
         <script

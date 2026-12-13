@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 import { EXPLORER_WINDOWS, WINDOW_WIDTH } from "@/components/explorer-windows";
 import { Reveal, SectionHeading } from "@/components/ui";
 import { explorer } from "@/content";
-import { asset } from "@/lib/site";
+import "./demo.css";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const DWELL_MS = 7000;
@@ -55,7 +55,21 @@ export function Explorer() {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const visible = useInView(sectionRef, { amount: 0.35 });
   const reduce = useReducedMotion();
-  const running = auto && visible && !reduce;
+  const [hovered, setHovered] = useState(false);
+  const running = auto && visible && !reduce && !hovered;
+  useEffect(() => {
+    const followTabLink = () => {
+      const index = explorer.findIndex(item => "#platform-tab-" + item.id === location.hash);
+      if (index < 0) return;
+      setAuto(false);
+      setActive(index);
+      tabRefs.current[index]?.scrollIntoView({block:"nearest",inline:"center",behavior:"instant"});
+      sectionRef.current?.scrollIntoView({block:"start",behavior:"instant"});
+    };
+    followTabLink();
+    window.addEventListener("hashchange", followTabLink);
+    return () => window.removeEventListener("hashchange", followTabLink);
+  }, []);
 
   useEffect(() => {
     if (!running) return;
@@ -89,19 +103,20 @@ export function Explorer() {
   const tab = explorer[active];
   if (tab === undefined) return null;
   const Window = EXPLORER_WINDOWS[tab.id];
+  const interactive = ["agents", "tables", "control", "triggers", "computer"].includes(tab.id);
 
   return (
     <section id="platform" className="bg-paper px-5 pb-24 md:px-8 md:pb-32">
       <div className="mx-auto max-w-[1240px]">
         <SectionHeading
           eyebrow="The platform"
-          title="Everything a company agent needs,"
-          muted="in one place."
-          body="Agents, shared chats, projects, memory, browser and computer use, tables, workflows and the controls around them. Pick one to see it."
+          title="How teams use"
+          muted="AgenticOS."
+          body="Try the controls. Publish a change to an agent, move a lead to Won or review a draft before it goes out."
         />
 
         <Reveal className="mt-12 md:mt-16">
-          <div ref={sectionRef} className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-7">
+          <div ref={sectionRef} onFocusCapture={()=>setAuto(false)} onPointerDownCapture={()=>setAuto(false)} onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} className="grid scroll-mt-24 min-w-0 grid-cols-1 gap-5 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-7">
             <div
               role="tablist"
               aria-label="Parts of AgenticOS"
@@ -142,15 +157,15 @@ export function Explorer() {
               id="platform-panel"
               role="tabpanel"
               aria-labelledby={`platform-tab-${tab.id}`}
-              className="overflow-hidden rounded-[28px] bg-card ring-1 ring-line"
+              className="min-w-0 overflow-hidden rounded-[28px] bg-card ring-1 ring-line"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={tab.id}
-                  initial={reduce ? false : { opacity: 0, y: 14 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                  transition={{ duration: reduce ? 0 : 0.35, ease: EASE }}
+                  initial={reduce ? false : { opacity: 0, y: 6, scale: .976 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4, scale: 1.015 }}
+                  transition={{ duration: reduce ? 0 : 0.22, ease: EASE }}
                 >
                   <div className="grid gap-6 p-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 md:p-9">
                     <div>
@@ -178,18 +193,10 @@ export function Explorer() {
                     </div>
                   </div>
 
-                  <div className="relative isolate flex items-center justify-center overflow-hidden px-4 py-8 md:px-10 md:py-12 lg:h-[500px] lg:py-0">
-                    <img
-                      src={asset(tab.photo)}
-                      alt=""
-                      aria-hidden
-                      loading="lazy"
-                      className="absolute inset-0 -z-10 size-full object-cover brightness-[0.7] saturate-[1.1]"
-                    />
-                    <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_50%,rgba(91,91,214,0.25),transparent_70%)]" />
-                    <Fit width={WINDOW_WIDTH[tab.id]}>
-                      <Window />
-                    </Fit>
+                  <div className="example-paper" data-window={tab.id}>
+                    {tab.id === "tables" ? <Window /> : interactive ?
+                      <div className="demo-live"><Window /></div> :
+                      <Fit width={WINDOW_WIDTH[tab.id]}><Window /></Fit>}
                   </div>
                 </motion.div>
               </AnimatePresence>

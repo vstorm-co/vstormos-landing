@@ -57,7 +57,7 @@ export function Everywhere() {
               <div className="device-camera" aria-hidden />
               <div className="device-screen-power">
               <div className="device-desktop-toolbar" aria-hidden><span /><span /><span /><p>AgenticOS · Company workspace</p></div>
-              <img src={asset("/screens/devices/desktop-chat.webp")} width={1440} height={900} alt="Full AgenticOS chat with the prepared Revenue Pulse sales review and console navigation" loading="lazy" className="device-desktop-screen" />
+              <img src={asset("/screens/devices/desktop-chat.webp")} width={1440} height={900} alt="AgenticOS chat showing the team reviewing an offer and building a quote calculator" loading="lazy" className="device-desktop-screen" />
               </div>
               <motion.div aria-hidden className="device-screen-shade" style={reduced ? undefined : { opacity: screenShade }} />
             </motion.div>

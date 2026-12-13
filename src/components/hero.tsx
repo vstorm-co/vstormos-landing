@@ -8,6 +8,11 @@ import {
   Check,
   ChevronDown,
   FileText,
+  Search,
+  SquarePen,
+  ChevronRight,
+  PanelLeft,
+  ChevronsUpDown,
   Plus,
   ArrowUp,
 } from "lucide-react";
@@ -16,7 +21,7 @@ import { Mark, ServiceIcon, providerGlyph } from "@/components/brand-icon";
 import { GithubStars } from "@/components/github-stars";
 import { AAIF_AWARD_SOURCE } from "@/components/recognition";
 import { ButtonLink } from "@/components/ui";
-import { heroModels, vstorm } from "@/content";
+import { heroModels } from "@/content";
 import { asset, assetSet } from "@/lib/site";
 import "./launch.css";
 
@@ -59,21 +64,45 @@ const examples = [
   },
 ] as const;
 
-function ExampleChat() {
-  const [selected, setSelected] = useState<(typeof examples)[number]>(
-    examples[0],
-  );
+type Team = (typeof examples)[number];
 
+function ExampleChat({
+  selected,
+  setSelected,
+}: {
+  selected: Team;
+  setSelected: (item: Team) => void;
+}) {
+  const [spin, setSpin] = useState(0);
+  const next =
+    examples[(examples.indexOf(selected) + 1) % examples.length] ?? examples[0];
   return (
     <div className="launch-demo">
-      <div className="launch-sun" aria-hidden />
-      <img
+      <button
         className="launch-mascot"
-        src={asset("/images/blobby-a.webp")}
-        alt=""
-        width="550"
-        height="550"
-      />
+        type="button"
+        aria-label={"Show the next example, " + next.team}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setSpin((n) => n + 1);
+        }}
+        onClick={() => {
+          setSpin((n) => n + 1);
+          setSelected(next);
+        }}
+      >
+        <img
+          src={asset("/images/blobby-a.webp")}
+          alt=""
+          width="550"
+          height="550"
+        />
+        <span
+          key={spin}
+          style={{
+            backgroundImage: "url(" + asset("/images/blobby-turn.webp") + ")",
+          }}
+        />
+      </button>
       <div
         className="launch-window"
         role="group"
@@ -87,50 +116,95 @@ function ExampleChat() {
           </span>
           <span>agenticos.your-company.com</span>
         </div>
-        <div className="launch-room" aria-live="polite" aria-atomic="true">
-          <div className="launch-thread" key={selected.team}>
-            <div className="launch-question">{selected.question}</div>
-            <div className="launch-agent">
-              <img
-                src={asset("/images/" + selected.avatar + ".webp")}
-                alt=""
-                width="36"
-                height="36"
-              />
-              {selected.agent}
+        <div className="launch-workspace">
+          <aside className="launch-inbox">
+            <div className="launch-inbox-heading" aria-hidden="true">
+              <PanelLeft size={16} /> Chats <Search size={16} />
+              <SquarePen size={16} />
             </div>
-            <p className="launch-answer">{selected.answer}</p>
-            <p className="launch-detail">{selected.detail}</p>
-            <div className="launch-record">
-              <FileText size={22} strokeWidth={1.7} aria-hidden />
-              <div>
-                {selected.source}
-                <small>{selected.record}</small>
+            <div className="launch-inbox-label">Agents</div>
+            <div
+              role="group"
+              aria-label="Choose a team example"
+              className="launch-teams"
+            >
+              {examples.map((item) => (
+                <button
+                  key={item.team}
+                  type="button"
+                  aria-pressed={selected === item}
+                  onClick={() => setSelected(item)}
+                >
+                  <img
+                    src={asset("/images/" + item.avatar + ".webp")}
+                    alt=""
+                    width="26"
+                    height="26"
+                    aria-hidden
+                  />
+                  {item.team}
+                </button>
+              ))}
+            </div>
+
+            <div className="launch-project-list" aria-hidden="true">
+              <div className="launch-inbox-label">Projects</div>
+              {["Supplier contracts", "Aster renewal", "Q1 launch"].map(
+                (project) => (
+                  <span key={project}>
+                    <ChevronRight size={14} />
+                    {project}
+                  </span>
+                ),
+              )}
+            </div>
+          </aside>
+          <div className="launch-room" aria-live="polite" aria-atomic="true">
+            <div className="launch-thread" key={selected.team}>
+              <div className="launch-question">{selected.question}</div>
+              <div className="launch-agent">
+                <img
+                  src={asset("/images/" + selected.avatar + ".webp")}
+                  alt=""
+                  width="36"
+                  height="36"
+                />
+                {selected.agent}
               </div>
-              <strong>{selected.value}</strong>
-              <Check color="#167d63" size={18} strokeWidth={2.25} aria-hidden />
+              <p className="launch-answer">{selected.answer}</p>
+              <p className="launch-detail">{selected.detail}</p>
+              <div className="launch-record">
+                <FileText size={22} strokeWidth={1.7} aria-hidden />
+                <div>
+                  {selected.source}
+                  <small>{selected.record}</small>
+                </div>
+                <strong>{selected.value}</strong>
+                <Check
+                  color="#167d63"
+                  size={18}
+                  strokeWidth={2.25}
+                  aria-hidden
+                />
+              </div>
             </div>
-          </div>
-          <div className="launch-composer" aria-hidden>
-            <Plus size={16} /> Reply to {selected.agent}… <ArrowUp size={25} />
+            <div className="launch-composer" aria-hidden>
+              <span>Message {selected.agent}</span>
+              <div>
+                <Plus size={17} />
+                <img
+                  src={asset("/images/" + selected.avatar + ".webp")}
+                  alt=""
+                  width="20"
+                  height="20"
+                />{" "}
+                {selected.agent}
+                <ChevronsUpDown size={13} />
+                <ArrowUp size={28} />
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div
-        role="group"
-        aria-label="Choose a team example"
-        className="launch-teams"
-      >
-        {examples.map((item) => (
-          <button
-            key={item.team}
-            type="button"
-            aria-pressed={selected === item}
-            onClick={() => setSelected(item)}
-          >
-            {item.team}
-          </button>
-        ))}
       </div>
     </div>
   );
@@ -157,6 +231,7 @@ function ModelList() {
 }
 
 export function Hero() {
+  const [selected, setSelected] = useState<Team>(examples[0]);
   return (
     <section id="top" className="launch-hero">
       <img
@@ -170,6 +245,7 @@ export function Hero() {
         fetchPriority="high"
       />
       <div className="launch-valley" aria-hidden />
+      <div className="launch-sun" aria-hidden />
       <svg
         className="launch-hills"
         aria-hidden
@@ -208,6 +284,31 @@ export function Hero() {
           />
         ))}
       </svg>
+      <div className="launch-orbit">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1600 600"
+          preserveAspectRatio="none"
+        >
+          <path d="M-100 540C170 -110 1070 -240 1650 360" />
+          <path d="M-40 292C320 660 1190 680 1680 -90" />
+        </svg>
+        {[examples[0], examples[1]].map((item) => (
+          <button
+            type="button"
+            key={item.team}
+            aria-label={"Show " + item.team + " example"}
+            onClick={() => setSelected(item)}
+          >
+            <img
+              src={asset("/images/" + item.avatar + ".webp")}
+              alt=""
+              width="220"
+              height="220"
+            />
+          </button>
+        ))}
+      </div>
       <div className="launch-layout">
         <div className="launch-copy">
           <a className="launch-kicker" href={asset("/product/")}>
@@ -216,12 +317,11 @@ export function Hero() {
           </a>
           <h1>
             AI agents for <br />
-            your <em>whole</em> <br />
-            <em>company.</em>
+            your whole company.
           </h1>
           <p>
-            Give agents your company’s knowledge and tools. Put them to work on
-            your own servers. You decide what needs approval.
+            Run agents on your servers. Connect your tools and knowledge, then
+            choose which actions need approval.
           </p>
           <div className="launch-actions">
             <ButtonLink href="#quickstart" tone="white" className="h-12 px-6">
@@ -230,14 +330,10 @@ export function Hero() {
             </ButtonLink>
             <LaunchFilm />
           </div>
-          <div className="launch-help">
-            <a href={vstorm.contact}>
-              Book a demo <ArrowUpRight size={15} aria-hidden />
-            </a>
-            <i /> Apache-2.0 <i /> <span>Built on Pydantic AI</span>
-          </div>
         </div>
-        <ExampleChat />
+        <div className="launch-stage">
+          <ExampleChat selected={selected} setSelected={setSelected} />
+        </div>
       </div>
       <div className="launch-foot">
         <a href="#subscriptions">
@@ -260,7 +356,7 @@ export function RecognitionStrip() {
     <div className="launch-recognition">
       <a href={AAIF_AWARD_SOURCE} target="_blank" rel="noreferrer">
         <Award size={18} aria-hidden />
-        AAIF Open Agentic AI Innovation Award 2026{" "}
+        Vstorm · AAIF Innovation Award 2026{" "}
         <ArrowUpRight size={15} aria-hidden />
       </a>
       <a

@@ -162,12 +162,7 @@ export function Showcase() {
             onMouseLeave={() => setPaused(false)}
             className="grain relative overflow-hidden rounded-[24px] bg-violet md:rounded-[30px]"
           >
-            <img
-              src={asset("/images/cta-1400.webp")}
-              alt=""
-              className="absolute inset-0 size-full scale-110 object-cover opacity-75 blur-[3px]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-br from-violet/80 via-violet/30 to-violet/10" />
+            <div className="absolute inset-0 bg-linear-to-br from-[#1d1931] to-[#4339a3]" />
 
             <div className="relative grid gap-7 p-4 pt-7 sm:p-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,2.3fr)] lg:items-center lg:gap-12 lg:p-12">
               <div className="min-h-[170px] px-2 text-white sm:px-0 lg:min-h-0">

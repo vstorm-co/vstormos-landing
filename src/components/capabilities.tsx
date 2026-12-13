@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { CapabilityArt } from "@/components/capability-art";
+import { StudioArt } from "@/components/studio-art";
 import { Reveal, SectionHeading } from "@/components/ui";
 import { capabilityGroups, links } from "@/content";
 import { asset, assetSet } from "@/lib/site";
@@ -39,38 +39,28 @@ export function Capabilities() {
       <div className="relative mx-auto max-w-[1240px]">
         <SectionHeading
           tone="dark"
-          eyebrow="What ships today"
-          title="39 built-in capabilities,"
-          muted="switched on per agent."
-          body="Switch each one on per agent and test it in the chat beside it. Plus any MCP tool, and capabilities your engineers write in Python."
+          eyebrow="Capabilities"
+          title="Choose what each"
+          muted="agent can do."
+          body="Test tools in a draft before sharing an agent. Start with 39 built-in capabilities, connect an MCP server or add your own Python code."
         />
 
-        <div className="rail sm:grid mt-14 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="rail sm:grid mt-14 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {capabilityGroups.map((group, index) => (
             <Reveal key={group.title} delay={(index % 3) * 0.07} className="h-full">
               <article className="spotlight group flex h-full flex-col overflow-hidden rounded-[22px] bg-card shadow-[0_30px_60px_-36px_rgba(0,0,0,0.6)] ring-1 ring-white/10 transition-transform duration-500 ease-out-soft hover:-translate-y-1">
                 <div className="relative overflow-hidden border-b border-line">
-                  <CapabilityArt
-                    id={group.art}
-                    className="transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
-                  />
-                  <span className="absolute right-3 top-3 rounded-full bg-white/85 px-2.5 py-1 font-mono text-[11px] font-medium text-ink-soft shadow-sm backdrop-blur">
-                    {group.names.length} {group.names.length === 1 ? "capability" : "capabilities"}
-                  </span>
+                  <StudioArt id={group.art} />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display text-[20px] font-medium tracking-[-0.02em] text-ink">{group.title}</h3>
                   <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{group.body}</p>
-                  <ul className="mt-5 flex flex-wrap gap-1.5 pt-1">
-                    {group.names.map((name) => (
-                      <li
-                        key={name}
-                        className="rounded-full bg-paper px-2.5 py-1 text-[12.5px] font-medium text-ink-soft ring-1 ring-line"
-                      >
-                        {name}
-                      </li>
-                    ))}
-                  </ul>
+                  <details className="control-detail mt-5">
+                    <summary className="text-sm">{group.names.length} {group.names.length === 1 ? "capability" : "capabilities"}</summary>
+                    <ul className="grid gap-1.5 text-sm text-ink-soft">
+                      {group.names.map((name) => <li key={name}>{name}</li>)}
+                    </ul>
+                  </details>
                 </div>
               </article>
             </Reveal>

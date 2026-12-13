@@ -25,8 +25,8 @@ function useNavigation(alwaysSolid: boolean) {
     let wasSolid = false;
     return watchPageScroll(() => {
       const height = window.innerHeight;
-      const hero = document.getElementById("top");
-      const threshold = Math.min(hero ? hero.offsetHeight - 80 : height, height * 0.9);
+      // Make the bar opaque before the first line of content passes underneath.
+      const threshold = 26;
       // The order of the links in the header can differ from their order on the page.
       const sections = SECTION_IDS.flatMap((id) => {
         const element = document.getElementById(id);
@@ -49,7 +49,7 @@ function useNavigation(alwaysSolid: boolean) {
 }
 
 /**
- * Transparent over the hero's sky; a paper bar once the page scrolls past it.
+ * Transparent at the top, then opaque while the page scrolls under the navigation.
  * `home` is prefixed to the in-page links, so a page other than the home page
  * (`asset("/")`) sends them back to the home page's sections. `solid` keeps the
  * paper bar from the start, for a page whose top band is light.

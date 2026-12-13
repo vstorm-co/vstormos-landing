@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Dark surfaces, agent avatars and the folded A. */
@@ -12,10 +12,10 @@
   /* The second phrase of a heading on light surfaces; `blob` takes that role on dark ones. */
   --color-accent: #4f3fd9;
 
-  --color-ink: #16141f;
+  --color-ink: #1d1931;
   --color-ink-soft: #3b3846;
-  --color-muted: #6e6b79;
-  --color-faint: #96929f;
+  --color-muted: #605e6a;
+  --color-faint: #706e7b;
   --color-paper: #f6f5f1;
   --color-card: #ffffff;
   --color-line: #e7e4dd;
@@ -159,10 +159,27 @@
 
 @utility display-tight {
   font-family: var(--font-display);
-  letter-spacing: -0.035em;
-  line-height: 1.02;
-  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.039em;
+  line-height: 1.08;
 }
+
+.section-label {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--color-accent);
+  font:500 12px var(--font-mono);
+  text-transform:uppercase;
+  letter-spacing:.075em;
+}
+.section-label::before {
+  content:"";
+  width:24px;
+  height:2px;
+  background:currentColor;
+}
+.section-label-dark{color:var(--color-blob)}
+.section-label-dark::before{background:#ff955f}
 
 @property --beam-angle {
   syntax: "<angle>";

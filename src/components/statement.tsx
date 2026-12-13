@@ -9,16 +9,16 @@ export function Statement() {
       <div className="mx-auto max-w-[1176px]">
         <Reveal className="grid items-end gap-6 md:grid-cols-[1.4fr_1fr] md:gap-16">
           <h2 className="display-tight text-balance text-[clamp(2.6rem,5vw,5rem)] font-medium leading-[.99]">
-            A question today.{" "}
-            <span className="text-accent">A routine tomorrow.</span>
+            Your team clocks out.{" "}
+            <span className="text-accent">AgenticOS keeps working.</span>
           </h2>
           <p className="max-w-[44ch] text-pretty text-[17px] leading-relaxed text-ink-soft md:text-[19px]">
-            Ask about one invoice in chat. Connect the ledger and schedule a
-            check for every new invoice. In the morning, Finance can open the
-            matches and decide what to do.
+            Schedule an overnight check against your ledger. In the morning,
+            Finance gets a list of possible duplicate payments with the
+            original invoices attached.
           </p>
         </Reveal>
-        <ol className="my-12 grid gap-3 md:my-16 md:grid-cols-3">
+        <ol className="shift-story my-10 grid md:my-14 md:grid-cols-3">
           {[
             [
               "18:00",
@@ -28,8 +28,8 @@ export function Statement() {
             ],
             [
               "22:00",
-              "Finance checks the ledger.",
-              "The agent matches the supplier, invoice ID and total.",
+              "The agent checks the ledger.",
+              "It matches the supplier, invoice number and total.",
               "lavender",
             ],
             [
@@ -41,7 +41,7 @@ export function Statement() {
           ].map(([time, title, body, agent], i) => (
             <li
               key={time}
-              className="relative isolate overflow-hidden rounded-[26px] bg-violet-deep p-7 text-white md:p-8"
+              className="relative isolate overflow-hidden bg-violet-deep p-7 text-white md:p-8"
             >
               <img
                 src={asset(
@@ -67,7 +67,7 @@ export function Statement() {
                   className="w-16 rotate-12 md:w-[26%]"
                 />
               </div>
-              <h3 className="mt-24 text-balance font-display text-[24px] font-medium leading-[1.08] tracking-[-.03em] md:mt-36">
+              <h3 className="mt-16 text-balance font-display text-[24px] font-medium leading-[1.08] tracking-[-.03em] md:mt-32">
                 {title}
               </h3>
               <p className="mt-2 text-pretty text-[15px] leading-snug text-white/90">

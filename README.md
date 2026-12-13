@@ -156,13 +156,13 @@ scripts/              logo and contributor generators
 
 ## Sources and licences
 
-- **Fonts:** Bricolage Grotesque, Inter and Geist Mono, SIL Open Font License 1.1, vendored in
+- **Fonts:** Inter and Geist Mono, SIL Open Font License 1.1, vendored in
   `src/app/fonts/` (see `OFL.txt`). The build fetches nothing from a font CDN.
 - **Service logos:** the [`logos`](https://github.com/gilbarbara/logos) set, CC0, through
   `@iconify-json/logos`. Brand glyphs in `src/lib/brand-glyphs.ts` come from the AgenticOS console
   (Simple Icons CC0, Font Awesome Free CC BY 4.0, @lobehub/icons MIT). The marks are their owners'
   trademarks; the footer states they identify connection options and imply no partnership.
-- **Capability illustrations** and **console screenshots:** from the AgenticOS repository.
+- **Console screenshots and in-app diagrams** come from the AgenticOS repository. The landing cards use original SVG scenes in `src/components/studio-art.tsx`.
 - **Photography and the engraving:** generated landscape images, layered and recoloured for the page.
   Trail Supply product photos are illustrative Unsplash images; source URLs, license and
   hashes are recorded in `public/screens/trail-supply/images.json`. Products and policies
@@ -201,7 +201,11 @@ Set `PREVIEW_URL` to test a different URL and `PLAYWRIGHT_PACKAGE` to use an exi
 installation. The check covers wheel input, anchor offsets, the active navigation item, off-screen
 animations, the floating demo button, the mobile menu and film playback.
 
-The hero shows three interactive examples built in React. The prompts and figures illustrate Finance, Support and Operations. Existing product and control screenshots keep the complete console window.
+The hero shows three interactive examples built in React. The prompts and figures illustrate Finance, Support and Operations. The A turns once using a local 56-frame WebP strip. A native CSS scroll timeline levels the workspace and moves the landscape in depth. The page uses a still logo and a flat workspace with reduced motion. Without scroll timelines the workspace stays flat.
+
+The Subscriptions preview follows the Settings table in the December 13 console build. Its two sample account names and connected states are illustrative. Workflows and Spend open full captures. The console images come from the AgenticOS README and light-mode captures in the same build. The Trail Supply article keeps its own capture of the recorded shopping experiment.
+
+Click the A to cycle through team examples. Selecting a colored agent opens its conversation. In the product explorer, the agent builder, approval decisions, trigger switches and Leads views are local interactive examples. Visit `/#platform-tab-tables` to open the table directly. Edits last until the example unmounts and never reach a backend. Run `node scripts/check-interactions.mjs` to exercise them at five viewport sizes, including touch and reduced motion.
 
 The launch film loads only when a visitor opens the player. The 720p web edition has English and Polish WebVTT tracks in `public/launch`. The landscape and Blobby A portraits are local WebP files. Run `node scripts/check-brand.mjs` after a static build to check both the artwork and the film assets. The same check works on a GitHub Pages build with a base path.
 
@@ -211,8 +215,8 @@ The home page's Browser, desktop and mobile section uses real console captures i
 and phone frames. A shared Motion scroll timeline opens the laptop around its hinge, levels the perspective and brings the phone into view. The metal frame includes a labelled keyboard, speaker grilles and trackpad; the phone uses one clipped glass surface, vector status icons and side buttons. Platform rows use generated browser and operating-system marks (macOS, Windows, Linux, iOS and Android). The keyboard deck stays anchored; there is no timed bounce or animated brightness filter. The approach follows the scroll-driven pattern in Aceternity UI’s MacBook Scroll (https://ui.aceternity.com/components/macbook-scroll), using the existing Motion dependency.
 Reduced-motion preferences show the final static composition.
 
-- `public/screens/devices/desktop-chat.webp`: prepared Revenue Pulse conversation from the AgenticOS
-  README source captures; fictional sales data, complete console navigation.
+- `public/screens/devices/desktop-chat.webp`: shared quote calculator conversation from the AgenticOS
+  README source captures, with fictional offer data and complete console navigation.
 - `public/screens/devices/mobile-chat.jpg`: browser-use capture on 3 November 2026 at 390×844 CSS pixels
   (390×844 native JPEG). A real AgenticOS response compares fictional campaign costs per lead: €37.50,
   €30.77 and €42.86. Conversation: `1f5c6f22-bb3b-4b0c-945c-bdc2694a6415` on the test deployment.

@@ -241,7 +241,7 @@ export function Coding() {
     <section id="coding" className="bg-paper px-5 pb-24 md:px-8 md:pb-32">
       <div className="mx-auto max-w-[1240px]">
         <SectionHeading
-          eyebrow="New · Coding agents"
+          eyebrow="Coding agents"
           title="Claude Code and Codex,"
           muted="on your team."
           body="Any agent can hand software work to Claude Code or Codex in its sandbox, or to the coding agent on your own computer, in a folder you approve."

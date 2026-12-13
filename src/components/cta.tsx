@@ -10,17 +10,17 @@ export function Cta() {
       <Reveal className="mx-auto max-w-[1240px]">
         <div className="grain relative isolate overflow-hidden rounded-[32px] bg-violet">
           <img
-            src={asset("/images/cta-2800.webp")}
-            srcSet={assetSet("/images/cta-1400.webp 1400w, /images/cta-2800.webp 2800w")}
+            src={asset("/images/night-3200.webp")}
+            srcSet={assetSet("/images/night-1600.webp 1600w, /images/night-3200.webp 3200w")}
             sizes="(min-width: 1240px) 1240px, 100vw"
             alt=""
             loading="lazy"
             className="absolute inset-0 -z-10 size-full object-cover object-[70%_50%]"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-violet/75 via-violet/35 to-transparent" />
-          <img alt="" width="550" height="550" src={asset("/images/blobby-a.webp")} loading="lazy" className="absolute bottom-[13%] right-[8%] hidden w-[28%] rotate-[7deg] lg:block" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-violet-deep via-violet/60 to-transparent" />
+          <img alt="" width="550" height="550" src={asset("/images/blobby-a.webp")} loading="lazy" className="closing-a absolute bottom-[13%] right-[8%] hidden w-[28%] rotate-[7deg] lg:block" />
           <div className="flex min-h-[440px] flex-col items-start justify-center p-8 md:min-h-[480px] md:p-16">
-            <Eyebrow tone="dark">Start now</Eyebrow>
+            <Eyebrow tone="dark">Your first routine</Eyebrow>
             <h2 className="display-tight mt-6 max-w-[16ch] text-[clamp(2.2rem,5vw,4rem)] font-medium text-white">
               Which task should be ready by morning?
             </h2>

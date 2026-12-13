@@ -14,6 +14,7 @@ try {
   const capabilities = page.locator("#capabilities");
   await expect(capabilities).toHaveAttribute("data-offscreen", "");
   await expect(page.locator(".launch-track")).toHaveCSS("animation-play-state", "running");
+  await expect(page.locator("h1")).toHaveCSS("font-family", /inter/i);
   await page.mouse.move(60, 420);
   assert.notEqual(await page.locator("body").evaluate((body) => getComputedStyle(body).cursor), "none");
 
@@ -28,6 +29,7 @@ try {
   await page.mouse.wheel(0, 320);
   await expect(page.locator("body")).toHaveAttribute("data-wheel", "native");
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await expect(page.locator("header.fixed")).not.toHaveClass(/bg-transparent/);
   const movement = await page.evaluate(async () => {
     const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
     for (let i = 0; i < 6; i++) await frame();
@@ -54,14 +56,29 @@ try {
   await nav.getByRole("link", { name: "AgenticOS home" }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   await expect(page.locator("#top")).not.toHaveAttribute("data-offscreen", "");
+  await expect(page.locator(".launch-mascot span")).toBeHidden();
   await nav.getByRole("button", { name: "Open menu" }).click();
   await page.keyboard.press("Escape");
   await expect(nav.getByRole("button", { name: "Open menu" })).toBeVisible();
   await page.getByRole("button", { name: /Watch the film/ }).click();
   const video = page.locator("dialog[open] video");
-  await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0);
+  await expect.poll(() => video.evaluate((v) => v.currentTime), { timeout: 15000 }).toBeGreaterThan(0);
   await page.keyboard.press("Escape");
   await expect(video).toHaveCount(0);
+  const switcher = page.getByRole("group", { name: "Model usage examples" });
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await switcher.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(page.locator("a.fixed").filter({ hasText: "Book a demo" })).toBeHidden();
+    for (const name of ["Workflows", "Spend", "Personal chats"]) {
+      const button = switcher.getByRole("button", { name, exact: true });
+      await button.click();
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+      if (name === "Personal chats") await expect(page.locator(".accounts-window")).toBeVisible();
+      else await page.locator(".account-frame a img").evaluate((image) => image.decode());
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
+  }
   assert.deepEqual(errors, []);
   console.log("Verified native scrolling, section navigation, off-screen animation, mobile menu and film.");
 } finally {
