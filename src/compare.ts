@@ -50,7 +50,7 @@ export const SCREENS = {
     src: "/screens/approvals.webp",
     width: 1600,
     height: 1000,
-    alt: "The Approvals tab of the Activity page, with approved, rejected and expired example requests and their decision history.",
+    alt: "Activity lists approval decisions, their requesters and the time of each decision.",
     caption:
       "Approval requests and their recorded decisions stay in one place.",
   },
@@ -63,26 +63,26 @@ export const SCREENS = {
   },
   builder: {
     src: "/screens/highlight-builder-test.webp",
-    width: 2400,
-    height: 1500,
-    alt: "The Finance Analyst’s capability cards beside its draft test panel, ready for a sample question.",
+    width: 2880,
+    height: 1800,
+    alt: "Finance Analyst instructions beside a test calculation on a sample invoice.",
     caption:
-      "Configure capabilities and open the draft test panel before publishing.",
+      "Check an invoice calculation beside the draft instructions before publishing.",
   },
   subagents: {
     src: "/screens/highlight-subagents.webp",
-    width: 2400,
-    height: 1500,
-    alt: "A Chief of Staff agent's pricing review brief, written from what the Sales Researcher and Finance Analyst agents found.",
+    width: 2880,
+    height: 1800,
+    alt: "The Chief of Staff gathers pricing, payments and delivery information for an Aster renewal meeting.",
     caption: "Agents hand parts of a job to each other and write up one brief.",
   },
   app: {
     src: "/screens/highlight-app.webp",
-    width: 2400,
-    height: 1500,
-    alt: "Northline supply and production App with a European supplier map, delivery exceptions and assembly windows.",
+    width: 2880,
+    height: 1800,
+    alt: "An interactive quote calculator with seat count, monthly price and discount request.",
     caption:
-      "A prepared supply and production planning App with fictional shipments; no ERP or carrier is connected.",
+      "A sales rep can adjust a quote and request a discount from one app.",
   },
 } as const satisfies Record<string, Screen>;
 

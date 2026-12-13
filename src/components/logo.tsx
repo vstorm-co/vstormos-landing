@@ -1,31 +1,19 @@
-/** The AgenticOS mark ("Ink on violet"), the same paths as `docs/assets/logo.svg` in the product repo. */
+import { asset } from "@/lib/site";
+
+/** Standalone mark for compact, labelled UI. Agents keep their own avatars. */
 export function LogoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 104 104" className={className} aria-hidden xmlns="http://www.w3.org/2000/svg">
-      <rect width="104" height="104" rx="30" fill="#2b2547" />
-      <g transform="translate(10 10) scale(0.84)">
-        <path
-          fill="#bbd1ff"
-          d="M84.91 51.44C84.91 71.47 72.07 83.63 50.89 83.63C29.72 83.63 16.87 71.47 16.87 51.44C16.87 31.41 29.72 19.26 50.89 19.26C72.07 19.26 84.91 31.41 84.91 51.44Z"
-        />
-        <g fill="#0b0f18">
-          <path d="M47.24 45.43C47.13 52.95 46.91 53.47 43.77 53.42C40.64 53.37 40.43 52.85 40.54 45.34C40.65 37.82 40.87 37.3 44.01 37.35C47.14 37.4 47.35 37.92 47.24 45.43Z" />
-          <path d="M65.15 45.55C65.37 54.87 65.14 55.52 61.7 55.6C58.26 55.68 58 55.04 57.79 45.72C57.57 36.41 57.79 35.76 61.24 35.68C64.68 35.59 64.93 36.24 65.15 45.55Z" />
-        </g>
-      </g>
-    </svg>
-  );
+  return <img src={asset("/logo.svg")} width={256} height={256} className={className} alt="" />;
 }
 
-export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
+/** The A is part of the outlined wordmark. Keep one accessible name for the entire image. */
+export function Logo({ tone = "dark", className = "h-7 w-auto" }: { tone?: "dark" | "light"; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <LogoMark className="size-8 rounded-[10px] ring-1 ring-white/10" />
-      <span
-        className={`font-display text-[19px] font-semibold tracking-[-0.02em] ${tone === "light" ? "text-white" : "text-ink"}`}
-      >
-        AgenticOS
-      </span>
-    </span>
+    <img
+      src={asset(tone === "light" ? "/agenticos-on-dark.svg" : "/agenticos.svg")}
+      width={1483}
+      height={302}
+      alt="AgenticOS"
+      className={className}
+    />
   );
 }

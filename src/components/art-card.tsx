@@ -1,11 +1,17 @@
 import type { ReactNode } from "react";
 
-import { CapabilityArt } from "@/components/capability-art";
+import { asset } from "@/lib/site";
 
-/**
- * The card the capability and use-case sections are built from: an isometric
- * scene on top, then a title, a line of body and whatever the section adds.
- */
+const objects = {
+  code_execution: "sandbox",
+  context: "knowledge",
+  subagents: "subagents",
+  web_fetch: "browser_use",
+  tool_search: "works",
+  planning: "server",
+  skills: "guardrails",
+} as const;
+
 export function ArtCard({
   art,
   badge,
@@ -14,7 +20,7 @@ export function ArtCard({
   children,
   className = "",
 }: {
-  art: string;
+  art: keyof typeof objects;
   badge?: ReactNode;
   title: ReactNode;
   body?: ReactNode;
@@ -22,13 +28,13 @@ export function ArtCard({
   className?: string;
 }) {
   return (
-    <article className={`spotlight lift group flex h-full flex-col overflow-hidden rounded-[22px] bg-card ring-1 ring-line ${className}`}>
-      <div className="relative overflow-hidden border-b border-line">
-        <CapabilityArt id={art} className="transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]" />
+    <article
+      className={`spotlight lift group flex h-full flex-col overflow-hidden rounded-[22px] bg-card ring-1 ring-line ${className}`}
+    >
+      <div className="guide-model">
+        <img src={asset(`/crew/${objects[art]}.webp`)} alt="" loading="lazy" width={360} height={308} />
         {badge ? (
-          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[11px] font-medium text-ink-soft shadow-sm backdrop-blur">
-            {badge}
-          </span>
+          <span className="absolute left-5 top-4 text-[14px] font-bold text-ink-soft">{badge}</span>
         ) : null}
       </div>
       <div className="flex flex-1 flex-col p-6">

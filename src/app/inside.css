@@ -1,0 +1,117 @@
+/* Keep the product guide and the long-form reading pages in the same studio. */
+.inside-hero {
+  isolation:isolate;
+  overflow:clip;
+  background:radial-gradient(ellipse 52% 85% at 75% 52%,#d1cdff 0%, #ebeaff 52%,transparent 100%),linear-gradient(120deg,#fefcf9,#f7f6fe);
+  border-radius:0 0 var(--curve) var(--curve);
+  padding:clamp(128px,10.6vw,174px) 0 clamp(56px,6.6vw,102px);
+  margin-bottom:var(--space);
+}
+.inside-hero > div {
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  align-items:center;
+  gap:4%;
+  width:var(--studio-width);
+  max-width:1420px;
+  margin:auto;
+}
+.inside-copy h1, .comparison-show h1, .studio-privacy h1 {
+  font:635 clamp(46px,5.5vw,86px)/1.012 var(--font-inter), sans-serif;
+  letter-spacing:-.062em;
+  text-wrap:balance;
+}
+.inside-copy h1 span {color:var(--color-accent)}
+.inside-copy > p {
+  margin-top:clamp(20px,2.1vw,32px);
+  max-width:48ch;
+  font-size:clamp(18px,1.42vw,22px);
+  color:var(--color-ink-soft);
+  line-height:1.52;
+  text-wrap:pretty;
+}
+.inside-copy .crew-kicker {flex-wrap:wrap}
+.inside-copy .crew-kicker a:hover, .inside-copy nav a:hover {color:var(--color-accent)}
+.inside-links {display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:clamp(22px,2.5vw,38px)}
+.inside-links a {font-weight:680;min-height:50px;font-size:16px}
+.inside-cta {display:inline-flex; align-items:center;gap:12px;padding:12px 23px;border-radius:100px;background:var(--coal);color:white}
+.inside-cta:hover {background:var(--color-accent)}
+.inside-note {font-size:15px;color:var(--color-muted);max-width:51ch;margin-top:24px}
+.inside-note nav {font-weight:730}
+.inside-model {
+  position:relative;
+  aspect-ratio:1.14;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+}
+.inside-path, .inside-path::after {
+  border-radius:50%;
+  position:absolute;
+  inset:1% 5%;
+  border:1px solid #6d64ac57;
+  transform:rotate(-26deg) scaleY(.5);
+}
+.inside-path::after { content:"";inset:-1px;transform:scaleY(2) rotate(52deg) scaleY(.5) }
+.inside-shadow {position:absolute;inset:auto 12% -3%;height:13%;background:radial-gradient(ellipse,#20194a50,transparent 71%)}
+.inside-model img {position:relative;width:100%;height:100%;object-fit:contain;user-select:none;filter:drop-shadow(0 28px 32px #2a1c6630)}
+.inside-hero:is([data-art=atlas],[data-art=nova]) .inside-model img {width:67%;height:auto;position:absolute}
+.inside-logo {width:15%;aspect-ratio:1;display:grid;place-items:center;position:absolute;border-radius:50%;background:white;box-shadow:0 4px 2px #dbd8ef,0 14px 36px #45436d33}
+.inside-logo:nth-of-type(3){left:4%;top:20%;transform:rotate(-10deg)}
+.inside-logo:nth-of-type(4){right:8%;top:10%;transform:rotate(13deg)}
+.inside-logo:nth-of-type(5){left:13%;bottom:11%;transform:rotate(11deg)}
+.inside-logo:nth-of-type(6){right:4%;bottom:18%;transform:rotate(-8deg)}
+.studio-site .inside .studio-night,.inside #showcase-panel > div:first-child,.inside #try > div,.comparison-show {background:var(--stage-dark)}
+.studio-site .inside .studio-mist {background:var(--stage-wash)}
+.studio-site .inside .studio-night,.inside #showcase-panel,.inside #try > div {border-radius:var(--studio-card)}
+.studio-site .inside .crew-closing {margin-top:0}
+.inside :is(article,details) {scroll-margin-top:90px}
+.inside .inside-hero + :is(section.bg-paper,#guides) {padding-top:0}
+.inside #product h3 { font:620 clamp(28px,2.65vw,42px)/1.05 var(--font-inter);letter-spacing:-.042em }
+.inside #expertise, .inside .workflow-scene, .inside #choose-ai-platform, .inside #questions {
+  background:linear-gradient(125deg,#f6f5fc,#edecfe);
+  margin:0 var(--frame) var(--space);
+  padding-block:clamp(44px,5.1vw,88px);
+  border-radius:var(--curve);
+}
+.inside .workflow-scene {margin-bottom:0}
+.inside #choose-ai-platform h2, .inside #workflow-motion-title { font-size:var(--studio-heading);line-height:1.04 }
+.inside #guides article a > div:first-child {background:var(--stage-wash);padding:clamp(14px,2vw,32px);border-radius:var(--studio-card)}
+.inside #guides article img { border-radius:16px;box-shadow:var(--glass-shadow) }
+.inside :is(#guides,#choose-ai-platform) p.font-mono, .inside .comparison-show > div > nav {
+  font:680 16px/1.4 var(--crew-text);text-transform:none;letter-spacing:0;
+}
+.inside #guides article p.font-mono::before, .inside #choose-ai-platform p.font-mono::before {content:"";display:inline-block;width:9px;height:9px;border-radius:100%;background:#ff854a;margin-right:10px}
+.comparison-show {border-radius:0 0 var(--curve) var(--curve)}
+.comparison-show h1 {font-size:clamp(40px,4.7vw,72px)}
+.comparison-assistant {position:absolute;bottom:calc(100% - 9px);right:6%;width:18%;max-width:120px;transform:rotate(9deg)}
+.comparison-show figure {margin-top:80px}
+.studio-privacy {background:linear-gradient(#f3f1ff,white 500px)}
+.studio-privacy header img {width:168px}
+.studio-privacy h1 {font-size:clamp(39px,5.1vw,63px)}
+.studio-site .studio-privacy h2 {letter-spacing:-.03em;line-height:1.32}
+@media(min-width:861px) and (prefers-reduced-motion:no-preference) {
+  .inside-model img {animation:studio-lift 6s ease-in-out infinite}
+  .inside-model .inside-path {transition:transform 1.15s var(--ease-out-soft)}
+  .inside-model:hover .inside-path {transform: rotate(-17deg) scaleY(.57)}
+  .inside-logo {transition:translate .68s var(--ease-out-soft)}
+  .inside-model:hover .inside-logo {translate:0 -10px}
+  @keyframes studio-lift {0%,100% {transform:translateY(-1.5%) rotate(-1deg)}50% {transform:translateY(.5%) rotate(1deg)}}
+}
+@media(max-width:860px) {
+  .inside-hero {background:radial-gradient(ellipse at 60% 83%,#d4d0ff,transparent 56%),#faf9ff;padding:112px 0 42px}
+  .inside-hero > div {grid-template-columns:1fr;gap:28px;max-width:620px}
+  .inside-copy h1 {font-size:clamp(39px,8.7vw,58px)}
+  .inside-copy>p {font-size:17px}
+  .inside-model {width:min(90%,420px);justify-self:center}
+  .inside-links {gap:10px}
+  .inside-links a {font-size:15px;padding-inline:16px;min-height:46px}
+  .comparison-show figure {margin-top:38px}
+}
+
+.guide-model {position:relative;display:grid;place-items:center;overflow:hidden;padding:38px 20px 20px;background:radial-gradient(ellipse at 60% 70%,#dfdcff,transparent 71%),linear-gradient(125deg,#faf9ff,#edecf9)}
+.guide-model img {width:min(82%,280px);height:clamp(160px,14vw,212px);object-fit:contain;filter:drop-shadow(0 14px 14px #21196022)}
+@media(prefers-reduced-motion:no-preference) {
+ .guide-model img {transition:transform .65s cubic-bezier(.2,.8,.25,1)}
+ article:hover .guide-model img {transform:translateY(-7px) rotate(3deg)}
+}

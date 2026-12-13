@@ -21,11 +21,12 @@ export function Reveal({
   const reduce = useReducedMotion();
   return (
     <motion.div
+      data-reveal=""
       className={className}
       initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: "0px 0px 64px 0px" }}
+      transition={{ duration: reduce ? 0 : 0.46, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -39,17 +40,8 @@ export function Eyebrow({
   children: ReactNode;
   tone?: "light" | "dark";
 }) {
-  const look =
-    tone === "dark"
-      ? "border-white/15 bg-white/[0.06] text-blob"
-      : "border-line-strong/70 bg-card text-ink-soft shadow-[0_1px_0_rgba(22,20,31,0.04)]";
   return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11.5px] font-medium uppercase tracking-[0.08em] ${look}`}
-    >
-      <span
-        className={`size-1.5 rounded-full ${tone === "dark" ? "bg-blob" : "bg-violet"}`}
-      />
+    <span className={`section-label ${tone === "dark" ? "section-label-dark" : ""}`}>
       {children}
     </span>
   );
@@ -74,11 +66,11 @@ export function SectionHeading({
   const centered = align === "center";
   return (
     <Reveal
-      className={`flex flex-col gap-5 ${centered ? "items-center text-center" : "items-start"}`}
+      className={`section-head flex flex-col gap-4 ${centered ? "items-center text-center" : "items-start"}`}
     >
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
       <h2
-        className={`display-tight max-w-[24ch] text-balance text-[clamp(2.1rem,4.6vw,3.6rem)] font-medium ${tone === "dark" ? "text-white" : "text-ink"}`}
+        className={`display-tight max-w-[28ch] text-balance text-[clamp(2rem,4vw,3.35rem)] font-[540] ${tone === "dark" ? "text-white" : "text-ink"}`}
       >
         {title}
         {muted ? (
@@ -114,10 +106,10 @@ export function SplitHeading({
   body: ReactNode;
 }) {
   return (
-    <Reveal className="grid gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-end md:gap-12">
+    <Reveal className="section-head split-head grid gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-end md:gap-12">
       <div className="flex flex-col items-start gap-5">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="display-tight text-balance text-[clamp(2.1rem,4.6vw,3.6rem)] font-medium text-ink">
+        <h2 className="display-tight text-balance text-[clamp(2rem,4vw,3.35rem)] font-[540] text-ink">
           {title}
           {muted ? (
             <>

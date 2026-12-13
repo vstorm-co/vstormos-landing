@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
 import "./globals.css";
+import "./editorial.css";
 import "./capability-art.css";
+import "./company.css";
+import "./inside.css";
 
-import { ArrowCursor } from "@/components/arrow-cursor";
 import { links, RELEASE, vstorm } from "@/content";
 import { PAGE_URL } from "@/lib/site";
 
@@ -18,12 +20,10 @@ const inter = localFont({
   display: "swap",
 });
 
-const bricolage = localFont({
-  src: [
-    { path: "./fonts/bricolage-grotesque-latin.woff2", weight: "300 700" },
-    { path: "./fonts/bricolage-grotesque-latin-ext.woff2", weight: "300 700" },
-  ],
-  variable: "--font-bricolage",
+const nunito = localFont({
+  src: "./fonts/Nunito.woff2",
+  weight: "200 1000",
+  variable: "--crew-text",
   display: "swap",
 });
 
@@ -33,14 +33,14 @@ const geistMono = localFont({
   display: "swap",
 });
 
-const title = "AgenticOS: open-source, self-hosted AI agent platform";
+const title = "AgenticOS | AI agents for your whole company";
 const description =
-  "Open-source, self-hosted AI agent platform. Run governed AI agents on your servers, on 40+ model providers or the Claude and ChatGPT plans your team has.";
+  "Give your team AI agents that check invoices, draft quotes and answer questions from company records. Run AgenticOS on your servers and choose what needs approval.";
 const ogImage = {
-  url: "/images/og.jpg",
+  url: "/crew/social.jpg",
   width: 1200,
   height: 630,
-  alt: "AgenticOS: put AI to work across your company",
+  alt: "AI agents for your whole company. The AgenticOS mark floats above a display showing a paid invoice.",
 };
 
 export const metadata: Metadata = {
@@ -145,7 +145,7 @@ const structuredData = {
       name: "AgenticOS",
       description,
       url: `${PAGE_URL}/`,
-      image: `${PAGE_URL}/images/og.jpg`,
+      image: `${PAGE_URL}/crew/social.jpg`,
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "AI agent platform",
       operatingSystem: "Web browser; desktop on macOS, Windows and Linux",
@@ -158,7 +158,7 @@ const structuredData = {
         "39 built-in capabilities: knowledge search with citations, a real web browser, a code sandbox, a coding agent (Claude Code or Codex), telephone calls, drawings, charts, apps, subagents, guardrails",
         "4,700+ MCP servers in the gallery",
         "Visual workflows, virtual tables, routines and voice calls",
-        "40+ model providers, local models through Ollama and vLLM, and each person's own subscriptions: Claude (Pro, Max), ChatGPT (Codex), Google Antigravity, GitHub Copilot, Grok, Kimi Code and coding plan keys",
+        "28 model providers, local models through Ollama and vLLM, and each person's own subscriptions: Claude (Pro, Max), ChatGPT (Codex), Google Antigravity, Grok, Kimi Code and coding plan keys",
         "Projects: shared files, instructions and a sandbox, with several people and agents in one live chat",
         "Web chat, website widget, hosted page, HTTP API, WebSocket, Slack, Microsoft Teams, Mattermost, Telegram, Discord, Matrix, SMS, email, iMessage, telephone calls, desktop and phone apps",
         "Budgets checked before each model call, approvals, roles and groups, a hash-chained audit log",
@@ -177,7 +177,7 @@ const structuredData = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2b2547",
+  themeColor: "#1d1931",
 };
 
 export default function RootLayout({
@@ -186,16 +186,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${bricolage.variable} ${geistMono.variable}`}
+      className={`${inter.variable} ${geistMono.variable}`}
     >
-      <body>
+      <body className={"studio-site " + nunito.variable}>
         <script
           type="application/ld+json"
           // Static, built from constants in this file; nothing a visitor sends reaches it.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
-        <ArrowCursor />
       </body>
     </html>
   );

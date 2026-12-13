@@ -1,0 +1,301 @@
+.account-scene {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background: linear-gradient(140deg, #f3f0ff, #e4e6f9);
+  border-radius: 24px;
+  padding: clamp(16px, 2.1vw, 36px);
+}
+.account-switch {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  border: 1px solid #ffffff3d;
+  padding: 4px;
+  border-radius: 100px;
+  background: #dad9eb;
+  gap: 2px;
+  margin: 6px 0 22px;
+}
+.account-switch button {
+  scroll-margin-block: 96px;
+  color: #373255;
+  border-radius: 100px;
+  padding: 10px clamp(8px, 1.32vw, 20px);
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.26;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+.account-switch button[aria-pressed="true"] {
+  background: white;
+  color: var(--color-ink);
+}
+.account-switch button:hover:not([aria-pressed="true"]) {
+  background: #ffffff1a;
+}
+.account-stage {
+  width: 100%;
+  perspective: 1400px;
+}
+.account-stage > p {
+  margin: 26px auto 0;
+  color: var(--color-ink-soft);
+  line-height: 1.45;
+  text-align: center;
+  max-width: 41ch;
+  font-size: 15px;
+  text-wrap: balance;
+  min-height: 3em;
+}
+.account-frame {
+  min-height: 500px;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+.account-frame > a {
+  color: var(--color-ink);
+  display: grid;
+  gap: 16px;
+  text-align: center;
+  font-size: 14px;
+  cursor: zoom-in;
+}
+.account-frame > a img,
+.accounts-window {
+  border-radius: 15px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #20154b0d,
+    0 16px 42px -21px #120e3344;
+}
+.account-frame > a span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.accounts-window {
+  color: #18181b;
+  overflow: hidden;
+  font-size: 12px;
+  letter-spacing: -0.018em;
+  container-type: inline-size;
+}
+.accounts-crumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #e8e8ec;
+  background: #fafafa;
+  font-size: 12px;
+  color: #565663;
+  padding: 11px 17px;
+}
+.accounts-crumb img {
+  margin-right: auto;
+}
+.accounts-crumb span {
+  color: #b4b3b8;
+}
+.accounts-body {
+  padding: 14px 18px 16px;
+}
+.accounts-body > p {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.033em;
+}
+.accounts-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #777681;
+  border: 1px solid #e2e2e5;
+  border-radius: 9px;
+  padding: 6px 10px;
+  margin: 10px 0;
+  font-size: 12px;
+}
+.accounts-body table {
+  width: 100%;
+  font-size: clamp(11px, 2.15cqw, 13px);
+  border-collapse: collapse;
+  line-height: 1.3;
+}
+.accounts-body :is(td, th) {
+  border-bottom: 1px solid #ededf1;
+  text-align: left;
+  padding: 7px 3px;
+  color: #61616d;
+  font-weight: 430;
+}
+.accounts-body tbody th {
+  color: #161620;
+  font-weight: 540;
+}
+.accounts-body tr > :last-child {
+  text-align: right;
+}
+.accounts-body th span,
+.accounts-body td span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+.accounts-body td:nth-child(3) span {
+  color: #0a694d;
+  background: #ecf9f0;
+  padding: 2px 6px;
+  border-radius: 100px;
+}
+.accounts-body td:last-child span {
+  color: #18181b;
+  font-weight: 510;
+}
+.accounts-body tr:nth-child(n + 3) td:last-child span {
+  border: 1px solid #dedde3;
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+.accounts-body tr:last-child > * {
+  border-bottom: 0;
+}
+@container (max-width:495px) {
+  .accounts-body tr > :nth-child(2) {
+    display: none;
+  }
+}
+@container (max-width:372px) {
+  .accounts-body tr > :nth-child(4) {
+    display: none;
+  }
+  .accounts-body tr > :nth-child(3) {
+    text-align: right;
+  }
+  .accounts-body td:nth-child(3):empty::before {
+    content: "Not connected";
+  }
+  .accounts-crumb {
+    padding: 10px;
+    font-size: 11px;
+    gap: 6px;
+  }
+  .accounts-crumb img {
+    width: 78px;
+  }
+  .accounts-body {
+    padding: 12px;
+  }
+}
+@media (max-width: 767px) {
+  .account-frame {
+    min-height: 420px;
+  }
+  .account-stage > p {
+    font-size: 14px;
+  }
+  .account-scene {
+    padding: 17px 13px 21px;
+  }
+  .account-switch button {
+    font-size: clamp(10px, 2.95vw, 13px);
+    padding-inline: clamp(7px, 2.6vw, 15px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .account-frame {
+    animation: swap-example 0.55s var(--ease-out-soft) both;
+  }
+  @supports (animation-timeline: view()) {
+    .closing-a {
+      animation: closing-turn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 70%;
+    }
+    #control article a {
+      animation: flatten linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 39%;
+    }
+  }
+}
+@keyframes closing-turn {
+  from {
+    transform: translateY(15%) rotate(-18deg) scale(0.8);
+  }
+  to {
+    transform: rotate(6deg) scale(1.02);
+  }
+}
+@keyframes flatten {
+  from {
+    transform: perspective(1100px) rotateX(17deg) translateY(32px) scale(0.92);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes swap-example {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotateX(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.control-detail {
+  border-top: 1px solid var(--color-line-strong);
+}
+.control-detail summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 22px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 19px;
+  font-weight: 510;
+  letter-spacing: -0.026em;
+}
+.control-detail summary::-webkit-details-marker {
+  display: none;
+}
+.control-detail summary span {
+  font: 13px var(--font-mono);
+  color: var(--color-muted);
+}
+.control-detail summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 23px;
+  font-weight: 370;
+}
+.control-detail[open] summary::after {
+  transform: rotate(45deg);
+}
+.control-detail summary:is(:hover, :focus-visible),
+.control-detail[open] summary {
+  color: var(--color-accent);
+}
+.control-detail p {
+  margin: 0 12px 22px 30px;
+  color: var(--color-ink-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .control-detail summary::after {
+    transition: transform 0.28s var(--ease-out-soft);
+  }
+  .control-detail[open] p {
+    animation: swap-example 0.28s var(--ease-out-soft);
+  }
+}

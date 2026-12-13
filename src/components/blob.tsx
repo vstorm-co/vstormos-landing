@@ -7,10 +7,7 @@ const LEFT_EYE =
 const RIGHT_EYE =
   "M65.15 45.55C65.37 54.87 65.14 55.52 61.7 55.6C58.26 55.68 58 55.04 57.79 45.72C57.57 36.41 57.79 35.76 61.24 35.68C64.68 35.59 64.93 36.24 65.15 45.55Z";
 
-/**
- * An agent face the way the console draws one: the logo's blob with two pill
- * eyes, in an agent's own colour. Decorative.
- */
+/** A console agent avatar using the agent's own colour. Decorative. */
 export function Blob({ color, className }: { color: string; className?: string }) {
   return (
     <svg viewBox="16 18 70 67" className={className} aria-hidden xmlns="http://www.w3.org/2000/svg">

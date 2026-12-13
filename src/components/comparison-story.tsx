@@ -12,7 +12,7 @@ import type { Comparison } from "@/compare";
 import { CHECKED } from "@/compare";
 import { comparisonStories } from "@/comparison-stories";
 import { CopyButton } from "@/components/copy-button";
-import { LogoMark } from "@/components/logo";
+import { Logo } from "@/components/logo";
 import { ButtonLink, Reveal } from "@/components/ui";
 import { installCommand, links, vstorm } from "@/content";
 import { asset } from "@/lib/site";
@@ -37,20 +37,8 @@ export function ProductComparisonHero({ item }: { item: Comparison }) {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden bg-violet text-white"
+      className="comparison-show relative isolate overflow-hidden text-white"
     >
-      <img
-        src={asset("/images/hero-bg-1600.webp")}
-        alt=""
-        width={1600}
-        height={1268}
-        fetchPriority="high"
-        className="pointer-events-none absolute inset-0 -z-20 size-full object-cover object-bottom opacity-40"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-violet via-violet/90 to-violet/10"
-      />
       <div className="mx-auto max-w-[1240px] px-5 pb-14 pt-28 md:px-8 md:pb-20 md:pt-40">
         <nav
           aria-label="Breadcrumb"
@@ -98,12 +86,10 @@ export function ProductComparisonHero({ item }: { item: Comparison }) {
             </p>
           </div>
           <figure className="relative min-w-0">
+            <img className="comparison-assistant" src={asset("/crew/pip.webp")} alt="" width={122} height={122}/>
             <div className="overflow-hidden rounded-[18px] bg-white shadow-[0_40px_100px_-25px_rgba(0,0,0,0.45)] ring-[6px] ring-white/20 md:rounded-[22px]">
               <div className="flex items-center gap-2 border-b border-line bg-white px-4 py-3">
-                <LogoMark className="size-5" />
-                <span className="font-display text-xs font-semibold text-ink">
-                  AgenticOS
-                </span>
+                <Logo className="h-5 w-auto shrink-0" />
                 <span className="ml-3 font-mono text-[13px] uppercase tracking-wider text-muted">
                   Your company workspace
                 </span>
@@ -254,18 +240,6 @@ export function ComparisonTrial({ item }: { item: Comparison }) {
       className="bg-paper px-5 py-20 md:px-8 md:py-28"
     >
       <div className="relative isolate mx-auto max-w-[1240px] overflow-hidden rounded-[28px] bg-violet p-7 text-white md:p-14">
-        <img
-          src={asset("/images/cta-1400.webp")}
-          alt=""
-          width={1400}
-          height={933}
-          loading="lazy"
-          className="pointer-events-none absolute inset-0 -z-20 size-full object-cover opacity-35"
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-violet via-violet/90 to-violet/30"
-        />
         <div className="grid gap-12 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
           <div>
             <p className="font-mono text-[13px] uppercase tracking-[0.1em] text-blob">

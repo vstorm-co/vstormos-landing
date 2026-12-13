@@ -5,8 +5,8 @@ self-hosted agent layer built by [Vstorm](https://vstorm.co). One page, exported
 deployable to Vercel, GitHub Pages or any static host.
 
 - **Stack:** Next.js 16 (App Router, `output: "export"`), React 19, TypeScript, Tailwind CSS 4,
-  Motion, Lenis, lucide-react.
-- **Output:** a static site in `out/`, about 12 MB, with no server, database or API keys.
+  Motion, lucide-react. Scrolling and pointer tracking are native. Decorative animations pause off screen.
+- **Output:** a static site in `out/`, with no server, database or API keys.
 - **Runtime calls:** one. The browser refreshes the GitHub star count from the public GitHub API;
   if that fails, the number recorded at build time stays.
 
@@ -146,7 +146,8 @@ src/
     *.generated.ts    generated tables: brand glyphs, logos, contributors
     capability-art.ts isometric illustrations from the AgenticOS console
 public/
-  images/             photography and the engraving (hero, meadow, night, storm, footer, OG card)
+  crew/               the five agents, mechanical artwork and overnight timeline clips
+  images/             photography, landscapes, the brand mark and the social card
   screens/            screenshots of the AgenticOS console (Northwind Labs demo organization)
   people/, contributors/, logos/
   llms.txt, .nojekyll
@@ -156,13 +157,17 @@ scripts/              logo and contributor generators
 
 ## Sources and licences
 
-- **Fonts:** Bricolage Grotesque, Inter and Geist Mono, SIL Open Font License 1.1, vendored in
-  `src/app/fonts/` (see `OFL.txt`). The build fetches nothing from a font CDN.
+- The homepage uses the console’s Inter and Geist Mono, with Nunito for the supporting text.
+  The fonts and their SIL Open Font License 1.1 notices are in `src/app/fonts/`.
+- The desktop station, agents, pointing hand, press and conveyor are original Blender renders. The overnight example
+  uses short Pexels clips of a [closing laptop](https://www.pexels.com/video/woman-closing-laptop-at-the-office-8873053/),
+  an [empty office](https://www.pexels.com/video/an-empty-office-8347237/) and the
+  [city at sunrise](https://www.pexels.com/video/drone-footage-of-city-buildings-5665029/).
 - **Service logos:** the [`logos`](https://github.com/gilbarbara/logos) set, CC0, through
   `@iconify-json/logos`. Brand glyphs in `src/lib/brand-glyphs.ts` come from the AgenticOS console
   (Simple Icons CC0, Font Awesome Free CC BY 4.0, @lobehub/icons MIT). The marks are their owners'
   trademarks; the footer states they identify connection options and imply no partnership.
-- **Capability illustrations** and **console screenshots:** from the AgenticOS repository.
+- **Console screenshots and in-app diagrams** come from the AgenticOS repository. The homepage and product guides use the same local 3D illustrations in `public/crew/`.
 - **Photography and the engraving:** generated landscape images, layered and recoloured for the page.
   Trail Supply product photos are illustrative Unsplash images; source URLs, license and
   hashes are recorded in `public/screens/trail-supply/images.json`. Products and policies
@@ -174,7 +179,7 @@ is ignored by git.
 
 ## Workflow motion check
 
-The homepage's connected-work diagram is illustrative, separate from product
+The product page's connected-work diagram is illustrative, separate from product
 screenshots. Its traces play once on entry, finishing within 4.3 seconds, and stop outside
 the viewport. There is no playback button. Reduced motion keeps the diagram static. Mobile uses a vertical
 layout; tablets keep a compact horizontal one.
@@ -183,7 +188,8 @@ After building and serving the export, run the browser check with an existing
 Playwright installation (no model or external service calls):
 
 ```bash
-PLAYWRIGHT_PACKAGE=/path/to/node_modules/@playwright/test \
+PREVIEW_URL=http://127.0.0.1:3100/product/ \
+  PLAYWRIGHT_PACKAGE=/path/to/node_modules/@playwright/test \
   node scripts/check-workflow-motion.mjs
 ```
 
@@ -193,23 +199,37 @@ actual trace movement, finite playback, absence of a pause control, offscreen
 suspension and reduced motion. It writes screenshots and a compact JSON result.
 
 
-### Hero product capture
+### Homepage examples and film
 
-The hero uses the complete current-console chat capture, including navigation.
-The same complete image is used on mobile; it is never replaced with a cropped
-conversation. Foreground scenery and callouts do not cover the application window.
-The caption identifies the prepared conversation and fictional data. Product
-screens in the shared showcase and control sections also use contain sizing.
+Run `node scripts/check-scroll.mjs` against the production preview at `http://127.0.0.1:3100/`.
+Set `PREVIEW_URL` to test a different URL and `PLAYWRIGHT_PACKAGE` to use an existing Playwright
+installation. The check covers wheel input, anchor offsets, the active navigation item, off-screen
+animations, the floating demo button, the mobile menu and film playback.
 
+The desktop station and chat share five examples for Finance, Support, Operations, People and Sales.
+Choose a team below the station or use the dial, the character, a swipe or the arrow keys.
+The display opens the corresponding chat. Small screens also show the result below the team selector.
+A mouse entering the station requests a single 30-view WebP sheet for the active agent.
+Touch and reduced motion use the original stills. The A above the chat uses its own 56-frame strip. The overnight clips play in view and have still alternatives for reduced motion.
+The sales example plays in view and pauses offscreen. With reduced motion or in manual mode you can walk through stock checks and approvals at your own pace. The workflow, draft editor, connection keys and approval switches run locally. They never send a quote, connect an account or edit permissions.
+
+Run `node scripts/check-company.mjs` to check the carousel, draft editor, automatic sales workflow, approval paths, model options, capabilities, connection keys and guide navigation across screen sizes.
+The check uses the same preview and Playwright settings as the scroll check.
+
+The Subscriptions preview follows the Settings table in the December 13 console build. Its two sample account names and connected states are illustrative. Workflows and Spend open full captures. The console images come from the AgenticOS README and light-mode captures in the same build. The Trail Supply article keeps its own capture of the recorded shopping experiment.
+
+In the product explorer, the agent builder, approval decisions, trigger switches and Leads views are local interactive examples. Visit `/#platform-tab-tables` to open the table directly. Edits last until the example unmounts and never reach a backend. Run `node scripts/check-interactions.mjs` to exercise them at five viewport sizes, including touch and reduced motion.
+
+The launch film loads only when a visitor opens the player. The 720p web edition has English and Polish WebVTT tracks in `public/launch`. The illustrations are local WebP files. Run `node scripts/check-brand.mjs` after a static build to check both the artwork and the film assets. The same check works on a GitHub Pages build with a base path.
 
 ## Device presentation
 
 The home page's Browser, desktop and mobile section uses real console captures in illustrative laptop
 and phone frames. A shared Motion scroll timeline opens the laptop around its hinge, levels the perspective and brings the phone into view. The metal frame includes a labelled keyboard, speaker grilles and trackpad; the phone uses one clipped glass surface, vector status icons and side buttons. Platform rows use generated browser and operating-system marks (macOS, Windows, Linux, iOS and Android). The keyboard deck stays anchored; there is no timed bounce or animated brightness filter. The approach follows the scroll-driven pattern in Aceternity UI’s MacBook Scroll (https://ui.aceternity.com/components/macbook-scroll), using the existing Motion dependency.
-Reduced-motion preferences show the final static composition. The accepted hero is unchanged.
+Reduced-motion preferences show the final static composition.
 
-- `public/screens/devices/desktop-chat.webp`: prepared Revenue Pulse conversation from the AgenticOS
-  README source captures; fictional sales data, complete console navigation.
+- `public/screens/devices/desktop-chat.webp`: shared quote calculator conversation from the AgenticOS
+  README source captures, with fictional offer data and complete console navigation.
 - `public/screens/devices/mobile-chat.jpg`: browser-use capture on 3 November 2026 at 390×844 CSS pixels
   (390×844 native JPEG). A real AgenticOS response compares fictional campaign costs per lead: €37.50,
   €30.77 and €42.86. Conversation: `1f5c6f22-bb3b-4b0c-945c-bdc2694a6415` on the test deployment.

@@ -12,7 +12,6 @@
     "gen:contributors": "node scripts/gen-contributors.mjs"
   },
   "dependencies": {
-    "lenis": "^1.3.27",
     "lucide-react": "^1.59.0",
     "motion": "^14.3.0",
     "next": "^16.4.6",

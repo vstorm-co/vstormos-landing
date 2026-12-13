@@ -2,20 +2,20 @@
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* The logo tile and its blob: the only two brand colours. */
+  /* Dark surfaces, agent avatars and the folded A. */
   --color-violet: #2b2547;
   --color-violet-deep: #1d1931;
   --color-blob: #bbd1ff;
   /* The second phrase of a heading on light surfaces; `blob` takes that role on dark ones. */
-  --color-accent: #5b5bd6;
+  --color-accent: #4f3fd9;
 
-  --color-ink: #16141f;
+  --color-ink: #1d1931;
   --color-ink-soft: #3b3846;
-  --color-muted: #6e6b79;
-  --color-faint: #96929f;
+  --color-muted: #605e6a;
+  --color-faint: #706e7b;
   --color-paper: #f6f5f1;
   --color-card: #ffffff;
   --color-line: #e7e4dd;
@@ -28,19 +28,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-  }
-  /* Lenis drives the scroll; native smoothing would ease every frame twice. */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-  .lenis.lenis-stopped {
-    overflow: clip;
-  }
-  html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -63,15 +50,28 @@
     border-radius: 6px;
   }
 
-  /* <ArrowCursor /> draws the pointer; it sets this class only for a mouse without reduced motion. */
-  html.arrow-cursor,
-  html.arrow-cursor * {
-    cursor: none !important;
+  button:enabled {
+    cursor: pointer;
   }
 
   section[id] {
     scroll-margin-top: 88px;
   }
+}
+
+/* The static export precedes hydration. A direct section jump must already be readable. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Keep looping decoration out of the rendering budget until it approaches the viewport. */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
 }
 
 /* Agent blobs: an idle hop with squash and stretch, a blink, a glance around. */
@@ -145,12 +145,6 @@
   92% { opacity: 0; }
 }
 
-/* One tile in the logo grid lights up and lifts, as if it just connected. */
-@keyframes tile-pop {
-  0%, 88%, 100% { transform: translateY(0); background-color: var(--color-paper); box-shadow: 0 0 0 0 rgba(91, 91, 214, 0); }
-  92% { transform: translateY(-4px); background-color: #ffffff; box-shadow: 0 14px 28px -14px rgba(43, 37, 71, 0.45), 0 0 0 2px rgba(187, 209, 255, 0.9); }
-}
-
 @keyframes rain-fall {
   to { background-position: -32px 140px, -50px 220px; }
 }
@@ -167,10 +161,27 @@
 
 @utility display-tight {
   font-family: var(--font-display);
-  letter-spacing: -0.035em;
-  line-height: 1.02;
-  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.039em;
+  line-height: 1.08;
 }
+
+.section-label {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--color-accent);
+  font:500 12px var(--font-mono);
+  text-transform:uppercase;
+  letter-spacing:.075em;
+}
+.section-label::before {
+  content:"";
+  width:24px;
+  height:2px;
+  background:currentColor;
+}
+.section-label-dark{color:var(--color-blob)}
+.section-label-dark::before{background:#ff955f}
 
 @property --beam-angle {
   syntax: "<angle>";

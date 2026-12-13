@@ -1,12 +1,11 @@
 import { ArrowRight, Check } from "lucide-react";
 
-import { CapabilityArt } from "@/components/capability-art";
 import { Reveal, SplitHeading } from "@/components/ui";
 import { links, vstorm } from "@/content";
 import { asset } from "@/lib/site";
 
 interface Plan {
-  art: string;
+  art: "atlas" | "lumi" | "nova";
   name: string;
   price: string;
   priceNote: string;
@@ -24,11 +23,11 @@ interface Plan {
  */
 const PLANS: readonly Plan[] = [
   {
-    art: "memory_files",
+    art: "atlas",
     name: "Run it yourself",
     price: "$0",
     priceNote: "Apache-2.0 licence",
-    body: "The whole product on your servers in about 10 minutes. No seat fee: you pay only for the server and the models.",
+    body: "The whole product on your servers in about 10 minutes. You pay for your server and model usage.",
     points: [
       "Every capability, surface and integration",
       "Company sign-in, roles, budgets, approvals and audit in every deployment",
@@ -38,7 +37,7 @@ const PLANS: readonly Plan[] = [
     cta: { label: "Get started free", href: "#quickstart", external: false },
   },
   {
-    art: "subagents",
+    art: "lumi",
     name: "Rolled out by Vstorm",
     price: "Per project",
     priceNote: "Implementation and tailoring",
@@ -53,7 +52,7 @@ const PLANS: readonly Plan[] = [
     featured: true,
   },
   {
-    art: "clock",
+    art: "nova",
     name: "Run by Vstorm",
     price: "Ongoing",
     priceNote: "If you are not ready to own it yet",
@@ -76,13 +75,8 @@ function PlanCard({ plan }: { plan: Plan }) {
         dark ? "beam bg-violet text-white shadow-[0_40px_90px_-40px_rgba(43,37,71,0.8)] [--spot:rgba(187,209,255,0.14)]" : "lift bg-card text-ink ring-1 ring-line"
       }`}
     >
-      <div className={`relative overflow-hidden ${dark ? "" : "border-b border-line"}`}>
-        <CapabilityArt id={plan.art} />
-        {dark ? (
-          <span className="absolute left-3 top-3 rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] font-medium text-white shadow-sm">
-            With the team that builds it
-          </span>
-        ) : null}
+      <div className="plan-art" aria-hidden="true">
+        <img src={asset("/crew/" + plan.art + ".webp")} alt="" width={240} height={240} loading="lazy"/>
       </div>
       <div className="flex flex-1 flex-col p-6 md:p-7">
         <h3 className="font-display text-[20px] font-medium tracking-[-0.02em]">{plan.name}</h3>
@@ -123,7 +117,7 @@ export function Pricing() {
           muted="Help when you want it."
           body={
             <>
-              No seat fees and no credits: AgenticOS is Apache-2.0 software. Run it yourself, or have the team that
+              AgenticOS has no seat fees or credit packs. Run it yourself, or have the team that
               builds it put it into production for you. Model usage is billed by your own provider, under your own
               contract.{" "}
               <a href={asset("/compare/")} className="font-medium text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">

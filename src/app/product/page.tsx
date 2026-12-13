@@ -10,7 +10,7 @@ import { Nav } from "@/components/nav";
 import { PageHero } from "@/components/page-hero";
 import { PlatformChoice } from "@/components/platform-choice";
 import { Showcase } from "@/components/showcase";
-import { SmoothScroll } from "@/components/smooth-scroll";
+import { VisibleMotion } from "@/components/visible-motion";
 import { Spotlights } from "@/components/spotlights";
 import { ButtonLink } from "@/components/ui";
 import { WorkflowMotion } from "@/components/workflow-motion";
@@ -30,28 +30,29 @@ export default function ProductPage() {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [breadcrumb(PATH, "Product")] }} />
-      <SmoothScroll />
+      <VisibleMotion />
       <Spotlights />
       <Nav home={asset("/")} solid />
-      <main id="content">
+      <main id="content" className="inside">
         <PageHero
-          scene="lake"
+          scene="subagents"
           crumb="Product"
           title={
             <>
-              See what AI teammates do{" "}
-              <span className="text-accent">in AgenticOS.</span>
+              One workspace{" "}
+              <span className="text-accent">for your AI agents.</span>
             </>
           }
-          lead="Agents that hand work to each other, a real browser, apps people open by link, drawings from your documents, skills written by your best people, and the browser, desktop and phone apps they all run in. Real product screens with demonstration data."
+          lead="Ask Sales for a quote. Bring in Finance to check the margin. Share the result as an app your colleagues can open on a phone or desktop."
           actions={
             <>
               <ButtonLink href={asset("/#quickstart")} className="h-12 px-6">
                 Get started free <ArrowRight className="size-4" />
               </ButtonLink>
-              <ButtonLink href={links.tour} tone="ghost-dark" className="h-12 px-6">
-                Click through the tour <span aria-hidden>↗</span>
+              <ButtonLink href="#product" tone="ghost-dark" className="h-12 px-6">
+                Explore the product <span aria-hidden>↓</span>
               </ButtonLink>
+              <a className="more-link" href={links.tour}>Full tour ↗</a>
             </>
           }
         />

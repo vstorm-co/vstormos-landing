@@ -48,7 +48,7 @@ export function Everywhere() {
       <div className="mx-auto max-w-[1240px]">
         <SectionHeading eyebrow="One workspace, wherever you work" title="Your server." muted="Your choice of screen." body="The browser, desktop app and phone connect to the same deployment. Keep your agents and company knowledge together, with the same account and access controls." />
         <figure ref={scene} className="device-scene mt-12" aria-label="AgenticOS console presented in laptop and phone frames">
-          <div className="device-scene-landscape" style={{ backgroundImage: `linear-gradient(180deg, var(--color-paper), transparent 28%, transparent 70%, var(--color-paper)), url(${asset("/images/hero-bg-1600.webp")})`, backgroundPosition: "center", backgroundSize: "cover" }} aria-hidden="true" />
+          <div className="device-scene-landscape studio-mist" aria-hidden="true" />
           <div className="device-orbit device-orbit-one" aria-hidden="true" />
           <div className="device-orbit device-orbit-two" aria-hidden="true" />
           <motion.div className="device-laptop" style={reduced ? undefined : { y: cameraY, rotateY: cameraAngle, scale: cameraScale }}>
@@ -57,7 +57,7 @@ export function Everywhere() {
               <div className="device-camera" aria-hidden />
               <div className="device-screen-power">
               <div className="device-desktop-toolbar" aria-hidden><span /><span /><span /><p>AgenticOS · Company workspace</p></div>
-              <img src={asset("/screens/devices/desktop-chat.webp")} width={1440} height={900} alt="Full AgenticOS chat with the prepared Revenue Pulse sales review and console navigation" loading="lazy" className="device-desktop-screen" />
+              <img src={asset("/screens/devices/desktop-chat.webp")} width={1440} height={900} alt="AgenticOS chat showing the team reviewing an offer and building a quote calculator" loading="lazy" className="device-desktop-screen" />
               </div>
               <motion.div aria-hidden className="device-screen-shade" style={reduced ? undefined : { opacity: screenShade }} />
             </motion.div>

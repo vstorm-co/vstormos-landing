@@ -10,9 +10,9 @@ import { Integrations } from "@/components/integrations";
 import { Nav } from "@/components/nav";
 import { Ownership } from "@/components/ownership";
 import { Quickstart } from "@/components/quickstart";
-import { SmoothScroll } from "@/components/smooth-scroll";
+import { VisibleMotion } from "@/components/visible-motion";
 import { Spotlights } from "@/components/spotlights";
-import { FloatingCta } from "@/components/floating-cta";
+import { SalesFlow } from "@/components/sales-flow";
 import { Statement } from "@/components/statement";
 import { Subscriptions } from "@/components/subscriptions";
 import { Explorer } from "@/components/explorer";
@@ -37,25 +37,25 @@ const faqData = {
 
 export default function Home() {
   return (
-    <>
+    <div className="company-home">
       <JsonLd data={faqData} />
-      <SmoothScroll />
+      <VisibleMotion />
       <Spotlights />
-      <FloatingCta />
       <Nav />
       <main id="content">
         <Hero />
-        <News />
-        <Subscriptions />
         <Statement />
+        <SalesFlow />
         <Explorer />
         <Together />
-        <Coding />
         <HowItWorks />
-        <Capabilities />
-        <Integrations />
         <Control />
         <Ownership />
+        <Subscriptions />
+        <Coding />
+        <Capabilities />
+        <Integrations />
+        <News />
         <UseCases />
         <Pricing />
         <Quickstart />
@@ -63,6 +63,6 @@ export default function Home() {
         <Cta />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

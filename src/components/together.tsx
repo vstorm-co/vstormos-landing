@@ -21,8 +21,8 @@ import { BrandIcon, ServiceIcon } from "@/components/brand-icon";
 import { Typed } from "@/components/movie/parts";
 import { SpotlightList } from "@/components/spotlight-list";
 import { Reveal, SectionHeading, SectionLinks } from "@/components/ui";
+import { asset } from "@/lib/site";
 import { links } from "@/content";
-import { asset, assetSet } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const STEP_MS = 1900;
@@ -478,31 +478,22 @@ export function Together() {
     <section id="together" className="bg-paper px-5 pb-24 md:px-8 md:pb-32">
       <div className="mx-auto max-w-[1240px]">
         <SectionHeading
-          eyebrow="New · Projects"
-          title="Your team and your agents,"
-          muted="in one live room."
-          body="People and agents share one project: the same files, instructions and computer. See who is here, reply to anyone and bring in an agent with @."
+          eyebrow="Projects"
+          title="Bring the team into"
+          muted="the same conversation."
+          body="Share a project with your colleagues. Mention an agent with @ and it can work from the same files and instructions."
         />
 
         <Reveal
           delay={0.1}
-          className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-stretch"
+          className="room-stage grid gap-8 lg:grid-cols-[minmax(0,1.38fr)_minmax(0,1fr)] lg:gap-16 lg:items-center"
         >
           <div
             ref={stageRef}
-            className="relative min-w-0 overflow-hidden rounded-[28px] bg-[#dfe7ef] p-3 shadow-[0_40px_90px_-50px_rgba(43,37,71,0.55)] ring-1 ring-black/5 sm:p-8"
+            className="conversation-paper relative min-w-0"
           >
-            <img
-              src={asset("/images/cta-2800.webp")}
-              srcSet={assetSet(
-                "/images/cta-1400.webp 1400w, /images/cta-2800.webp 2800w",
-              )}
-              sizes="(min-width: 1240px) 720px, 100vw"
-              alt=""
-              loading="lazy"
-              className="pointer-events-none absolute inset-0 size-full select-none object-cover"
-            />
-            <div className="relative mx-auto h-[500px] max-w-[640px] overflow-hidden rounded-[18px] bg-white/95 shadow-[0_30px_80px_-30px_rgba(16,24,40,0.55)] ring-1 ring-black/5 backdrop-blur sm:h-[580px]">
+            <div className="room-guests" aria-hidden><img src={asset("/crew/pip.webp")} loading="lazy" alt="" width={100} height={100}/><img src={asset("/crew/milo.webp")} loading="lazy" alt="" width={80} height={80}/></div>
+            <div className="chat-glass relative mx-auto h-[500px] max-w-[640px] overflow-hidden rounded-[18px] bg-white shadow-[0_20px_52px_-26px_rgba(44,34,90,0.3)] ring-1 ring-black/5 sm:h-[580px]">
               <Room step={step} />
             </div>
           </div>

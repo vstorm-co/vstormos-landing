@@ -18,7 +18,6 @@ import { BlobAgent } from "@/components/blob";
 import { SpotlightList } from "@/components/spotlight-list";
 import { Reveal, SectionHeading, SectionLinks } from "@/components/ui";
 import { links } from "@/content";
-import { asset, assetSet } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const STEP_MS = 2300;
@@ -584,18 +583,8 @@ export function Draws() {
         >
           <div
             ref={ref}
-            className="relative min-w-0 overflow-hidden rounded-[28px] bg-[#dfe7ef] p-3 shadow-[0_40px_90px_-50px_rgba(43,37,71,0.55)] ring-1 ring-black/5 sm:p-8"
+            className="relative min-w-0 overflow-hidden rounded-[28px] studio-mist p-3 shadow-[0_40px_90px_-50px_rgba(43,37,71,0.55)] ring-1 ring-black/5 sm:p-8"
           >
-            <img
-              src={asset("/images/meadow-bg-3200.webp")}
-              srcSet={assetSet(
-                "/images/meadow-bg-1600.webp 1600w, /images/meadow-bg-3200.webp 3200w",
-              )}
-              sizes="(min-width: 1240px) 720px, 100vw"
-              alt=""
-              loading="lazy"
-              className="pointer-events-none absolute inset-0 size-full select-none object-cover"
-            />
             <div className="relative mx-auto max-w-[680px] overflow-hidden rounded-[18px] bg-white/95 shadow-[0_30px_80px_-30px_rgba(16,24,40,0.55)] ring-1 ring-black/5 backdrop-blur">
               <div className="space-y-3 p-4 sm:p-5">
                 <AnimatePresence mode="wait" initial={false}>

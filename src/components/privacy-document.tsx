@@ -7,7 +7,7 @@ export const privacyUpdated = "2026-12-04";
 
 export function PrivacyDocument({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="min-h-svh bg-paper text-ink">
+    <div className="studio-privacy min-h-svh bg-paper text-ink">
       <a href="#content" className="sr-only focus:not-sr-only focus:m-4 focus:inline-block">
         Skip to privacy information
       </a>

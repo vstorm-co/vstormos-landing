@@ -30,9 +30,9 @@ export const useCaseGuides: readonly UseCaseGuide[] = [
     description:
       "Build a company knowledge assistant with AgenticOS. Use RAG for document retrieval and a Project for maintained wiki notes, sources and shared instructions.",
     image: "/screens/knowledge-collection.webp",
-    alt: "The complete AgenticOS knowledge collection screen with fictional Northwind documents",
+    alt: "Product releases knowledge collection with a roadmap and two release notes",
     caption:
-      "The current knowledge collection screen uses fictional Northwind documents. It shows where sources are managed; it does not establish retrieval quality or a successful model answer.",
+      "A roadmap and two release notes are available as sources. This view shows the index, before anyone asks a question.",
     input:
       "A small handbook or research collection, a question it answers and a question it cannot answer.",
     result:
@@ -147,9 +147,9 @@ export const useCaseGuides: readonly UseCaseGuide[] = [
     description:
       "Use AgenticOS Projects as a shared AI workspace for team briefs, files and instructions. Keep ongoing work together while giving agents focused responsibilities.",
     image: "/screens/highlight-launch-room.webp",
-    alt: "Northwind Launch Room demo app showing launch tasks, owners, stages and a task brief",
+    alt: "An agent in the Aster renewal project asks a colleague to approve the quote email",
     caption:
-      "Northwind Launch Room is a seeded interactive app with fictional tasks. It illustrates a team deliverable; it is not proof that agents completed this launch or synchronized external task tools.",
+      "The shared project keeps the quote and discussion together. A person reviews the draft before sending it.",
     input:
       "A launch brief, owners, deadlines, source documents and the decisions a new teammate needs to understand.",
     result:
@@ -204,9 +204,9 @@ export const useCaseGuides: readonly UseCaseGuide[] = [
     description:
       "Build AI workflow automation with AgenticOS: typed steps, agent calls, MCP tools and Virtual Tables, with run history and a result someone can inspect.",
     image: "/screens/highlight-workflows.webp",
-    alt: "AgenticOS visual workflow editor showing a 30-step illustrative revenue-operations draft",
+    alt: "Invoice checks workflow showing a lookup, a comparison and a decision branch",
     caption:
-      "This 30-step revenue workflow is an illustrative draft. Its MCP connections are disabled placeholders, with no credentials or executed CRM operations.",
+      "A sample invoice goes through a payment lookup and a duplicate check. A possible match goes to a reviewer.",
     input:
       "A small request or record, the fields the next person needs and a defined result to store.",
     result:

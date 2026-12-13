@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/page-hero";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -83,67 +84,19 @@ export default async function UseCasePage({ params }: Props) {
         }}
       />
       <Nav home={asset("/")} solid />
-      <main id="content" className="bg-paper">
-        <header
-          id="top"
-          className="relative isolate overflow-hidden bg-violet px-5 pb-14 pt-32 text-white md:px-8 md:pb-20 md:pt-40"
-        >
-          <img
-            src={asset("/images/meadow-bg-1600.webp")}
-            alt=""
-            className="absolute inset-0 -z-10 size-full object-cover opacity-15 mix-blend-luminosity"
-          />
-          <div className="mx-auto max-w-[1240px]">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex flex-wrap gap-2 text-[13px] text-white/65"
-            >
-              <a
-                href={asset("/use-cases/")}
-                className="underline underline-offset-4"
-              >
-                Use cases
-              </a>
-              <span aria-hidden>/</span>
-              <span>{item.label}</span>
-            </nav>
-            <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
-              <h1 className="display-tight text-balance text-[clamp(2.5rem,5.7vw,4.5rem)] font-medium leading-[1.06]">
-                {item.title}
-                <br />
-                <span className="text-blob">{item.emphasis}</span>
-              </h1>
-              <div>
-                <p className="max-w-[54ch] text-[17px] leading-relaxed text-white/75">
-                  {item.description}
-                </p>
-                <a
-                  href={item.guide}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-[14px] font-medium text-violet"
-                >
-                  {item.guideLabel}
-                  <ArrowUpRight aria-hidden className="size-4" />
-                </a>
-              </div>
-            </div>
-            <nav
-              aria-label="On this page"
-              className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/20 pt-5 text-[13px] text-white/75"
-            >
-              <a href="#example" className="hover:text-white">
-                See the example
-              </a>
-              <a href="#build" className="hover:text-white">
-                Build your version
-              </a>
-              <a href="#questions" className="hover:text-white">
-                Questions to settle
-              </a>
-            </nav>
-          </div>
-        </header>
+      <main id="content" className="inside">
+        <PageHero
+          scene={item.slug === "company-knowledge-assistant" ? "knowledge" : item.slug === "ai-shopping-assistant" ? "nova" : item.slug === "ai-workspace-for-teams" ? "subagents" : "works"}
+          crumb={<nav className="crew-kicker" aria-label="Breadcrumb"><a href={asset("/use-cases/")}>Use cases</a> / {item.label}</nav>}
+          title={<>{item.title} <span>{item.emphasis}</span></>}
+          lead={item.description}
+          actions={<a className="inside-cta" href={item.guide} target="_blank" rel="noreferrer">{item.guideLabel}<ArrowUpRight aria-hidden size={16}/></a>}
+          note={<nav aria-label="On this page" className="flex flex-wrap gap-4">
+            <a href="#example">See the example</a>
+            <a href="#build">Build your version</a>
+            <a href="#questions">Questions to settle</a>
+          </nav>}
+        />
         <figure
           id="example"
           className="mx-auto max-w-[1376px] scroll-mt-24 px-5 pt-12 md:px-8 md:pt-16"

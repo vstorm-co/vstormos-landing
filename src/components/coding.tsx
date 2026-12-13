@@ -3,47 +3,17 @@
 import { ArrowLeftRight, Check } from "lucide-react";
 import { motion, useInView } from "motion/react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { BlobAgent } from "@/components/blob";
-import {
-  BrandIcon,
-  ServiceIcon,
-} from "@/components/brand-icon";
+import { BrandIcon, ServiceIcon } from "@/components/brand-icon";
 import { CodingTask } from "@/components/together";
-import { Reveal, SectionHeading, SectionLinks } from "@/components/ui";
+import { Reveal } from "@/components/ui";
+import { asset } from "@/lib/site";
 import { links } from "@/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const TECH_LEAD = "#4f7cf7";
-
-function Card({
-  title,
-  body,
-  children,
-  className = "",
-}: {
-  title: string;
-  body: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`lift flex flex-col overflow-hidden rounded-[24px] bg-card ring-1 ring-line ${className}`}
-    >
-      <div className="relative flex flex-1 items-center justify-center bg-gradient-to-b from-[#f4f1fb] to-[#efeaf8] p-5 sm:p-7">
-        {children}
-      </div>
-      <div className="px-6 pb-6 pt-5">
-        <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-ink">
-          {title}
-        </h3>
-        <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{body}</p>
-      </div>
-    </div>
-  );
-}
 
 /** Steps a value from 0 to `last` once the card is on screen, then holds and starts again. */
 function useLoop(last: number, stepMs: number) {
@@ -82,8 +52,8 @@ function HandOff() {
           <span className="font-semibold text-[#18181b]">Maya</span>{" "}
           <span className="text-[#a1a1aa]">in #web-team</span>
           <br />
-          <span className="font-medium text-[#1264a3]">@Tech Lead</span> people
-          say the contact form loses long messages. Can you fix it today?
+          <span className="font-medium text-[#1264a3]">@Tech Lead</span> people say the contact form loses
+          long messages. Can you fix it today?
         </p>
       </div>
       <div className="rounded-[14px] bg-white p-3.5 shadow-[0_18px_40px_-28px_rgba(43,37,71,0.6)] ring-1 ring-black/5">
@@ -92,19 +62,14 @@ function HandOff() {
           <span className="font-normal text-[#a1a1aa]">· answering Maya</span>
         </p>
         <p className="mt-1.5 text-[13px] leading-relaxed text-[#3f3f46]">
-          Found it: messages over 200 characters are refused. Claude Code is
-          fixing it in our sandbox.
+          Found it: messages over 200 characters are refused. Claude Code is fixing it in our sandbox.
         </p>
       </div>
       <CodingTask
         progress={Math.min(step, 3)}
         harness="claude_code"
         title="Fix the contact form"
-        steps={[
-          "Found the limit in forms/contact.ts",
-          "Raised it and added a test",
-          "Ran the test suite",
-        ]}
+        steps={["Found the limit in forms/contact.ts", "Raised it and added a test", "Ran the test suite"]}
         result="Branch fix/contact-form · 2 files · 148 tests passed"
       />
       <motion.div
@@ -116,7 +81,7 @@ function HandOff() {
         {DIFF.map((line) => (
           <p
             key={line.text}
-            className={`truncate px-3 ${line.sign === "+" ? "bg-[#12261b] text-[#86efac]" : "bg-[#2a1416] text-[#fca5a5]"}`}
+            className={`break-words px-3 ${line.sign === "+" ? "bg-[#12261b] text-[#86efac]" : "bg-[#2a1416] text-[#fca5a5]"}`}
           >
             {line.sign} {line.text}
           </p>
@@ -153,14 +118,18 @@ function LocalAgents() {
               </span>
             )}
             <span className="font-medium text-[#18181b]">{agent.name}</span>
-            <span className={`ml-auto inline-flex items-center gap-1 text-[11px] ${ready ? "text-[#16794c]" : "font-medium text-[#5b5bd6]"}`}>
+            <span
+              className={`ml-auto inline-flex items-center gap-1 text-[11px] ${ready ? "text-[#16794c]" : "font-medium text-[#5b5bd6]"}`}
+            >
               {ready ? <Check className="size-3.5" /> : null}
               {agent.status}
             </span>
           </div>
         );
       })}
-      <p className="border-t border-[#f0f0f2] px-3.5 py-2.5 text-[11px] text-[#a1a1aa]">Works in a folder you approve</p>
+      <p className="border-t border-[#f0f0f2] px-3.5 py-2.5 text-[11px] text-[#a1a1aa]">
+        Works in a folder you approve
+      </p>
     </div>
   );
 }
@@ -199,9 +168,7 @@ function A2A() {
             <span className="mx-auto mt-2 block w-fit">
               <BlobAgent color={side.color} size={34} delay={index * 0.7} />
             </span>
-            <p className="mt-1 text-[12.5px] font-semibold text-[#18181b]">
-              {side.agent}
-            </p>
+            <p className="mt-1 text-[12.5px] font-semibold text-[#18181b]">{side.agent}</p>
           </div>
         </div>
       ))}
@@ -216,9 +183,7 @@ function FromClaudeCode() {
         <BrandIcon name="claude_code" className="size-3.5" /> Claude Code
       </div>
       <div className="px-3 py-2.5">
-        <p className="text-[#a1a1aa]">
-          {">"} Build a support agent on our help-centre docs
-        </p>
+        <p className="text-[#a1a1aa]">{">"} Build a support agent on our help-centre docs</p>
         <p>
           <span className="text-[#c4b5fd]">agenticos</span>.create_agent{" "}
           <span className="text-[#86efac]">✓</span>
@@ -227,64 +192,74 @@ function FromClaudeCode() {
           <span className="text-[#c4b5fd]">agenticos</span>.attach_knowledge{" "}
           <span className="text-[#86efac]">✓</span>
         </p>
-        <p className="text-[#fde68a]">
-          Draft “Support Desk” waits for your approval
-        </p>
+        <p className="text-[#fde68a]">Draft “Support Desk” waits for your approval</p>
       </div>
     </div>
   );
 }
 
-/** Coding harnesses as colleagues, local coding agents on their own sign-in, agents across companies, the platform from a coding tool. */
+const scenes = [
+  {
+    label: "In a thread",
+    title: "From a Slack request to a code review",
+    body: "The Tech Lead agent hands a bug report to Claude Code in its sandbox. The team gets the proposed change back in the same thread.",
+    Visual: HandOff,
+    art: "sandbox",
+  },
+  {
+    label: "On your computer",
+    title: "Work in a folder you choose",
+    body: "Run Claude Code, Codex or another supported coding agent from the desktop app. Each uses its own sign-in and plan.",
+    Visual: LocalAgents,
+    art: "local",
+  },
+  {
+    label: "With a partner",
+    title: "Ask a partner’s agent",
+    body: "Your treasury agent can request an exchange rate from a bank’s agent through the open Agent2Agent protocol.",
+    Visual: A2A,
+    art: "subagents",
+  },
+  {
+    label: "In Claude Code",
+    title: "Build an agent from your terminal",
+    body: "Use the AgenticOS MCP server to create a support agent, check its runs and review costs without leaving your coding tool.",
+    Visual: FromClaudeCode,
+    art: "channel_tools",
+  },
+] as const;
+
 export function Coding() {
+  const [selected, setSelected] = useState(0);
+  const { title, body, Visual, art } = scenes[selected] ?? scenes[0];
   return (
-    <section id="coding" className="bg-paper px-5 pb-24 md:px-8 md:pb-32">
-      <div className="mx-auto max-w-[1240px]">
-        <SectionHeading
-          eyebrow="New · Coding agents"
-          title="Claude Code and Codex,"
-          muted="on your team."
-          body="Any agent can hand software work to Claude Code or Codex in its sandbox, or to the coding agent on your own computer, in a folder you approve."
-        />
-        <Reveal
-          delay={0.1}
-          className="mt-12 grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
-        >
-          <Card
-            className="lg:row-span-2"
-            title="Hand the code to the right colleague"
-            body="A request in Slack reaches the Tech Lead agent, Claude Code makes the fix and the diff comes back to the thread."
-          >
-            <HandOff />
-          </Card>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <Card
-              title="Your coding agent, your sign-in"
-              body="Claude Code, Codex, Cursor and seven more run from the desktop app, each on the plan it is signed in to."
-            >
-              <LocalAgents />
-            </Card>
-            <div className="grid gap-4 lg:grid-cols-2">
-              <Card
-                title="Agents from other companies"
-                body="A partner's agent can ask yours, and yours can ask theirs, over the open A2A protocol. No custom integration."
-              >
-                <A2A />
-              </Card>
-              <Card
-                title="AgenticOS inside Claude Code"
-                body="Build agents, read runs and check spend from the coding tool you already live in."
-              >
-                <FromClaudeCode />
-              </Card>
-            </div>
+    <section id="coding" aria-labelledby="coding-heading" className="studio-panel">
+      <Reveal className="code-studio mx-auto max-w-[1240px]">
+        <div>
+          <p className="crew-kicker">Coding agents</p>
+          <h2 id="coding-heading">
+            Claude Code and Codex, <span>on your team.</span>
+          </h2>
+          <div className="code-picks" role="group" aria-label="Coding examples">
+            {scenes.map(({ label }, i) => (
+              <button type="button" key={label} onClick={() => setSelected(i)} aria-pressed={i === selected}>
+                {label}
+              </button>
+            ))}
           </div>
-        </Reveal>
-        <SectionLinks
-          docs={links.codingAgent}
-          docsLabel="Read about the coding agent"
-        />
-      </div>
+          <div className="code-summary" aria-live="polite">
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </div>
+          <a className="more-link" href={links.codingAgent}>
+            Read about the coding agent
+          </a>
+        </div>
+        <div className="code-lens">
+          <img alt="" loading="lazy" src={asset(`/crew/${art}.webp`)} width="972" height="836" />
+          <Visual />
+        </div>
+      </Reveal>
     </section>
   );
 }

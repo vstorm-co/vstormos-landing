@@ -13,9 +13,9 @@ import { breadcrumb, pageMetadata } from "@/lib/page-meta";
 import { asset, PAGE_URL } from "@/lib/site";
 
 const PATH = "subscriptions/";
-const title = "Use your Claude, ChatGPT and Gemini plans with AI agents";
+const title = "Use your Claude, ChatGPT and Kimi plans with AI agents";
 const description =
-  "Run AI agents on the Claude Pro or Max, ChatGPT, Gemini and GitHub Copilot plans your team already pays for. No API key, self-hosted, open source.";
+  "Run AI agents on the Claude Pro or Max, ChatGPT and Kimi plans your team already pays for. No API key, self-hosted, open source.";
 
 export const metadata = pageMetadata(PATH, title, description);
 
@@ -66,7 +66,7 @@ const faq = [
   },
   {
     q: "Can the whole team share one subscription?",
-    a: "No. A subscription belongs to the person who signed in, and a chat uses only that person's accounts. Give shared and automated agents a company key from any of 40+ providers, or run them on your own models through Ollama or vLLM.",
+    a: "No. A subscription belongs to the person who signed in, and a chat uses only that person's accounts. Give shared and automated agents a company key, or run them on your own models through Ollama or vLLM.",
   },
   {
     q: "Do budgets and approvals still apply?",
@@ -99,17 +99,17 @@ export default function SubscriptionsPage() {
     <>
       <JsonLd data={data} />
       <Nav home={asset("/")} solid />
-      <main id="content">
+      <main id="content" className="inside">
         <PageHero
-          scene="meadow"
+          scene="atlas"
           crumb="Subscriptions"
           title={
             <>
-              It works with the AI subscriptions{" "}
+              Use the AI plans{" "}
               <span className="text-accent">you already pay for.</span>
             </>
           }
-          lead="Sign in with Claude, ChatGPT, Google Antigravity, GitHub Copilot, Grok or Kimi, and your agents in AgenticOS run on that plan, with no API key. Your people keep the plan they like; the work moves into an open-source workspace your company runs and governs."
+          lead="Connect a personal plan for your chats with Claude, ChatGPT, Google Antigravity, Grok or Kimi. Your team can use a company account or a local model for shared work."
           actions={
             <>
               <ButtonLink href={asset("/#quickstart")} className="h-12 px-6">

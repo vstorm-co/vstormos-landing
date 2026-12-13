@@ -1,4 +1,5 @@
-import { ArrowUpRight, Check, Server } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
+import { asset } from "@/lib/site";
 import { ServiceIcon } from "@/components/brand-icon";
 import { CopyButton } from "@/components/copy-button";
 import { DesktopInstall } from "@/components/desktop-install";
@@ -12,13 +13,13 @@ export function Quickstart() {
   return (
     <section id="quickstart" className="bg-paper px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-[1240px]">
-        <SplitHeading eyebrow="Get started" title="Set it up once." muted="Bring your team." body="Set up a workspace once. Then everyone joins from a browser or the desktop app. Already have a company workspace? Go straight to the app download." />
+        <SplitHeading eyebrow="Get started" title="Set it up once." muted="Bring your team." body="Your team can join from a browser, the desktop app or a phone. Already have a company workspace? Download the app to join it." />
         <div className="install-paths mt-12">
           <article id="server-setup" className="install-panel install-server">
             <p className="install-kicker">01 / For your company</p>
             <h3>A workspace<br />on your server.</h3>
             <p className="install-description">Your IT team sets it up once. Colleagues get a web address and a login, with shared agents, knowledge and access controls.</p>
-            <div className="install-server-visual" aria-hidden><Server size={28} /><span>YOUR COMPANY WORKSPACE</span><div><span>Browser</span><span>Desktop</span><span>Phone</span></div></div>
+            <img alt="" className="install-machine" width={960} height={826} src={asset("/crew/server.webp")} loading="lazy" />
             <ul className="install-requirements">
               <li><Check size={15} aria-hidden />Linux server · 4 vCPU · 8 GB RAM to start</li>
               <li><Check size={15} aria-hidden />Docker Compose · app + API hostnames · HTTPS</li>
