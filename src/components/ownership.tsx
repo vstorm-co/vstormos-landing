@@ -1,52 +1,15 @@
-import { ArrowUpRight, Check } from "lucide-react";
-
-import { Reveal, SectionHeading } from "@/components/ui";
-import { comparison, links, setups } from "@/content";
-
+import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
+import { ModelLocation } from "@/components/model-location";
+import { Reveal } from "@/components/ui";
+import { comparison, links } from "@/content";
 
 export function Ownership() {
   return (
-    <section id="ownership" className="bg-paper px-5 pb-24 md:px-8 md:pb-32">
-      <div className="mx-auto max-w-[1240px]">
-        <SectionHeading
-          eyebrow="Deployment"
-          title="Choose where your"
-          muted="agents run."
-          body="Run AgenticOS on your infrastructure under Apache 2.0. Choose which services can process your company data."
-        />
-
-        <div className="rail sm:grid mt-12 gap-4 md:grid-cols-2 md:gap-5">
-          {setups.map((setup, index) => {
-            const night = index === 1;
-            return (
-              <Reveal key={setup.title} delay={index * 0.08} className="h-full">
-                <article className="model-route flex h-full flex-col overflow-hidden rounded-[26px] bg-white ring-1 ring-line">
-                  <div className="route-map" data-local={night}>
-                    <div className="route-frame">
-                      <span>Your servers</span>
-                      <b>AgenticOS</b>
-                      <i aria-hidden><i/></i>
-                      <b>{night ? "Local model" : "Cloud model"}</b>
-                    </div>
-                  </div>
-                  <div className="p-6 md:p-8">
-                    <h3 className="display-tight text-[clamp(1.5rem,2.2vw,1.9rem)] font-medium">{setup.title}</h3>
-                    <p className="mt-2.5 text-pretty text-[15px] leading-relaxed text-muted">{setup.body}</p>
-                    <ul className="mt-5 flex flex-wrap gap-2">
-                      {setup.tags.map((tag) => (
-                        <li key={tag} className="mr-3 border-b border-line pb-1 text-[13px] font-medium text-ink-soft">
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        <Reveal delay={0.05} className="mt-5">
+    <section id="ownership" className="studio-panel" aria-labelledby="location-title">
+      <Reveal className="mx-auto max-w-[1240px]">
+        <ModelLocation />
+        <details className="comparison-fold">
+          <summary>Compare deployment options <ChevronDown size={18} aria-hidden /></summary>
           <ul className="rail sm:grid gap-2 md:hidden">
             {comparison.map((row) => (
               <li key={row.name} className={`rounded-[18px] p-5 ring-1 ${row.own ? "bg-blob/30 ring-blob" : "bg-card ring-line"}`}>
@@ -99,8 +62,8 @@ export function Ownership() {
               Every comparison, in detail <ArrowUpRight className="size-3.5" />
             </a>
           </p>
-        </Reveal>
-      </div>
+        </details>
+      </Reveal>
     </section>
   );
 }

@@ -1,84 +1,20 @@
 import { ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 
-import type { GlanceRow, Question, Scene } from "@/compare";
+import type { GlanceRow, Question } from "@/compare";
 import { CHECKED } from "@/compare";
 import { ButtonLink, Eyebrow, Reveal } from "@/components/ui";
-import { asset, assetSet } from "@/lib/site";
+import { PageHero } from "@/components/page-hero";
+import { asset } from "@/lib/site";
 
-const SCENES = {
-  meadow: {
-    src: "/images/meadow-bg-1600.webp",
-    set: "/images/meadow-bg-1600.webp 1600w, /images/meadow-bg-3200.webp 3200w",
-    position: "object-[50%_85%]",
-  },
-  lake: {
-    src: "/images/cta-1400.webp",
-    set: "/images/cta-1400.webp 1400w, /images/cta-2800.webp 2800w",
-    position: "object-[50%_70%]",
-  },
-} as const satisfies Record<
-  Scene,
-  { src: string; set: string; position: string }
->;
-
-/**
- * The page's top band: a bright nature photograph with the copy on its sky.
- * A paper wash keeps the text readable where the sky is busiest; `id="top"` is
- * what the nav measures.
- */
-export function CompareHero({
-  scene,
-  crumb,
-  title,
-  lead,
-  actions,
-  checkedDate = CHECKED,
-}: {
-  scene: Scene;
+export function CompareHero({crumb, title, lead, actions}: {
   crumb: ReactNode;
   title: ReactNode;
   lead: string;
   actions: ReactNode;
-  checkedDate?: string;
 }) {
-  const image = SCENES[scene];
-  return (
-    <section id="top" className="relative isolate overflow-hidden bg-paper">
-      <img
-        src={asset(image.src)}
-        srcSet={assetSet(image.set)}
-        sizes="100vw"
-        alt=""
-        fetchPriority="high"
-        className={`pointer-events-none absolute inset-0 -z-20 size-full select-none object-cover ${image.position}`}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-paper/90 via-paper/55 to-paper/0"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-paper"
-      />
-      <div className="mx-auto max-w-[1240px] px-5 pb-40 pt-36 md:px-8 md:pb-56 md:pt-44">
-        <div className="flex max-w-[780px] flex-col items-start gap-6">
-          {crumb}
-          <h1 className="display-tight text-balance text-[clamp(2.4rem,6vw,4.4rem)] font-medium text-ink">
-            {title}
-          </h1>
-          <p className="max-w-[60ch] text-pretty text-[17.5px] leading-relaxed text-ink-soft">
-            {lead}
-          </p>
-          <div className="mt-2 flex flex-wrap gap-3">{actions}</div>
-          <p className="rounded-full bg-white/70 px-3 py-1 text-[13px] text-muted ring-1 ring-white backdrop-blur-md">
-            Vendor sources checked {checkedDate}. See the linked guide for its
-            AgenticOS baseline and review scope.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
+  return <PageHero scene="browser_use" crumb={crumb} title={title} lead={lead} actions={actions}
+    note={<>Vendor sources checked {CHECKED}. See each guide for the AgenticOS version and review scope.</>}/>;
 }
 
 export function Crumb({ children }: { children: ReactNode }) {

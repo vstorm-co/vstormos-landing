@@ -26,17 +26,17 @@ export default function RolloutPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [breadcrumb(PATH, "Rollout")] }} />
       <Spotlights />
       <Nav home={asset("/")} solid />
-      <main id="content">
+      <main id="content" className="inside">
         <PageHero
-          scene="lake"
+          scene="works"
           crumb="Rollout"
           title={
             <>
-              AgenticOS, rolled out{" "}
-              <span className="text-accent">by the team that builds it.</span>
+              Roll out AgenticOS{" "}
+              <span className="text-accent">with Vstorm.</span>
             </>
           }
-          lead="Vstorm maps your processes, builds the agents inside your environment, trains your people and hands the system over, or keeps running it for you. You pay for implementation and tailoring, with no subscription, no seat count and no long-term commitment."
+          lead="The team behind AgenticOS builds your first workflows, trains your people and hands over the system. You can also ask Vstorm to keep it running."
           actions={
             <>
               <ButtonLink href={vstorm.contact} className="h-12 px-6">

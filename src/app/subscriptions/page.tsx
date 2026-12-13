@@ -99,13 +99,13 @@ export default function SubscriptionsPage() {
     <>
       <JsonLd data={data} />
       <Nav home={asset("/")} solid />
-      <main id="content">
+      <main id="content" className="inside">
         <PageHero
-          scene="meadow"
+          scene="atlas"
           crumb="Subscriptions"
           title={
             <>
-              It works with the AI subscriptions{" "}
+              Use the AI plans{" "}
               <span className="text-accent">you already pay for.</span>
             </>
           }

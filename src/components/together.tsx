@@ -21,6 +21,7 @@ import { BrandIcon, ServiceIcon } from "@/components/brand-icon";
 import { Typed } from "@/components/movie/parts";
 import { SpotlightList } from "@/components/spotlight-list";
 import { Reveal, SectionHeading, SectionLinks } from "@/components/ui";
+import { asset } from "@/lib/site";
 import { links } from "@/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -485,13 +486,14 @@ export function Together() {
 
         <Reveal
           delay={0.1}
-          className="mt-12 grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-stretch"
+          className="room-stage grid gap-8 lg:grid-cols-[minmax(0,1.38fr)_minmax(0,1fr)] lg:gap-16 lg:items-center"
         >
           <div
             ref={stageRef}
-            className="conversation-paper relative min-w-0 overflow-hidden rounded-[28px] p-3 sm:p-8"
+            className="conversation-paper relative min-w-0"
           >
-            <div className="relative mx-auto h-[500px] max-w-[640px] overflow-hidden rounded-[18px] bg-white shadow-[0_20px_52px_-26px_rgba(44,34,90,0.3)] ring-1 ring-black/5 sm:h-[580px]">
+            <div className="room-guests" aria-hidden><img src={asset("/crew/pip.webp")} loading="lazy" alt="" width={100} height={100}/><img src={asset("/crew/milo.webp")} loading="lazy" alt="" width={80} height={80}/></div>
+            <div className="chat-glass relative mx-auto h-[500px] max-w-[640px] overflow-hidden rounded-[18px] bg-white shadow-[0_20px_52px_-26px_rgba(44,34,90,0.3)] ring-1 ring-black/5 sm:h-[580px]">
               <Room step={step} />
             </div>
           </div>

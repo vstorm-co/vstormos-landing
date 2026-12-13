@@ -24,7 +24,7 @@ export function Subscriptions({ onPage = false }: { onPage?: boolean }) {
             eyebrow="Your subscriptions"
             title="Use the AI plans"
             muted="your team already has."
-            body="People can bring their own subscriptions to chat. For shared work, connect company accounts or run a model on your servers."
+            body="Choose from 28 model providers. People can use their subscriptions in chat. Shared work runs on company accounts or models on your servers."
           />
         )}
 

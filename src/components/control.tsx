@@ -1,7 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-
-
-
+import { ApprovalPanel } from "@/components/approval-panel";
 import { Reveal } from "@/components/ui";
 import { controls, links } from "@/content";
 import { asset } from "@/lib/site";
@@ -46,19 +44,12 @@ export function Control() {
   return (
     <section id="control" className="bg-paper px-5 pb-24 md:px-8 md:pb-32">
       <div className="mx-auto max-w-[1240px]">
-        <div className="relative isolate overflow-hidden rounded-[32px] bg-violet-deep px-7 py-12 text-white md:px-14 md:py-20">
-          <img src={asset("/images/night-1600.webp")} alt="" loading="lazy" className="absolute inset-0 -z-20 size-full object-cover" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#120e2c] via-[#21174c]/90 to-[#4f3fd9]/20" />
-          <div className="max-w-[690px] md:w-[68%]">
-            <p className="font-mono text-[12px] uppercase tracking-[.09em] text-blob">Permissions and budgets</p>
-            <h2 className="display-tight mt-6 text-balance text-[clamp(2.35rem,5.1vw,4.7rem)] leading-[1.01] font-medium">
-              Decide what needs <span className="text-blob">your approval.</span>
-            </h2>
-            <p className="mt-6 max-w-[49ch] text-pretty text-[17px] leading-relaxed text-white/85">
-              Choose which tools each agent can use, set a spending limit and require a person to approve sensitive actions.
-            </p>
+        <div className="approval-board">
+          <div className="approval-title">
+            <h2>Decide what needs <span>your approval.</span></h2>
+            <p>Choose which tools each agent can use, set a spending limit and require a person to approve sensitive actions.</p>
           </div>
-          <img alt="" width="550" height="550" src={asset("/images/blobby-a.webp")} loading="lazy" className="absolute top-1/2 right-[4%] hidden w-[26%] -translate-y-1/2 -rotate-12 md:block" />
+          <ApprovalPanel />
         </div>
 
         <div className="rail sm:grid mt-5 gap-4 lg:grid-cols-2 lg:gap-5">

@@ -11,7 +11,6 @@ import { Contributors } from "@/components/contributors";
 import { CopyButton } from "@/components/copy-button";
 import { Reveal, SplitHeading } from "@/components/ui";
 import { links } from "@/content";
-import { asset } from "@/lib/site";
 
 /*
  * The three files follow the product: a capability modelled on
@@ -128,15 +127,7 @@ export function Engineers() {
         />
 
         <Reveal delay={0.06} className="mt-12">
-          {/* The code window stands in the night photograph, the way the product screens stand in the lake. */}
-          <div className="relative isolate overflow-hidden rounded-[28px] bg-[#141026] p-4 shadow-[0_40px_90px_-50px_rgba(43,37,71,0.7)] ring-1 ring-black/5 sm:p-8 lg:p-12">
-            <img
-              src={asset("/images/night-1600.webp")}
-              alt=""
-              loading="lazy"
-              className="pointer-events-none absolute inset-0 -z-10 size-full select-none object-cover object-[60%_70%]"
-            />
-            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#141026]/30 via-transparent to-[#141026]/60" />
+          <div className="relative isolate overflow-hidden rounded-[28px] studio-night p-4 shadow-[0_40px_90px_-50px_rgba(43,37,71,0.7)] ring-1 ring-black/5 sm:p-8 lg:p-12">
             <div className="mx-auto max-w-[940px] rounded-[18px] bg-white/15 p-1.5 shadow-[0_30px_80px_-30px_rgba(10,6,30,0.9)] ring-1 ring-white/25 backdrop-blur-sm">
               <div className="overflow-hidden rounded-[13px] bg-[#141221]">
                 <div className="flex items-center gap-3 border-b border-white/[0.06] pl-4 pr-2">

@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
 import "./capability-art.css";
+import "./company.css";
+import "./inside.css";
 
 import { links, RELEASE, vstorm } from "@/content";
 import { PAGE_URL } from "@/lib/site";
@@ -18,20 +20,27 @@ const inter = localFont({
   display: "swap",
 });
 
+const nunito = localFont({
+  src: "./fonts/Nunito.woff2",
+  weight: "200 1000",
+  variable: "--crew-text",
+  display: "swap",
+});
+
 const geistMono = localFont({
   src: [{ path: "./fonts/geist-mono-latin.woff2", weight: "400 500" }],
   variable: "--font-geist-mono",
   display: "swap",
 });
 
-const title = "AgenticOS: open-source, self-hosted AI agent platform";
+const title = "AgenticOS | AI agents for your whole company";
 const description =
-  "Open-source, self-hosted AI agent platform. Run agents on your servers, connect company tools and set budgets and approvals for your team.";
+  "Give your team AI agents that check invoices, draft quotes and answer questions from company records. Run AgenticOS on your servers and choose what needs approval.";
 const ogImage = {
-  url: "/images/og.jpg",
+  url: "/crew/social.jpg",
   width: 1200,
   height: 630,
-  alt: "AgenticOS. Open-source AI agents for your whole company.",
+  alt: "AI agents for your whole company. The AgenticOS mark floats above a display showing a paid invoice.",
 };
 
 export const metadata: Metadata = {
@@ -136,7 +145,7 @@ const structuredData = {
       name: "AgenticOS",
       description,
       url: `${PAGE_URL}/`,
-      image: `${PAGE_URL}/images/og.jpg`,
+      image: `${PAGE_URL}/crew/social.jpg`,
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "AI agent platform",
       operatingSystem: "Web browser; desktop on macOS, Windows and Linux",
@@ -179,7 +188,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${geistMono.variable}`}
     >
-      <body>
+      <body className={"studio-site " + nunito.variable}>
         <script
           type="application/ld+json"
           // Static, built from constants in this file; nothing a visitor sends reaches it.

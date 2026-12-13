@@ -5,32 +5,14 @@ import { CountUp } from "@/components/count-up";
 import { Credentials } from "@/components/credentials";
 import { Reveal } from "@/components/ui";
 import { vstorm } from "@/content";
-import { asset, assetSet } from "@/lib/site";
+import { asset } from "@/lib/site";
 
 /** The isometric scene for each delivery phase: the base, the team building on it, the runbooks handed over. */
 const PHASE_ART = ["tool_search", "planning", "skills"] as const;
 
-/** A storm over the range, like the meadow above it: one photograph, framed, with the offer standing in it. */
 function Stage() {
   return (
-    <div className="relative isolate overflow-hidden rounded-[28px] bg-[#0b0912] shadow-[0_40px_90px_-50px_rgba(43,37,71,0.7)] ring-1 ring-black/5">
-      <img
-        src={asset("/images/storm-3200.webp")}
-        srcSet={assetSet("/images/storm-1600.webp 1600w, /images/storm-3200.webp 3200w")}
-        sizes="(min-width: 1240px) 1240px, 100vw"
-        alt=""
-        loading="lazy"
-        className="pointer-events-none absolute inset-0 -z-10 size-full select-none object-cover object-[78%_50%]"
-      />
-      {/* The bolt in the photograph, struck now and then: the sky around it flashes, twice. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(40%_60%_at_80%_55%,rgba(222,210,255,0.55),transparent_65%)] mix-blend-screen motion-reduce:hidden"
-        style={{ animation: "lightning 9s linear 2s infinite", opacity: 0 }}
-      />
-      <div aria-hidden className="rain pointer-events-none absolute inset-0 -z-10 opacity-[0.18] motion-reduce:hidden" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#0b0912]/90 via-[#0b0912]/45 to-transparent" />
-
+    <div className="relative isolate overflow-hidden rounded-[28px] studio-night shadow-[0_40px_90px_-50px_rgba(43,37,71,0.7)] ring-1 ring-black/5">
       <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14 lg:p-14">
         <div className="text-white">
           <a href={vstorm.site} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 text-[14px] font-medium text-white/70 transition-colors hover:text-white">

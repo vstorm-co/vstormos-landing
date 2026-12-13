@@ -66,7 +66,7 @@ export function SectionHeading({
   const centered = align === "center";
   return (
     <Reveal
-      className={`flex flex-col gap-4 ${centered ? "items-center text-center" : "items-start"}`}
+      className={`section-head flex flex-col gap-4 ${centered ? "items-center text-center" : "items-start"}`}
     >
       <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
       <h2
@@ -106,7 +106,7 @@ export function SplitHeading({
   body: ReactNode;
 }) {
   return (
-    <Reveal className="grid gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-end md:gap-12">
+    <Reveal className="section-head split-head grid gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-end md:gap-12">
       <div className="flex flex-col items-start gap-5">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2 className="display-tight text-balance text-[clamp(2rem,4vw,3.35rem)] font-[540] text-ink">

@@ -108,8 +108,8 @@ export default async function ComparisonPage({ params }: Props) {
   return (
     <>
       <JsonLd data={data} />
-      <Nav home={asset("/")} />
-      <main id="content">
+      <Nav home={asset("/")} solid />
+      <main id="content" className="inside">
         <ProductComparisonHero item={item} />
         <Recognition />
         <ComparisonContext item={item} />

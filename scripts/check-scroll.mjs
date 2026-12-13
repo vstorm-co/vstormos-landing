@@ -14,7 +14,7 @@ try {
   const capabilities = page.locator("#capabilities");
   await expect(capabilities).toHaveAttribute("data-offscreen", "");
   await expect(page.locator(".launch-track")).toHaveCSS("animation-play-state", "running");
-  await expect(page.locator("h1")).toHaveCSS("font-family", /inter/i);
+  await expect(page.locator("h1 strong")).toHaveCSS("font-family", /inter/i);
   await page.mouse.move(60, 420);
   assert.notEqual(await page.locator("body").evaluate((body) => getComputedStyle(body).cursor), "none");
 
@@ -41,15 +41,21 @@ try {
 
   const nav = page.getByRole("navigation", { name: "Main", exact: true });
   for (const id of ["control", "capabilities", "pricing"]) {
+    if (id !== "pricing") await nav.locator("summary", { hasText: "Product" }).click();
     await nav.locator('a[href="#' + id + '"]').click();
     await expect.poll(() => page.locator("#" + id).evaluate((el) => Math.round(el.getBoundingClientRect().top)))
       .toBe(88);
     await expect(nav.locator('a[aria-current="true"]')).toHaveAttribute("href", "#" + id);
     await expect(page.locator(".launch-track")).toHaveCSS("animation-play-state", "paused");
-    const demo = page.locator("a.fixed").filter({ hasText: "Book a demo" });
-    if (id === "pricing") await expect(demo).toBeHidden();
-    else await expect(demo).toBeVisible();
+    const demo = nav.getByRole("link", { name: "Book a demo" });
+    await expect(demo).toBeInViewport();
+    await expect(page.locator("a.fixed[aria-label='Book a demo']")).toHaveCount(0);
   }
+  // A resizable viewport can leave the subscription controls in the bottom quarter.
+  await page.locator("#subscriptions").evaluate((section) => {
+    window.scrollBy({ top: section.getBoundingClientRect().top - 0.75 * innerHeight, behavior: "instant" });
+  });
+  await expect(page.locator("a.fixed[aria-label='Book a demo']")).toBeHidden();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");

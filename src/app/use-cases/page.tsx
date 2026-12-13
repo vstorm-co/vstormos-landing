@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/page-hero";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -51,34 +52,12 @@ export default function UseCaseIndex() {
         }}
       />
       <Nav home={asset("/")} solid />
-      <main id="content" className="bg-paper">
-        <header
-          id="top"
-          className="relative overflow-hidden bg-violet px-5 pb-20 pt-36 text-white md:px-8 md:pb-28 md:pt-44"
-        >
-          <img
-            src={asset("/images/meadow-bg-1600.webp")}
-            alt=""
-            className="absolute inset-0 size-full object-cover opacity-15 mix-blend-luminosity"
-          />
-          <div className="relative mx-auto max-w-[1240px]">
-            <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-white/65">
-              AgenticOS in practice
-            </p>
-            <h1 className="display-tight mt-6 max-w-[18ch] text-balance text-[clamp(2.7rem,6.5vw,5.5rem)] font-medium">
-              What would you like
-              <br />
-              <span className="text-blob">your agents to do?</span>
-            </h1>
-            <p className="mt-7 max-w-[62ch] text-[18px] leading-relaxed text-white/75">
-              Start with a result someone on the team can check. Explore a
-              concrete example, see the product, then follow the setup guide for
-              your own data.
-            </p>
-          </div>
-        </header>
+      <main id="content" className="inside">
+        <PageHero scene="browser_use" crumb="AgenticOS in practice" title={<>What would you like <span>your agents to do?</span></>}
+          lead="Start with a result someone on your team can check. Explore a working example, then follow the setup guide with your own data."
+          actions={<a className="inside-cta" href="#guides">Explore the examples ↓</a>} />
         <section
-          aria-label="Use case guides"
+          id="guides" aria-label="Use case guides"
           className="mx-auto grid max-w-[1240px] gap-x-12 gap-y-16 px-5 py-16 md:grid-cols-2 md:px-8 md:py-24"
         >
           {useCaseGuides.map((guide, i) => (

@@ -95,14 +95,19 @@ try {
     await go("computer");
     await button("Reject").click();
     await expect(panel.getByRole("status")).toHaveText("Rejected");
+    const route = page.locator("#ownership .model-route");
+    await route.getByRole("button", { name: "Fully local" }).click();
+    await expect(route).toContainText("Ollama");
+    await route.getByRole("button", { name: "Hosted" }).click();
+    await expect(route).toContainText("Bedrock");
     await go("triggers");
     const first = panel.getByRole("switch").first();
     await first.click();
     await expect(first).toHaveAttribute("aria-checked", "false");
     if (width !== 320) {
-      await shot("routes", "#ownership .rail:has(.model-route)");
+      await shot("routes", "#ownership .model-route");
       await shot("plans", ".account-scene");
-      await shot("cap", "#capabilities .rail");
+      await shot("cap", "#capabilities .kit-console");
     }
     const news = page.locator("#releases");
     const notes = news.getByRole("listitem").getByRole("link");
@@ -133,7 +138,7 @@ try {
         await expect(current).toHaveText("Subscriptions");
         await expect(page.locator("#subscriptions h3 svg")).toHaveCount(0);
       } else {
-        await expect(current).toHaveCount(0);
+        await expect(current).toHaveText("Release notes");
       }
       if (shots && [1440, 390, 320].includes(width)) {
         await page.screenshot({ path: shots + "/lab-" + id + "-" + width + ".jpg", quality: 90 });

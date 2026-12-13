@@ -87,17 +87,16 @@ export default function CompareIndex() {
   return (
     <>
       <Nav home={asset("/")} solid />
-      <main id="content">
+      <main id="content" className="inside">
         <CompareHero
-          scene="meadow"
           crumb={<Crumb>Compare</Crumb>}
           title={
             <>
-              Which AI platform fits the work?{" "}
+              Comparing AI platforms?{" "}
               <span className="text-accent">Start with the job.</span>
             </>
           }
-          lead="Compare the job, deployment, licence and operating controls. Some products offer managed assistants, others combine agents and workflows with self-hosting. AgenticOS provides a shared workspace on your infrastructure with configurable model providers. Each guide explains where the alternative may fit better."
+          lead="See where each platform runs, which models you can choose and how your team controls access and spending. Each guide explains when the alternative might fit better."
           actions={<TryActions guide={links.comparison} />}
         />
         <section className="bg-paper px-5 py-20 md:px-8 md:py-28">

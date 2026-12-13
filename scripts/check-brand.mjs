@@ -42,6 +42,14 @@ for (const file of ["blobby-a", "peach", "lavender", "mist-mint"]) {
   const img = await read("images/" + file + ".webp");
   assert.equal(img.toString("ascii", 8, 12), "WEBP");
 }
+for (const name of ["atlas", "nova", "lumi", "pip", "milo"]) {
+  for (const prefix of ["crew/", "crew/turn/"]) {
+    const file = await read(prefix + name + ".webp");
+    assert.equal(file.toString("ascii", 8, 12), "WEBP");
+  }
+}
+assert.ok(home.includes(root + "crew/desk.webp"));
+assert.ok(!home.includes(root + "crew/turn/"), "Interactive views should load on pointer movement");
 for (const lang of ["en", "pl"]) {
   const vtt = await text("launch/after-hours." + lang + ".vtt");
   assert.ok(vtt.startsWith("WEBVTT"));

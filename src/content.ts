@@ -56,16 +56,6 @@ export const links = {
 export const installCommand =
   "curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash";
 
-export const nav = [
-  { label: "Product", href: asset("/product/"), section: "platform" },
-  { label: "Subscriptions", href: asset("/subscriptions/"), section: "subscriptions" },
-  { label: "Capabilities", href: "#capabilities" },
-  { label: "Security", href: "#control" },
-  { label: "Developers", href: asset("/developers/") },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Docs", href: links.docs },
-] as const;
-
 /** Keys of `PROVIDER_GLYPHS`; a missing one fails the build in `providerGlyph`. */
 export const heroModels: readonly { name: string; provider: string }[] = [
   { name: "Claude Code", provider: "anthropic" },
@@ -124,36 +114,20 @@ export const whatsNew = [
 /** Early teams, described without their names until they agree to be named. */
 export const pilots = [
   {
-    sector: "Manufacturing · Austria",
-    body: "An industrial group is piloting it across its companies, with each company’s data kept apart.",
+    sector: "Manufacturing",
+    scene: "works",
+    body: "An Austrian industrial group is testing AgenticOS across its companies. Each company keeps its data separate.",
   },
   {
-    sector: "Engineering · Norway",
-    body: "A consultancy runs it on its own servers, for its own team and for a client.",
+    sector: "Engineering",
+    scene: "server",
+    body: "A Norwegian consultancy runs AgenticOS on its own servers for both its engineers and a client.",
   },
   {
     sector: "Marketing",
-    body: "An agency is planning its client work around a team of agents built on it.",
+    scene: "studio",
+    body: "A marketing agency is planning how a team of agents will work together on client projects.",
   },
-] as const;
-
-export const figures = [
-  {
-    value: "39",
-    art: "tool_search",
-    label: "built-in capabilities, switched on per agent",
-  },
-  {
-    value: "28",
-    art: "thinking",
-    label: "model providers: hosted, your own subscription or local",
-  },
-  {
-    value: "Web + apps",
-    art: "media",
-    label: "chat, desktop, phone calls, chat apps and API",
-  },
-  { value: "4,700+", art: "web_research", label: "MCP servers in the gallery" },
 ] as const;
 
 export interface Showcase {
@@ -255,6 +229,7 @@ export const showcase: readonly Showcase[] = [
 export const capabilityGroups = [
   {
     art: "knowledge",
+    label: "Knowledge",
     title: "Knowledge and memory",
     body: "Answers from your documents with citations, shared project files, and what the agent should remember.",
     names: [
@@ -268,12 +243,14 @@ export const capabilityGroups = [
   },
   {
     art: "browser_use",
+    label: "Browser",
     title: "Web",
     body: "Search, read pages, or drive a real browser you can take over at a sign-in.",
     names: ["Web search", "Read web pages", "Web browser", "Computer use"],
   },
   {
     art: "sandbox",
+    label: "Files & code",
     title: "Files, code and output",
     body: "Its own computer with files and a shell, a coding agent for software work, and pages people can open.",
     names: [
@@ -294,6 +271,7 @@ export const capabilityGroups = [
   },
   {
     art: "subagents",
+    label: "Teamwork",
     title: "Reasoning and teamwork",
     body: "Plan, think, hand parts of a job to other agents, keep work going in the background and ask you when it is unsure.",
     names: [
@@ -312,6 +290,7 @@ export const capabilityGroups = [
   },
   {
     art: "guardrails",
+    label: "Safety",
     title: "Safety and limits",
     body: "Redact secrets and personal data, and keep long runs inside their limits.",
     names: [
@@ -323,6 +302,7 @@ export const capabilityGroups = [
   },
   {
     art: "channel_tools",
+    label: "Calls",
     title: "Channels and calls",
     body: "Agents answer in Slack, Teams, WhatsApp, email and seven more channels, and can call an opted-in person on the phone.",
     names: ["Telephone calls"],
@@ -385,26 +365,26 @@ export const connections = [
   },
 ] as const;
 
-export const logoCloud: readonly LogoName[] = [
-  "notion",
-  "gdrive",
-  "slack",
-  "microsoft",
-  "hubspot",
-  "github",
-  "gmail",
-  "teams",
-  "jira",
-  "intercom",
-  "figma",
-  "linear",
-  "gsheets",
-  "onedrive",
-  "confluence",
-  "stripe",
-  "shopify",
-  "airtable",
-];
+export const connectionExamples = [
+  ["notion", "Notion", "Find the renewal terms in our project brief."],
+  ["gdrive", "Google Drive", "Find the latest signed order form."],
+  ["slack", "Slack", "Summarize last night’s support handover."],
+  ["microsoft", "Microsoft 365", "Find the expense policy in SharePoint."],
+  ["hubspot", "HubSpot", "Which deals need a follow-up this week?"],
+  ["github", "GitHub", "What changed since the last release?"],
+  ["gmail", "Gmail", "Draft a reply to the latest pricing request."],
+  ["teams", "Microsoft Teams", "Share a summary of today’s open issues."],
+  ["jira", "Jira", "Which blockers are still open this sprint?"],
+  ["intercom", "Intercom", "Group this week’s refund requests by reason."],
+  ["figma", "Figma", "Find the latest checkout design."],
+  ["linear", "Linear", "List unassigned issues for the next release."],
+  ["gsheets", "Google Sheets", "Compare sales this quarter with our target."],
+  ["onedrive", "OneDrive", "Find the onboarding checklist for new hires."],
+  ["confluence", "Confluence", "What is our process for a delayed delivery?"],
+  ["stripe", "Stripe", "Check whether this invoice has been paid."],
+  ["shopify", "Shopify", "Which orders are waiting for shipment?"],
+  ["airtable", "Airtable", "Find the vendors with contracts up for renewal."],
+] as const satisfies readonly (readonly [LogoName, string, string])[];
 
 export const controls = [
   {
@@ -536,14 +516,12 @@ export const subscriptionTerms =
 
 export const setups = [
   {
-    title: "Self-hosted, with hosted models",
+    title: "Use your provider contract.",
     body: "Run AgenticOS on your servers and send model requests through your own provider contract with Azure, Bedrock or Vertex.",
-    tags: ["Your servers", "Your contract", "Your keys"],
   },
   {
-    title: "Fully local",
+    title: "Run the model on your hardware.",
     body: "Run models with Ollama or vLLM. For local processing, use local embeddings and parsers, and check where connected tools send data.",
-    tags: ["Ollama", "vLLM", "Local parsers"],
   },
 ] as const;
 
@@ -745,7 +723,7 @@ const tutorial = (slug: string) => `${DOCS}/howto/${slug}/`;
 export const useCases = [
   {
     team: "Documents and knowledge",
-    color: "#bbd1ff",
+    scene: "knowledge",
     count: 6,
     items: [
       {
@@ -767,7 +745,7 @@ export const useCases = [
   },
   {
     team: "Customer support",
-    color: "#f2b8c6",
+    scene: "nova",
     count: 6,
     items: [
       {
@@ -789,7 +767,7 @@ export const useCases = [
   },
   {
     team: "Research and analysis",
-    color: "#f5cdb6",
+    scene: "browser_use",
     count: 6,
     items: [
       {
@@ -811,7 +789,7 @@ export const useCases = [
   },
   {
     team: "Automation and teams of agents",
-    color: "#1fb58f",
+    scene: "subagents",
     count: 5,
     items: [
       {
@@ -833,7 +811,7 @@ export const useCases = [
   },
   {
     team: "Content and communication",
-    color: "#d8c84a",
+    scene: "studio",
     count: 3,
     items: [
       {
@@ -855,7 +833,7 @@ export const useCases = [
   },
   {
     team: "Engineering and safety",
-    color: "#a99cf2",
+    scene: "guardrails",
     count: 2,
     items: [
       {

@@ -34,9 +34,9 @@ export default function DevelopersPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [breadcrumb(PATH, "Developers")] }} />
       <Spotlights />
       <Nav home={asset("/")} solid />
-      <main id="content">
+      <main id="content" className="inside">
         <PageHero
-          scene="meadow"
+          scene="sandbox"
           crumb="Developers"
           title={
             <>
@@ -44,7 +44,7 @@ export default function DevelopersPage() {
               <span className="text-accent">your engineers can extend.</span>
             </>
           }
-          lead="Capabilities are typed Python on Pydantic AI, agents are YAML specs in your own repository, and every published agent answers over an HTTP API, a WebSocket and an MCP server. Apache-2.0, built in the open."
+          lead="Define agents in YAML and extend their tools in Python with Pydantic AI. Connect your apps over HTTP, WebSocket or MCP. AgenticOS is open source under Apache 2.0."
           actions={
             <>
               <ButtonLink href={links.repo} className="h-12 px-6">
