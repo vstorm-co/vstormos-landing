@@ -4,7 +4,7 @@ import { Cta } from "@/components/cta";
 import { Faq } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { Footer } from "@/components/footer";
-import { Hero } from "@/components/hero";
+import { Hero, RecognitionStrip } from "@/components/hero";
 import { HowItWorks } from "@/components/how-it-works";
 import { Integrations } from "@/components/integrations";
 import { Nav } from "@/components/nav";
@@ -45,17 +45,18 @@ export default function Home() {
       <Nav />
       <main id="content">
         <Hero />
-        <News />
-        <Subscriptions />
+        <RecognitionStrip />
         <Statement />
         <Explorer />
         <Together />
-        <Coding />
         <HowItWorks />
-        <Capabilities />
-        <Integrations />
         <Control />
         <Ownership />
+        <Subscriptions />
+        <Coding />
+        <Capabilities />
+        <Integrations />
+        <News />
         <UseCases />
         <Pricing />
         <Quickstart />

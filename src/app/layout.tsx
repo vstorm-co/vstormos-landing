@@ -40,7 +40,7 @@ const ogImage = {
   url: "/images/og.jpg",
   width: 1200,
   height: 630,
-  alt: "AgenticOS: put AI to work across your company",
+  alt: "AgenticOS. Open-source AI agents for your whole company.",
 };
 
 export const metadata: Metadata = {
@@ -177,7 +177,7 @@ const structuredData = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#2b2547",
+  themeColor: "#1d1931",
 };
 
 export default function RootLayout({

@@ -5,17 +5,16 @@ import { links, whatsNew } from "@/content";
 
 const ICONS: readonly LucideIcon[] = [UsersRound, MessagesSquare, PenTool, FileSearch, Bell, MessageCircle];
 
-/** What shipped in the latest week of releases, straight under the hero so news is the second thing a visitor reads. */
 export function News() {
   return (
     <section
       aria-labelledby="news-title"
-      className="relative z-40 -mt-7 rounded-t-[28px] bg-paper px-5 pb-6 pt-10 md:-mt-9 md:rounded-t-[36px] md:px-8 md:pt-14"
+      className="relative bg-paper px-5 pb-24 md:px-8 md:pb-32"
     >
       <div className="mx-auto max-w-[1240px]">
         <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
           <h2 id="news-title" className="font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-medium tracking-[-0.025em] text-ink">
-            New this week <span className="text-muted">· ten releases, v1.112 to v1.120</span>
+            Release highlights <span className="text-muted">· v1.112 to v1.120</span>
           </h2>
           <a
             href={links.releaseNotes}

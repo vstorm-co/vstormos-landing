@@ -193,20 +193,17 @@ actual trace movement, finite playback, absence of a pause control, offscreen
 suspension and reduced motion. It writes screenshots and a compact JSON result.
 
 
-### Hero product capture
+### Homepage examples and film
 
-The hero uses the complete current-console chat capture, including navigation.
-The same complete image is used on mobile; it is never replaced with a cropped
-conversation. Foreground scenery and callouts do not cover the application window.
-The caption identifies the prepared conversation and fictional data. Product
-screens in the shared showcase and control sections also use contain sizing.
+The hero shows three interactive examples built in React. The prompts and figures illustrate Finance, Support and Operations. Existing product and control screenshots keep the complete console window.
 
+The launch film loads only when a visitor opens the player. The 720p web edition has English and Polish WebVTT tracks in `public/launch`. The landscape and Blobby A portraits are local WebP files. Run `node scripts/check-brand.mjs` after a static build to check both the artwork and the film assets. The same check works on a GitHub Pages build with a base path.
 
 ## Device presentation
 
 The home page's Browser, desktop and mobile section uses real console captures in illustrative laptop
 and phone frames. A shared Motion scroll timeline opens the laptop around its hinge, levels the perspective and brings the phone into view. The metal frame includes a labelled keyboard, speaker grilles and trackpad; the phone uses one clipped glass surface, vector status icons and side buttons. Platform rows use generated browser and operating-system marks (macOS, Windows, Linux, iOS and Android). The keyboard deck stays anchored; there is no timed bounce or animated brightness filter. The approach follows the scroll-driven pattern in Aceternity UI’s MacBook Scroll (https://ui.aceternity.com/components/macbook-scroll), using the existing Motion dependency.
-Reduced-motion preferences show the final static composition. The accepted hero is unchanged.
+Reduced-motion preferences show the final static composition.
 
 - `public/screens/devices/desktop-chat.webp`: prepared Revenue Pulse conversation from the AgenticOS
   README source captures; fictional sales data, complete console navigation.

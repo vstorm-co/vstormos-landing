@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 
 import { ButtonLink, Eyebrow, Reveal } from "@/components/ui";
-import { BlobAgent } from "@/components/blob";
 import { links, vstorm } from "@/content";
 import { asset, assetSet } from "@/lib/site";
 
@@ -19,21 +18,14 @@ export function Cta() {
             className="absolute inset-0 -z-10 size-full object-cover object-[70%_50%]"
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-violet/75 via-violet/35 to-transparent" />
-          {/* The demo crew, standing on the jetty. */}
-          <div aria-hidden className="absolute bottom-[19%] right-[16%] hidden items-end gap-1.5 md:flex">
-            <BlobAgent color="#1fb58f" size={44} delay={0.4} />
-            <BlobAgent color="#d8c84a" size={38} delay={1.5} />
-            <BlobAgent color="#bbd1ff" size={50} delay={2.4} />
-            <BlobAgent color="#f2b8c6" size={36} delay={0.9} />
-          </div>
+          <img alt="" width="550" height="550" src={asset("/images/blobby-a.webp")} loading="lazy" className="absolute bottom-[13%] right-[8%] hidden w-[28%] rotate-[7deg] lg:block" />
           <div className="flex min-h-[440px] flex-col items-start justify-center p-8 md:min-h-[480px] md:p-16">
             <Eyebrow tone="dark">Start now</Eyebrow>
             <h2 className="display-tight mt-6 max-w-[16ch] text-[clamp(2.2rem,5vw,4rem)] font-medium text-white">
-              Put AI to work on infrastructure you control.
+              Which task should be ready by morning?
             </h2>
             <p className="mt-5 max-w-[46ch] text-[16.5px] leading-relaxed text-white/80">
-              Choose one repeated task and the person who will judge the answers. Set it up with the
-              model and access rules you choose.
+              Start with one task your team already repeats. Run AgenticOS on your servers or plan a rollout with Vstorm.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <ButtonLink href={asset("/#quickstart")} tone="white" className="h-12 px-6">

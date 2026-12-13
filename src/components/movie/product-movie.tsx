@@ -23,7 +23,7 @@ import {
   type ComponentType,
 } from "react";
 
-import { LogoMark } from "@/components/logo";
+import { Logo } from "@/components/logo";
 import {
   AutomateScene,
   BuildScene,
@@ -213,10 +213,7 @@ function Sidebar({ active }: { active: string }) {
   return (
     <aside className="flex w-[196px] shrink-0 flex-col border-r border-[#ececef] bg-[#f7f7f8] px-3 py-4">
       <div className="mb-4 flex items-center gap-2 px-2">
-        <LogoMark className="size-6 rounded-[7px]" />
-        <span className="text-[13.5px] font-semibold text-[#18181b]">
-          agenticos
-        </span>
+        <Logo className="h-[21px] w-auto" />
       </div>
       {NAV.map((item) => {
         const Icon = item.icon;
@@ -263,10 +260,7 @@ function PhoneBar({ active }: { active: string }) {
   const Icon = item?.icon ?? Bot;
   return (
     <div className="flex h-11 shrink-0 items-center gap-2.5 border-b border-[#ececef] bg-[#f7f7f8] px-4">
-      <LogoMark className="size-6 rounded-[7px]" />
-      <span className="text-[13px] font-semibold text-[#18181b]">
-        agenticos
-      </span>
+      <Logo className="h-[21px] w-auto" />
       <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11.5px] font-medium text-[#3f3f46] ring-1 ring-[#e6e6ea]">
         <Icon className="size-3.5" strokeWidth={1.8} /> {active}
       </span>

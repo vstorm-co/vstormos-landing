@@ -22,6 +22,7 @@ import { BlobAgent } from "@/components/blob";
 import { ServiceIcon, type LogoName } from "@/components/brand-icon";
 import { CapabilityArt } from "@/components/capability-art";
 import { CountUp } from "@/components/count-up";
+import { LogoMark } from "@/components/logo";
 import { BarChart, Panel, Pill, Toggle, Typed } from "@/components/movie/parts";
 
 /*
@@ -437,9 +438,7 @@ export function ConnectScene({ step }: { step: number }) {
                 <div className="flex items-center gap-3">
                   <ServiceIcon name="hubspot" className="size-7" />
                   <span className="text-[#d4d4d8]">⇄</span>
-                  <span className="inline-flex size-7 items-center justify-center rounded-[8px] bg-[#2b2547]">
-                    <BlobAgent color="#bbd1ff" size={18} hop={false} />
-                  </span>
+                  <LogoMark className="size-7" />
                 </div>
                 <p className="mt-4 text-[14.5px] font-semibold text-[#18181b]">Connect AgenticOS to Northwind Labs</p>
                 <p className="mt-1 text-[12px] text-[#71717a]">AgenticOS will be able to:</p>
@@ -802,7 +801,7 @@ export function ChatScene({ step }: { step: number }) {
             </>
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-2 pb-10 text-center">
-              <BlobAgent color="#bbd1ff" size={44} />
+              <LogoMark className="size-11" />
               <p className="text-[16px] font-semibold text-[#18181b]">Good afternoon, Ana</p>
               <p className="text-[12.5px] text-[#71717a]">Type @ to pick an agent, / for a command.</p>
             </div>

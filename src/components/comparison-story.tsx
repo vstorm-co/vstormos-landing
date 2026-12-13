@@ -12,7 +12,7 @@ import type { Comparison } from "@/compare";
 import { CHECKED } from "@/compare";
 import { comparisonStories } from "@/comparison-stories";
 import { CopyButton } from "@/components/copy-button";
-import { LogoMark } from "@/components/logo";
+import { Logo } from "@/components/logo";
 import { ButtonLink, Reveal } from "@/components/ui";
 import { installCommand, links, vstorm } from "@/content";
 import { asset } from "@/lib/site";
@@ -100,10 +100,7 @@ export function ProductComparisonHero({ item }: { item: Comparison }) {
           <figure className="relative min-w-0">
             <div className="overflow-hidden rounded-[18px] bg-white shadow-[0_40px_100px_-25px_rgba(0,0,0,0.45)] ring-[6px] ring-white/20 md:rounded-[22px]">
               <div className="flex items-center gap-2 border-b border-line bg-white px-4 py-3">
-                <LogoMark className="size-5" />
-                <span className="font-display text-xs font-semibold text-ink">
-                  AgenticOS
-                </span>
+                <Logo className="h-5 w-auto shrink-0" />
                 <span className="ml-3 font-mono text-[13px] uppercase tracking-wider text-muted">
                   Your company workspace
                 </span>
