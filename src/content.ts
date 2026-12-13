@@ -57,8 +57,8 @@ export const installCommand =
   "curl -fsSL https://raw.githubusercontent.com/vstorm-co/agenticos/main/scripts/quickstart.sh | bash";
 
 export const nav = [
-  { label: "Product", href: asset("/product/") },
-  { label: "Subscriptions", href: asset("/subscriptions/") },
+  { label: "Product", href: asset("/product/"), section: "platform" },
+  { label: "Subscriptions", href: asset("/subscriptions/"), section: "subscriptions" },
   { label: "Capabilities", href: "#capabilities" },
   { label: "Security", href: "#control" },
   { label: "Developers", href: asset("/developers/") },
@@ -81,15 +81,45 @@ export const heroModels: readonly { name: string; provider: string }[] = [
   { name: "Ollama", provider: "ollama" },
 ];
 
-/** Shipped between v1.112.0 and v1.120.0 (7–10 December 2026), each from that release's CHANGELOG entry. */
-export const whatsNew: readonly { title: string; body: string; version: string }[] = [
-  { title: "Several agents in one chat", body: "Type @ to bring another agent in. Each answers with its own instructions, tools and memory.", version: "1.114" },
-  { title: "Who’s waiting on you", body: "The chat sidebar shows which agent is working, which waits for your approval and which stopped.", version: "1.114" },
-  { title: "Answers that draw", body: "Diagrams, formulas, contract redlines and tables you sort by the header, right in the chat.", version: "1.114" },
-  { title: "Check a PDF before it’s indexed", body: "Each page beside the text the agent will read. Scans can go through a vision model you choose.", version: "1.115–1.120" },
-  { title: "Workflows that wait for people", body: "A waiting step tells the person where they chose to hear it; a failed test run continues from the failed step.", version: "1.117–1.120" },
-  { title: "WhatsApp and Google Chat", body: "A published agent answers on a WhatsApp Business number and in Google Chat.", version: "1.110–1.112" },
-];
+/** Each entry points at the dated heading on the published release notes page. */
+export const whatsNew = [
+  {
+    version: "1.120.0",
+    date: "2026-12-10",
+    title: "Read scanned documents",
+    body: "Choose a vision model or a Markdown server to read files in a knowledge base.",
+  },
+  {
+    version: "1.117.0",
+    date: "2026-12-09",
+    title: "Know when a workflow needs you",
+    body: "Get a notification on the channel you choose when a step needs an answer or approval.",
+  },
+  {
+    version: "1.115.0",
+    date: "2026-12-08",
+    title: "Preview a PDF before indexing",
+    body: "Scroll through each page beside the text your agent will read. Catch missing tables before anyone searches for them.",
+  },
+  {
+    version: "1.114.0",
+    date: "2026-12-08",
+    title: "Bring several agents into one chat",
+    body: "Type @ to bring in another agent. Follow progress in the sidebar and sort tables right in the conversation.",
+  },
+  {
+    version: "1.112.0",
+    date: "2026-12-07",
+    title: "Reply on WhatsApp",
+    body: "Connect a WhatsApp Business number so customers can message a published agent.",
+  },
+  {
+    version: "1.110.0",
+    date: "2026-12-06",
+    title: "Join a Google Chat thread",
+    body: "Mention an agent in a space or send it a direct message. Each thread keeps its own conversation.",
+  },
+] as const;
 
 /** Early teams, described without their names until they agree to be named. */
 export const pilots = [

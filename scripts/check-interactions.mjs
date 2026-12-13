@@ -104,6 +104,44 @@ try {
       await shot("plans", ".account-scene");
       await shot("cap", "#capabilities .rail");
     }
+    const news = page.locator("#releases");
+    const notes = news.getByRole("listitem").getByRole("link");
+    await expect(notes).toHaveCount(6);
+    const targets = new Set();
+    for (const note of await notes.all()) {
+      const version = (await note.locator("span").first().innerText()).slice(1);
+      const target = new URL(await note.getAttribute("href"));
+      assert.equal(target.pathname, "/agenticos/release-notes/");
+      assert.equal(target.hash.split("-")[0], "#" + version.replaceAll(".", ""));
+      assert.match(target.hash, /^#\d+-\d{4}-\d{2}-\d{2}$/);
+      targets.add(target.href);
+    }
+    assert.equal(targets.size, await notes.count());
+    const current = page.locator("nav a[aria-current]");
+    for (const id of ["subscriptions", "releases"]) {
+      const section = page.locator("#" + id);
+      assert.equal(
+        await section.evaluate((el) => {
+          el.scrollIntoView({ block: "start" });
+          return getComputedStyle(el.querySelector("[data-reveal]")).opacity;
+        }),
+        "1",
+        "Reduced motion should not wait for an entrance animation",
+      );
+      await expect(page.locator("a.fixed[aria-label='Book a demo']")).toBeHidden();
+      if (id === "subscriptions") {
+        await expect(current).toHaveText("Subscriptions");
+        await expect(page.locator("#subscriptions h3 svg")).toHaveCount(0);
+      } else {
+        await expect(current).toHaveCount(0);
+      }
+      if (shots && [1440, 390, 320].includes(width)) {
+        await page.screenshot({ path: shots + "/lab-" + id + "-" + width + ".jpg", quality: 90 });
+      }
+    }
+    await notes.first().focus();
+    await page.keyboard.press("Tab");
+    await expect(notes.nth(1)).toBeFocused();
     const more = page.locator("#control details").first();
     await more.locator("summary").click();
     await expect(more.locator("p")).toBeVisible();
@@ -128,6 +166,12 @@ try {
       await expect
         .poll(() => mascot.evaluate((el) => Number(getComputedStyle(el).scale)))
         .toBeGreaterThan(1);
+    }
+    if (width === 320) {
+      const reader = await browser.newPage({ javaScriptEnabled: false, viewport: { width, height: 900 } });
+      await reader.goto(new URL("#subscriptions", page.url()).href);
+      await expect(reader.locator("#subscriptions [data-reveal]").first()).toHaveCSS("opacity", "1");
+      await reader.close();
     }
     assert.deepEqual(errors, []);
     console.log("Checked", width);

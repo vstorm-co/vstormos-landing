@@ -17,7 +17,7 @@ export function FloatingCta() {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const quiet = ["platform", "how", "workflow-motion", "subscriptions", "pricing", "vstorm", "faq"];
+    const quiet = ["platform", "how", "workflow-motion", "subscriptions", "releases", "pricing", "vstorm", "faq"];
     const hero = document.getElementById("top");
     if (!hero) return;
     const footer = document.querySelector("footer");

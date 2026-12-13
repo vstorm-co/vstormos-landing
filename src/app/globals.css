@@ -59,6 +59,14 @@
   }
 }
 
+/* The static export precedes hydration. A direct section jump must already be readable. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* Keep looping decoration out of the rendering budget until it approaches the viewport. */
 [data-offscreen] *,
 [data-offscreen] *::before,

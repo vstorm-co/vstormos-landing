@@ -9,12 +9,14 @@ import { Logo } from "@/components/logo";
 import { nav, vstorm } from "@/content";
 import { watchPageScroll } from "@/lib/page-scroll";
 
-const SECTION_IDS = nav.flatMap((item) => (item.href.startsWith("#") ? [item.href.slice(1)] : []));
+const SECTIONS = nav.flatMap((item) => {
+  const id = "section" in item ? item.section : item.href.startsWith("#") ? item.href.slice(1) : null;
+  return id ? [{ id, href: item.href }] : [];
+});
 
 /**
- * Which in-page section the reader is in: the last one whose top has passed a
- * line a third of the way down the window. A link lands its section well under
- * the bar, so a line just under the bar would still name the section before it.
+ * Highlight a link only while the matching section crosses the reading line.
+ * Sections without a link should never inherit the previous section's label.
  */
 function useNavigation(alwaysSolid: boolean) {
   const [active, setActive] = useState<string | null>(null);
@@ -27,13 +29,13 @@ function useNavigation(alwaysSolid: boolean) {
       const height = window.innerHeight;
       // Make the bar opaque before the first line of content passes underneath.
       const threshold = 26;
-      // The order of the links in the header can differ from their order on the page.
-      const sections = SECTION_IDS.flatMap((id) => {
-        const element = document.getElementById(id);
-        return element ? [{ id, top: element.getBoundingClientRect().top + window.scrollY }] : [];
-      }).sort((a, b) => b.top - a.top);
+      const offset = window.scrollY - height * 0.35;
+      const sections = SECTIONS.flatMap(({ id, href }) => {
+        const box = document.getElementById(id)?.getBoundingClientRect();
+        return box ? [{ href, from: box.top + offset, to: box.bottom + offset }] : [];
+      });
       return (y) => {
-        const next = sections.find(({ top }) => top <= y + height * 0.35)?.id ?? null;
+        const next = sections.find(({ from, to }) => y >= from && y < to)?.href ?? null;
         if (previous !== next) {
           previous = next;
           setActive(next);
@@ -90,7 +92,7 @@ export function Nav({ home = "", solid: alwaysSolid = false }: { home?: string; 
 
         <ul className="hidden items-center gap-0.5 xl:flex">
           {nav.map((item) => {
-            const current = item.href === `#${active}`;
+            const current = item.href === active;
             const external = item.href.startsWith("http");
             return (
               <li key={item.label}>
@@ -171,6 +173,7 @@ export function Nav({ home = "", solid: alwaysSolid = false }: { home?: string; 
                     <a
                       href={item.href.startsWith("#") ? `${home}${item.href}` : item.href}
                       onClick={() => setOpen(false)}
+                      aria-current={item.href === active ? "true" : undefined}
                       {...(item.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                       className="flex items-center justify-between border-b border-line py-4 text-[17px] font-medium text-ink"
                     >

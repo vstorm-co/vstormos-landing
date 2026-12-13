@@ -1,48 +1,57 @@
-import { ArrowUpRight, Bell, FileSearch, MessagesSquare, PenTool, UsersRound, MessageCircle, type LucideIcon } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-import { Reveal } from "@/components/ui";
+import { Eyebrow, Reveal } from "@/components/ui";
 import { links, whatsNew } from "@/content";
-
-const ICONS: readonly LucideIcon[] = [UsersRound, MessagesSquare, PenTool, FileSearch, Bell, MessageCircle];
 
 export function News() {
   return (
     <section
+      id="releases"
       aria-labelledby="news-title"
-      className="relative bg-paper px-5 pb-24 md:px-8 md:pb-32"
+      className="bg-paper px-5 pb-24 md:px-8 md:pb-32"
     >
       <div className="mx-auto max-w-[1240px]">
-        <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-          <h2 id="news-title" className="font-display text-[clamp(1.35rem,2.4vw,1.9rem)] font-medium tracking-[-0.025em] text-ink">
-            Release highlights <span className="text-muted">· v1.112 to v1.120</span>
-          </h2>
+        <Reveal className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div>
+            <Eyebrow>Changelog</Eyebrow>
+            <h2 id="news-title" className="display-tight mt-4 text-[clamp(2rem,4vw,3.75rem)] font-medium text-ink">
+              Release highlights
+            </h2>
+          </div>
           <a
             href={links.releaseNotes}
-            className="inline-flex items-center gap-1 text-[14px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+            className="inline-flex items-center gap-1 pb-1 text-[15px] font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
           >
-            All release notes <ArrowUpRight aria-hidden className="size-3.5" />
+            All release notes <ArrowUpRight aria-hidden className="size-4" />
           </a>
         </Reveal>
-        <ul className="-mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
-          {whatsNew.map((item, index) => {
-            const Icon = ICONS[index] ?? Bell;
-            return (
-              <li key={item.title} className="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-auto">
-                <Reveal delay={index * 0.05} className="h-full">
-                  <div className="lift flex h-full flex-col gap-2 rounded-[20px] bg-card p-5 ring-1 ring-line">
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex size-9 items-center justify-center rounded-[11px] bg-[#eef0ff] text-accent">
-                        <Icon aria-hidden className="size-[18px]" strokeWidth={1.9} />
-                      </span>
-                      <span className="font-mono text-[11px] text-faint">v{item.version}</span>
-                    </div>
-                    <h3 className="mt-1 text-pretty font-display text-[16px] font-medium leading-snug tracking-[-0.015em] text-ink">{item.title}</h3>
-                    <p className="text-pretty text-[13.5px] leading-snug text-muted">{item.body}</p>
-                  </div>
-                </Reveal>
-              </li>
-            );
-          })}
+        <ul className="mt-8 border-y border-line-strong divide-y divide-line-strong md:mt-12">
+          {whatsNew.map(({ version, date, title, body }, index) => (
+            <li key={version}>
+              <Reveal delay={index * 0.035} y={10}>
+                <a
+                  href={`${links.releaseNotes}#${version.replaceAll(".", "")}-${date}`}
+                  className="group relative grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-2 py-6 text-ink hover:text-accent focus-visible:text-accent md:grid-cols-[6rem_1fr_1.4fr_auto] md:gap-x-8 md:py-7 lg:grid-cols-[8rem_1fr_1.3fr_auto]"
+                >
+                  <span className="font-mono text-[13px] text-muted group-hover:text-accent group-focus-visible:text-accent">
+                    v{version}
+                  </span>
+                  <h3 className="col-span-2 text-pretty font-display text-[clamp(1.25rem,1.8vw,1.625rem)] font-medium leading-tight tracking-[-0.03em] md:col-span-1 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out-soft md:motion-safe:group-hover:translate-x-1.5">
+                    {title}
+                  </h3>
+                  <p className="col-span-2 max-w-[56ch] text-pretty text-[15px] leading-relaxed text-muted md:col-span-1">
+                    {body}
+                  </p>
+                  <ArrowUpRight
+                    aria-hidden
+                    strokeWidth={1.5}
+                    className="col-start-2 row-start-1 size-5 md:col-start-4 md:size-6 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out-soft motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  />
+                  <span aria-hidden className="absolute inset-x-0 -bottom-px h-px origin-left scale-x-0 bg-accent group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out-soft" />
+                </a>
+              </Reveal>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

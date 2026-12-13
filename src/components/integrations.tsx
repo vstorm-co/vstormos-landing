@@ -56,14 +56,9 @@ export function Integrations() {
             {connections.map((item, index) => (
               <Reveal key={item.title} delay={(index % 2) * 0.07} className="h-full">
                 <article className="spotlight lift flex h-full flex-col rounded-[22px] bg-card p-6 ring-1 ring-line">
-                  <div className="flex gap-1.5">
+                  <div className="flex flex-wrap items-center gap-4">
                     {item.brands.map((brand) => (
-                      <span
-                        key={brand}
-                        className="inline-flex size-9 items-center justify-center rounded-[11px] bg-paper ring-1 ring-line"
-                      >
-                        <ServiceIcon name={brand} className="size-[18px]" />
-                      </span>
+                      <ServiceIcon key={brand} name={brand} className="size-6" />
                     ))}
                   </div>
                   <h3 className="mt-5 font-display text-[20px] font-medium tracking-[-0.02em]">{item.title}</h3>
