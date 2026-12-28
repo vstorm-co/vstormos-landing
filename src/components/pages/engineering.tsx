@@ -8,29 +8,34 @@ import { SceneCard, Section } from "@/components/shared/section";
 import { links } from "@/content";
 import { MCP_CLIENT_NAME, MCP_CLIENTS, mcpSnippet } from "@/lib/mcp-snippets";
 
-const DIFF: readonly { sign: " " | "+" | "-"; line: string }[] = [
-  { sign: " ", line: "name: Finance Analyst" },
-  { sign: "-", line: "  monthly_usd: 40.0" },
-  { sign: "+", line: "  monthly_usd: 80.0" },
-  { sign: " ", line: "capabilities:" },
-  { sign: " ", line: "- id: artifacts" },
-  { sign: "+", line: "  approval: required" },
-];
+const CHANGES = [
+  { name: "Monthly budget", before: "$40", after: "$80" },
+  { name: "Publishing apps", before: "Go", after: "Ask me" },
+  { name: "Model", before: "Sonnet", after: "Opus" },
+] as const;
 
-function SpecDiff() {
+function VersionHistory() {
   return (
-    <div className="panel overflow-hidden pb-3.5">
-      <div className="flex justify-between px-4 py-[13px]">
-        <b>finance-analyst.yaml</b>
-        <span className="text-muted">Version 4 to 5</span>
+    <div className="panel p-4 !text-[16px] desk:p-5">
+      <div className="flex items-center gap-3">
+        <span aria-hidden className="w-11">
+          <Character agent={0} />
+        </span>
+        <b className="flex-1 text-[19px] tracking-[-0.02em]">Finance Analyst</b>
+        <span className="rounded-xl bg-mint px-3 py-1.5 text-[15px] font-semibold">Version 5</span>
       </div>
-      <pre className="overflow-x-auto font-mono text-[13px] leading-[1.65] desk:text-[15px]">
-        {DIFF.map((row) => (
-          <span key={row.line} className={`block px-3.5 py-[3px] ${row.sign === "+" ? "bg-[#d8f5e9]" : row.sign === "-" ? "bg-[#ffe1e1]" : ""}`}>
-            {row.sign} {row.line}
-          </span>
+      <ul className="mt-4 grid gap-2">
+        {CHANGES.map((change) => (
+          <li key={change.name} className="flex items-center justify-between gap-3 rounded-[14px] bg-tile px-3.5 py-3">
+            {change.name}
+            <span className="flex items-center gap-2 whitespace-nowrap">
+              <s className="text-muted">{change.before}</s>
+              <ArrowRight aria-hidden className="size-4" strokeWidth={2.4} />
+              <b>{change.after}</b>
+            </span>
+          </li>
         ))}
-      </pre>
+      </ul>
     </div>
   );
 }
@@ -93,8 +98,8 @@ export function Extend() {
   return (
     <Section title="Your business builds agents. You extend them.">
       <div className="bento">
-        <SceneCard span="span-6" title="Agents are files" body="Export any agent to YAML. Every version has a diff and a rollback." color="#ffc24b">
-          <SpecDiff />
+        <SceneCard span="span-6" title="Every change is a version" body="See what changed, go back in one click, or export the agent to your repository." color="#ffc24b">
+          <VersionHistory />
         </SceneCard>
         <SceneCard span="span-6" title="See every step" body="Each run keeps its tools, timing and cost.">
           <RunTrace />
@@ -103,7 +108,7 @@ export function Extend() {
           <Callers />
         </SceneCard>
         <SceneCard span="span-7" title="Drive it from your editor" body="Add AgenticOS as an MCP server and sign in through the browser." color="#bbd1ff">
-          <CodeTabs tabs={MCP_TABS} label="MCP client" className="min-h-[270px]" />
+          <CodeTabs tabs={MCP_TABS} label="MCP client" className="min-h-[190px] [&_pre]:!whitespace-pre-wrap [&_pre]:![overflow-wrap:anywhere]" />
         </SceneCard>
       </div>
     </Section>

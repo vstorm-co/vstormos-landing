@@ -713,6 +713,7 @@ a.card {
 }
 
 .hop { animation: hop 0.55s ease-in-out; }
+.sit { transform-box: fill-box; transform-origin: 50% 100%; animation: sit 0.5s var(--ease-spring) backwards; }
 .approve { animation: nudge 1.3s ease-in-out infinite; }
 
 @media (min-width: 1100px) {
@@ -747,6 +748,7 @@ a.card {
 @keyframes drive { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 @keyframes wire { to { stroke-dashoffset: -16; } }
 @keyframes hop { 45% { transform: translateY(-34px) scale(0.95, 1.06); } 85% { transform: scale(1.08, 0.92); } }
+@keyframes sit { from { opacity: 0; transform: translateY(24px) scale(0.7); } }
 @keyframes nudge { 50% { transform: scale(1.035); } }
 
 /* ---------- scenes ---------- */

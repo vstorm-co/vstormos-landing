@@ -1,8 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
-import { CodeTabs } from "@/components/pages/code-tabs";
-import { FILES } from "@/components/pages/developer-files";
 import { Extend, Stack } from "@/components/pages/engineering";
-import { Peeking } from "@/components/shared/character";
 import { LinkButton } from "@/components/shared/links";
 import { PayBand } from "@/components/shared/pay-band";
 import { Proof } from "@/components/shared/proof";
@@ -16,7 +13,7 @@ const PATH = "developers/";
 export const metadata = pageMetadata(
   PATH,
   "For developers: Pydantic AI, HTTP API and MCP server",
-  "Extend AgenticOS in typed Python on Pydantic AI: capabilities, YAML agent specs, an HTTP API, a WebSocket and an MCP server. Apache-2.0 and self-hosted.",
+  "Extend AgenticOS in typed Python on Pydantic AI: your own tools, versioned agents, an HTTP API, a WebSocket and an MCP server. Apache-2.0 and self-hosted.",
 );
 
 export default function DevelopersPage() {
@@ -32,7 +29,7 @@ export default function DevelopersPage() {
               Own every line.
             </>
           }
-          lead="Write tools in Python with Pydantic AI, keep agents as YAML in your repo, and call them over HTTP, WebSocket or MCP."
+          lead="Write tools in Python with Pydantic AI, keep your agents in your own repository, and call them over HTTP, WebSocket or MCP."
           actions={
             <>
               <LinkButton href={links.repo}>View the repository</LinkButton>
@@ -41,10 +38,7 @@ export default function DevelopersPage() {
               </LinkButton>
             </>
           }
-        >
-          <Peeking agents={[2]} />
-          <CodeTabs tabs={FILES} label="Example files" className="relative mx-auto max-w-[980px] desk:min-h-[720px]" />
-        </PageTop>
+        />
         <Extend />
         <Stack />
         <Proof />

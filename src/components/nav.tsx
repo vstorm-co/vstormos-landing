@@ -41,7 +41,7 @@ export function Nav({ current, buy = "#pricing" }: { current?: NavPath; buy?: st
   const price = <span className="rounded-2xl bg-mint px-2.5 py-1 text-[14px] text-ink desk:max-[1180px]:hidden">{cloud.price}</span>;
 
   return (
-    <header className="site-header sticky top-0 z-40 bg-white/95 py-2.5 text-[15px] shadow-[0_1px_0_rgb(12_14_20/0.07)] backdrop-blur-sm desk:py-3">
+    <header className="site-header sticky top-0 z-40 bg-white py-2.5 text-[15px] shadow-[0_1px_0_rgb(12_14_20/0.07)] desk:py-3">
       <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-10 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
         Skip to content
       </a>
