@@ -589,7 +589,7 @@ export const faq = [
  * `checkout` is the Stripe Payment Link; its price and seat limit must match the figures here.
  */
 export const cloud = {
-  checkout: "https://vstorm.co/contact-us/",
+  checkout: "https://buy.stripe.com/4gMcN4awwgkZcwPelm73G00",
   contact: "https://vstorm.co/contact-us/",
   /** `cta` leads to the pricing section; `pay` leads to checkout. */
   cta: "Get my workspace",
