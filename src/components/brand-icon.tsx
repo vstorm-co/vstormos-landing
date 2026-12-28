@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
 
 import { BRAND_GLYPHS, PROVIDER_GLYPHS, type BrandName, type Glyph } from "@/lib/brand-glyphs";
 import { SERVICE_LOGOS, type ServiceName } from "@/lib/logos.generated";
@@ -59,6 +59,7 @@ export type LogoName = ServiceName | (typeof GLYPH_ONLY)[number];
  * generated from the `logos` set (scripts/gen-logos.mjs), never typed in here.
  */
 export function ServiceIcon({ name, className }: { name: LogoName; className?: string }) {
+  const id = useId();
   if (name === "hubspot" || name === "stripe") return <BrandIcon name={name} className={className} />;
   const logo = SERVICE_LOGOS[name];
   return (
@@ -70,7 +71,8 @@ export function ServiceIcon({ name, className }: { name: LogoName; className?: s
       className={className}
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="xMidYMid meet"
-      dangerouslySetInnerHTML={{ __html: logo.body }}
+      // Gradients and masks are found by id: a copy inside a hidden block must not serve the visible ones.
+      dangerouslySetInnerHTML={{ __html: logo.body.replace(/(\bid="|url\(#|href="#)/g, `$1${id}`) }}
     />
   );
 }

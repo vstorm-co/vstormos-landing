@@ -10,7 +10,7 @@ export const metadata = pageMetadata(
 
 export default function IosPrivacyPage() {
   return (
-    <PrivacyDocument title="AgenticOS for iOS Privacy Policy">
+    <PrivacyDocument title="AgenticOS for iOS Privacy Policy" path="/privacy/ios/">
       <p>
         This policy covers the AgenticOS by Vstorm app for iPhone and iPad. Vstorm Sp. z o.o. publishes the app.
         The app connects to the AgenticOS workspace you select. Your workspace operator manages the data in

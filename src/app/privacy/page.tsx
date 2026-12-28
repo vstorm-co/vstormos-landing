@@ -10,7 +10,7 @@ export const metadata = pageMetadata(
 
 export default function PrivacyPage() {
   return (
-    <PrivacyDocument title="AgenticOS Privacy Policy">
+    <PrivacyDocument title="AgenticOS Privacy Policy" path="/privacy/">
       <p>
         AgenticOS is an open-source platform from Vstorm Sp. z o.o. This notice covers the AgenticOS workspace
         and Vstorm’s deployment diagnostics. See the <a href={asset("/privacy/ios/")}>iOS Privacy Policy</a> for

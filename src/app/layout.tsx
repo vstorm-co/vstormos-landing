@@ -2,29 +2,17 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
 import "./globals.css";
-import "./editorial.css";
-import "./capability-art.css";
-import "./company.css";
-import "./cloud-offer.css";
-import "./inside.css";
 
 import { links, RELEASE, vstorm } from "@/content";
 import { PAGE_URL } from "@/lib/site";
 
-// Vendored from the AgenticOS console (OFL 1.1), so the build never fetches a font.
-const inter = localFont({
+// Vendored (OFL 1.1), so the build never fetches a font.
+const geist = localFont({
   src: [
-    { path: "./fonts/inter-latin.woff2", weight: "400 700" },
-    { path: "./fonts/inter-latin-ext.woff2", weight: "400 700" },
+    { path: "./fonts/geist-latin-wght-normal.woff2", weight: "100 900" },
+    { path: "./fonts/geist-latin-ext-wght-normal.woff2", weight: "100 900" },
   ],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const nunito = localFont({
-  src: "./fonts/Nunito.woff2",
-  weight: "200 1000",
-  variable: "--crew-text",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -36,12 +24,12 @@ const geistMono = localFont({
 
 const title = "AgenticOS | AI agents for your whole company";
 const description =
-  "Give your team AI agents that check invoices, draft quotes and answer questions from company records. Run AgenticOS on your servers and choose what needs approval.";
+  "Put AI agents to work in your own files and tools. They build apps, tables, workflows and routines, and ask before they act. Open source, or hosted for you.";
 const ogImage = {
-  url: "/crew/social.jpg",
+  url: "/images/og.jpg",
   width: 1200,
   height: 630,
-  alt: "AI agents for your whole company. The AgenticOS mark floats above a display showing a paid invoice.",
+  alt: "Put an agent on it. Five AgenticOS agents sit on top of a chat window.",
 };
 
 export const metadata: Metadata = {
@@ -178,18 +166,15 @@ const structuredData = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1d1931",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${geistMono.variable}`}
-    >
-      <body className={"studio-site " + nunito.variable}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <body>
         <script
           type="application/ld+json"
           // Static, built from constants in this file; nothing a visitor sends reaches it.

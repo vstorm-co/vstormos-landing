@@ -1,56 +1,57 @@
-import { Control } from "@/components/control";
-import { Cta } from "@/components/cta";
-import { Faq } from "@/components/faq";
+import { FolderStack } from "@/components/folders/folder-stack";
+import { AgentRecipe } from "@/components/home/agent-recipe";
+import { AroundTheClock } from "@/components/home/around-the-clock";
+import { Hero } from "@/components/home/hero";
+import { PlansStrip } from "@/components/home/plans-strip";
+import { Teamwork } from "@/components/home/teamwork";
+import { ToolWall } from "@/components/home/tool-wall";
 import { JsonLd } from "@/components/json-ld";
-import { Footer } from "@/components/footer";
-import { Hero } from "@/components/hero";
-import { Integrations } from "@/components/integrations";
-import { Nav } from "@/components/nav";
-import { Ownership } from "@/components/ownership";
-import { Quickstart } from "@/components/quickstart";
-import { VisibleMotion } from "@/components/visible-motion";
-import { Spotlights } from "@/components/spotlights";
-import { SalesFlow } from "@/components/sales-flow";
-import { Statement } from "@/components/statement";
-import { Explorer } from "@/components/explorer";
-import { UseCases } from "@/components/use-cases";
-import { Pricing } from "@/components/pricing";
+import { Closing } from "@/components/shared/closing";
+import { Permissions } from "@/components/shared/permissions";
+import { Pricing } from "@/components/shared/pricing";
+import { Proof } from "@/components/shared/proof";
+import { RivalTiles } from "@/components/shared/rival-tiles";
+import { Questions, Section } from "@/components/shared/section";
+import { SitePage } from "@/components/shared/site-page";
 import { faq } from "@/content";
-import { PAGE_URL } from "@/lib/site";
+import { faqData } from "@/lib/faq-data";
 
-const faqData = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": `${PAGE_URL}/#faq`,
-  mainEntity: faq.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
-  })),
-};
+/** The questions a buyer asks first; the docs answer the rest. */
+const QUESTIONS = [
+  "Do we need engineers to use it?",
+  "Is AgenticOS free for commercial use?",
+  "Can it use the AI subscriptions we already pay for?",
+  "Can it run with local models only?",
+  "How does it keep agents under control?",
+  "Can several people work with the same agents at once?",
+  "Can I use AgenticOS on iPhone or Android?",
+].map((question) => {
+  const item = faq.find((entry) => entry.q === question);
+  if (item === undefined) throw new Error(`No answer in content.ts for "${question}"`);
+  return item;
+});
 
 export default function Home() {
   return (
-    <div className="company-home">
-      <JsonLd data={faqData} />
-      <VisibleMotion />
-      <Spotlights />
-      <Nav />
-      <main id="content">
+    <>
+      <JsonLd data={{ "@context": "https://schema.org", ...faqData("", QUESTIONS) }} />
+      <SitePage>
         <Hero />
-        <Statement />
-        <SalesFlow />
-        <Explorer />
+        <PlansStrip />
+        <Section title="Ask for it. Watch it get built." lead="Whatever your agents make stays in your workspace, ready for the whole team.">
+          <FolderStack />
+        </Section>
+        <Teamwork />
+        <AroundTheClock />
+        <AgentRecipe />
         <Pricing />
-        <Integrations />
-        <Control />
-        <Ownership />
-        <UseCases />
-        <Quickstart />
-        <Faq />
-        <Cta />
-      </main>
-      <Footer />
-    </div>
+        <Permissions />
+        <ToolWall />
+        <Proof />
+        <RivalTiles />
+        <Questions items={QUESTIONS} />
+        <Closing />
+      </SitePage>
+    </>
   );
 }

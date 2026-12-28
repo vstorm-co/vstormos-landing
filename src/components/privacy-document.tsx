@@ -1,32 +1,34 @@
 import type { ReactNode } from "react";
 
-import { Logo } from "@/components/logo";
+import { SitePage } from "@/components/shared/site-page";
 import { asset } from "@/lib/site";
 
 export const privacyUpdated = "2026-12-04";
 
-export function PrivacyDocument({ title, children }: { title: string; children: ReactNode }) {
+const DOCUMENTS = [
+  { path: "/privacy/", label: "AgenticOS" },
+  { path: "/privacy/ios/", label: "iPhone and iPad app" },
+] as const;
+
+export function PrivacyDocument({ title, path, children }: { title: string; path: (typeof DOCUMENTS)[number]["path"]; children: ReactNode }) {
   return (
-    <div className="studio-privacy min-h-svh bg-paper text-ink">
-      <a href="#content" className="sr-only focus:not-sr-only focus:m-4 focus:inline-block">
-        Skip to privacy information
-      </a>
-      <header className="border-b border-ink/10">
-        <div className="mx-auto max-w-[820px] px-5 py-5 sm:px-8">
-          <a href={asset("/")} aria-label="AgenticOS home">
-            <Logo />
-          </a>
+    <SitePage buy="/#pricing">
+      <div className="wrap pb-[76px] pt-10 desk:pb-[130px] desk:pt-[88px]">
+        <div className="mx-auto max-w-[900px]">
+          <h1 className="title text-center">{title}</h1>
+          <p className="mt-4 text-center text-muted">
+            Last updated <time dateTime={privacyUpdated}>December 4, 2026</time>
+          </p>
+          <nav aria-label="Privacy documents" className="my-7 flex flex-wrap justify-center gap-2 desk:my-9">
+            {DOCUMENTS.map((document) => (
+              <a key={document.path} href={asset(document.path)} aria-current={document.path === path ? "page" : undefined} className="key aria-[current=page]:!bg-ink aria-[current=page]:text-white">
+                {document.label}
+              </a>
+            ))}
+          </nav>
+          <div className="card prose !block px-5 pb-6 pt-3 desk:px-[70px] desk:pb-14 desk:pt-9">{children}</div>
         </div>
-      </header>
-      <main id="content" tabIndex={-1} className="mx-auto max-w-[820px] px-5 pb-16 pt-12 sm:px-8 sm:pt-16">
-        <h1 className="display-tight text-[clamp(2rem,6vw,3.5rem)] font-medium">{title}</h1>
-        <p className="mt-3 text-sm text-ink-soft">
-          Last updated <time dateTime={privacyUpdated}>December 4, 2026</time>
-        </p>
-        <div className="mt-8 space-y-4 leading-relaxed [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-9 [&_h2]:text-[1.4rem] [&_h2]:font-semibold [&_li]:pl-1 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
-          {children}
-        </div>
-      </main>
-    </div>
+      </div>
+    </SitePage>
   );
 }

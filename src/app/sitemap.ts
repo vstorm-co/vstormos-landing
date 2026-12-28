@@ -7,7 +7,7 @@ import { PAGE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 // Date of the meaningful content revision, not the time a host rebuilds the same pages.
-const CONTENT_UPDATED = new Date("2026-11-27T00:00:00Z");
+const CONTENT_UPDATED = new Date("2026-12-28T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

@@ -1,25 +1,14 @@
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { comparisons, findComparison } from "@/compare";
-import {
-  CompareFaq,
-  FitAndTogether,
-  GlanceTable,
-  OtherComparisons,
-} from "@/components/compare";
-import { ComparisonExamples } from "@/components/comparison-examples";
-import {
-  ComparisonContext,
-  ComparisonDetails,
-  ComparisonTrial,
-  ProductComparisonHero,
-} from "@/components/comparison-story";
-import { Recognition } from "@/components/recognition";
-import { Footer } from "@/components/footer";
+import { CHECKED, comparisons, findComparison } from "@/compare";
 import { JsonLd } from "@/components/json-ld";
-import { Nav } from "@/components/nav";
-import { links } from "@/content";
+import { ChooseThem, FaceOff, GlanceTable, RivalGroups } from "@/components/pages/comparison";
+import { linkProps } from "@/components/shared/links";
+import { PayBand } from "@/components/shared/pay-band";
+import { PageTop, Questions, Section } from "@/components/shared/section";
+import { SitePage } from "@/components/shared/site-page";
 import { asset, PAGE_URL } from "@/lib/site";
 
 // Only the comparisons in `@/compare` exist; anything else is the 404 page.
@@ -108,27 +97,41 @@ export default async function ComparisonPage({ params }: Props) {
   return (
     <>
       <JsonLd data={data} />
-      <Nav home={asset("/")} solid />
-      <main id="content" className="inside">
-        <ProductComparisonHero item={item} />
-        <Recognition />
-        <ComparisonContext item={item} />
-        <ComparisonExamples />
-        <ComparisonDetails item={item} />
-        <GlanceTable name={item.name} rows={item.glance} />
-        <FitAndTogether
-          name={item.name}
-          enough={item.enough}
-          together={item.together}
-        />
-        <CompareFaq items={item.faq} />
-        <ComparisonTrial item={item} />
-        <OtherComparisons
-          items={comparisons.filter((other) => other.slug !== item.slug)}
-          hub={links.comparison}
-        />
-      </main>
-      <Footer home={asset("/")} />
+      <SitePage current="/compare/">
+        <nav aria-label="Breadcrumb" className="wrap pt-5 desk:pt-10">
+          <a href={asset("/compare/")} className="key">
+            <ArrowLeft aria-hidden className="size-[18px]" strokeWidth={2.2} />
+            All comparisons
+          </a>
+        </nav>
+        <FaceOff slug={item.slug} />
+        <PageTop title={<>AgenticOS or {item.name}?</>} lead={item.lead}>
+          <GlanceTable item={item} />
+          <p className="mt-5 text-center text-[15px] leading-normal text-muted">
+            Vendor pages checked {item.checkedDate ?? CHECKED}.{" "}
+            <a {...linkProps(item.guide)} className="text-link">
+              Read the full guide with sources
+            </a>
+          </p>
+        </PageTop>
+        <Section title="Where AgenticOS differs.">
+          <div className="bento">
+            {item.further.map((point, index) => (
+              <div key={point.title} className={`card px-5 py-[22px] desk:px-[34px] desk:py-8 ${item.further.length % 2 === 1 && index === item.further.length - 1 ? "span-12" : "span-6"}`}>
+                <h3 className="heading">{point.title}</h3>
+                <p className="mt-[9px] text-[16.5px] leading-normal text-body">{point.body}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+        <ChooseThem item={item} />
+        <Questions items={item.faq} />
+        <PayBand title="Try it with your team." />
+        <Section title="Other comparisons.">
+          <RivalGroups current={item.slug} />
+        </Section>
+        <div className="section-end" />
+      </SitePage>
     </>
   );
 }
