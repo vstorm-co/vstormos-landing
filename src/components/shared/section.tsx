@@ -5,7 +5,7 @@ import { Character, type AgentIndex } from "@/components/shared/character";
 
 export function SectionHead({ title, lead, as: Heading = "h2" }: { title: ReactNode; lead?: ReactNode; as?: "h1" | "h2" }) {
   return (
-    <div className="mx-auto mb-[30px] flex max-w-[840px] flex-col items-center gap-3.5 text-center desk:mb-[58px] desk:gap-[18px]">
+    <div className="title-group mx-auto mb-[30px] flex max-w-[840px] flex-col items-center gap-3.5 text-center desk:mb-[58px] desk:gap-[18px]">
       <Heading className="title">{title}</Heading>
       {lead ? <p className="lead text-balance">{lead}</p> : null}
     </div>

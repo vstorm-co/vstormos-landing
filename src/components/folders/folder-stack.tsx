@@ -69,7 +69,9 @@ export function FolderStack() {
         <section key={id} data-folder="" data-top={index === top} aria-label={label} className="folder" style={{ "--i": index, "--folder": AGENTS[agent].color }}>
           <a href={`#${id}`} className="folder-tab">
             <span aria-hidden className="folder-peek">
-              <Character agent={agent} />
+              <span>
+                <Character agent={agent} />
+              </span>
             </span>
             <span className="folder-label">{label}</span>
           </a>

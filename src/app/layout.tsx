@@ -174,6 +174,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <head>
+        {/* Inline, because the browser decides on a page transition before it has read the stylesheet. */}
+        <style>{"@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}"}</style>
+      </head>
       <body>
         <script
           type="application/ld+json"

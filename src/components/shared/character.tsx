@@ -111,10 +111,12 @@ export function Character({ agent, className = "" }: { agent: AgentIndex; classN
 /** A row of agents looking over the edge of the block below it. */
 export function Peeking({ agents, className = "" }: { agents: readonly AgentIndex[]; className?: string }) {
   return (
-    <div aria-hidden className={`relative -mb-[7px] flex justify-center gap-2 desk:-mb-[15px] desk:gap-[22px] ${className}`}>
+    <div aria-hidden className={`peeking relative -mb-[7px] flex justify-center gap-2 desk:-mb-[15px] desk:gap-[22px] ${className}`}>
       {agents.map((agent) => (
-        <span key={agent} className="bob block w-[52px] desk:w-[104px]" style={{ animationDelay: `-${agent * 0.7}s` }}>
-          <Character agent={agent} />
+        <span key={agent} className="block w-[52px] desk:w-[104px]">
+          <span className="bob block" style={{ animationDelay: `-${agent * 0.7}s` }}>
+            <Character agent={agent} />
+          </span>
         </span>
       ))}
     </div>

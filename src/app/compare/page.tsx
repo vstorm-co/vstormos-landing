@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { CHECKED } from "@/compare";
 import { QuickTable, RivalGroups } from "@/components/pages/comparison";
 import { linkProps } from "@/components/shared/links";
 import { PayBand } from "@/components/shared/pay-band";
@@ -41,7 +40,7 @@ export default function CompareIndex() {
       <Section title="Pick one to compare.">
         <RivalGroups />
         <p className="mx-auto mt-6 max-w-[640px] text-balance text-center text-[15px] leading-normal text-muted">
-          Vendor pages checked {CHECKED}. Every source is linked in{" "}
+          Each comparison says when we last checked the vendor’s pages. Sources are linked in{" "}
           <a {...linkProps(links.comparison)} className="text-link">
             the docs
           </a>

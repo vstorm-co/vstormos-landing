@@ -44,3 +44,12 @@ export function ScreenBar({ title, children }: { title: string; children?: React
     </div>
   );
 }
+
+/** The answer in one sentence above a picture. */
+export function Readout({ children }: { children: ReactNode }) {
+  return (
+    <p className="text-[17px] font-semibold leading-tight tracking-[-0.02em] desk:text-[23px]">
+      {children}
+    </p>
+  );
+}

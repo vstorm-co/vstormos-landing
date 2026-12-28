@@ -116,7 +116,8 @@ Copy, figures and links live in **`src/content.ts`**. Components only lay them o
 | Product figures (29 capabilities, 28 providers, 4,700+ MCP servers, 8 surfaces) and `RELEASE` | `src/content.ts`. Keep them in step with the AgenticOS README. The MCP count is the gallery's number and nothing else |
 | FAQ (page and structured data) | `faq` in `src/content.ts` |
 | Pricing card and team-size slider | `src/components/shared/pricing.tsx` |
-| Which rival belongs to which logo, and the six on the home page | `src/rivals.ts`. The comparison text is in `src/compare.ts` |
+| Which rival belongs to which logo, and the six on the home page | `src/rivals.ts`. Names, titles and intros are in `src/compare.ts` |
+| What a comparison says | `src/lib/comparison-guides.generated.ts`, written by `node scripts/gen-comparisons.mjs ../agenticos` from `docs/about` in the AgenticOS repository. Five products with an older guide there are written by hand in `src/comparison-notes.ts` |
 | AgenticOS Cloud: price, terms and the Stripe Payment Link | `cloud` in `src/content.ts`. Change the price in Stripe at the same time |
 | Vstorm offer, founders, case studies, awards, the conference talk | `vstorm` in `src/content.ts` |
 | The facts in `llms.txt` | `public/llms.txt`, by hand, after any change to the figures above |
@@ -144,7 +145,8 @@ src/
     shared/           agents, pricing, buttons, product fragments and the page frame
     nav.tsx, footer.tsx, brand-icon.tsx, logo.tsx
   content.ts          copy, figures and links
-  compare.ts          the 24 comparisons
+  compare.ts          the 24 comparisons: names, titles, intros and screens
+  comparison-notes.ts the facts for five of them, written by hand
   rivals.ts           their logos and groups
   lib/                base path helper, small hooks, generated logo and contributor tables
 public/
