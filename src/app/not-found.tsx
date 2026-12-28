@@ -1,36 +1,26 @@
-import { ArrowLeft } from "lucide-react";
-
-import { BlobAgent } from "@/components/blob";
 import { Logo } from "@/components/logo";
-import { asset, assetSet } from "@/lib/site";
+import { Character } from "@/components/shared/character";
+import { asset } from "@/lib/site";
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-svh flex-col overflow-hidden bg-violet text-white">
-      <header className="mx-auto w-full max-w-[1240px] px-5 py-5 md:px-8">
-        <a href={asset("/")} aria-label="AgenticOS home">
+    <main className="relative isolate flex min-h-svh flex-col overflow-hidden bg-[#0a0d18] text-white">
+      <img src={asset("/art/sky-night.webp")} alt="" className="sky -z-10" />
+      <header className="px-5 py-5 desk:px-10 desk:py-8">
+        <a href={asset("/")} aria-label="AgenticOS home" className="inline-block">
           <Logo tone="light" />
         </a>
       </header>
-      <div className="relative z-10 mx-auto flex max-w-[640px] flex-1 flex-col items-center justify-center px-5 pb-10 text-center">
-        <BlobAgent color="#bbd1ff" size={64} />
-        <p className="mt-6 font-mono text-[13px] uppercase tracking-[0.12em] text-blob">404</p>
-        <h1 className="display-tight mt-3 text-[clamp(2.2rem,6vw,3.6rem)] font-medium">This trail ends in the woods.</h1>
-        <p className="mt-4 text-[16.5px] leading-relaxed text-white/70">The page you were after is not here. The agents are back at the start.</p>
-        <a
-          href={asset("/")}
-          className="shine mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-medium text-ink transition-colors hover:bg-blob"
-        >
-          <ArrowLeft className="size-4" /> Back to AgenticOS
+      <div className="flex flex-1 flex-col items-center justify-center px-5 pb-10 text-center">
+        <h1 className="display">Nobody is here.</h1>
+        <p className="mt-5 text-[19px]">This page doesn’t exist, and the agents have gone to sleep.</p>
+        <a href={asset("/")} className="btn btn-white btn-lg mt-8">
+          Back to the start
         </a>
       </div>
-      <img
-        src={asset("/images/footer-3200.webp")}
-        srcSet={assetSet("/images/footer-1600.webp 1600w, /images/footer-3200.webp 3200w")}
-        sizes="100vw"
-        alt=""
-        className="relative left-1/2 block w-full min-w-[900px] -translate-x-1/2"
-      />
+      <div aria-hidden className="asleep mx-auto w-[150px] translate-y-3 desk:w-[240px]">
+        <Character agent={3} />
+      </div>
     </main>
   );
 }

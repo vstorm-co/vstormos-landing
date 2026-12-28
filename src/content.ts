@@ -540,11 +540,11 @@ export const faq = [
   },
   {
     q: "Is AgenticOS a product or a service?",
-    a: "Both. It is an open-source product you can install and run yourself, and Vstorm tailors it to your processes, data and integrations when you want help. Either way the code, the data and the infrastructure stay yours.",
+    a: "Both. It is an open-source product you can install and run yourself, and Vstorm tailors it to your processes, data and integrations when you want help. If you do not want to run a server, Vstorm can host a private one for you at $29 per person a month.",
   },
   {
     q: "Can Vstorm roll it out for us, and what does that cost?",
-    a: "Yes. Vstorm, the team that builds AgenticOS, maps your processes, builds the agents inside your environment and hands the system over to your team, or maintains it for you. You pay for implementation and tailoring: no subscription, no seat count and no long-term commitment. A first call is 15 or 30 minutes and free of charge.",
+    a: "Yes. Vstorm, the team that builds AgenticOS, maps your processes, builds the agents inside your environment and hands the system over to your team, or maintains it for you. You pay for implementation and tailoring: a rollout has no subscription, no seat count and no long-term commitment. A first call is 15 or 30 minutes and free of charge.",
   },
   {
     q: "Do we need engineers to use it?",
@@ -576,13 +576,70 @@ export const faq = [
   },
   {
     q: "How is it different from ChatGPT Enterprise, Copilot Studio or n8n?",
-    a: "AgenticOS runs on your infrastructure with your choice of model provider, and has no seat or credit fee of its own. It builds agents for the organization, published to chat, websites and APIs, rather than assistant seats for individual employees. It also includes a visual workflow canvas, virtual tables and routines; compare the nodes and integrations your task requires with n8n’s ecosystem.",
+    a: "AgenticOS runs on your infrastructure with your choice of model provider, and has no seat or credit fee when you host it. It builds agents for the organization, published to chat, websites and APIs, rather than assistant seats for individual employees. It also includes a visual workflow canvas, virtual tables and routines; compare the nodes and integrations your task requires with n8n’s ecosystem.",
   },
   {
     q: "What does it take to run?",
     a: "A host with 4 vCPU and 8 GB of RAM, Docker Compose and access to a model provider. A server that size typically costs $10 to $50 a month at a cloud provider, and the cost does not grow with the number of people. Models are billed by the provider you choose, or run on a subscription you already pay for. Plan for someone to operate the deployment and for subject experts who maintain the instructions and documents.",
   },
 ] as const;
+
+/**
+ * The hosted offer: Vstorm sets up and runs one private server per company by hand.
+ * `checkout` is the Stripe Payment Link; its price and seat limit must match the figures here.
+ */
+export const cloud = {
+  checkout: "https://buy.stripe.com/4gMcN4awwgkZcwPelm73G00?locale=en",
+  contact: "https://vstorm.co/contact-us/",
+  /** `cta` leads to the pricing section; `pay` leads to checkout. */
+  cta: "Get my workspace",
+  pay: "Continue to payment",
+  price: "$29",
+  seatPrice: 29,
+  maxSeats: 50,
+  setup: "Private server, set up for you within one working day.",
+  steps: [
+    { title: "Choose your team size and pay", body: "Pay by card through Stripe. You are billed monthly for each person." },
+    { title: "We set up your server", body: "Within one working day, a person from Vstorm emails you the address and login details." },
+    { title: "Build your first agent together", body: "Pick a task your team repeats. We help you set up an agent for it, then you invite your colleagues." },
+  ],
+  points: [
+    "A private server for your company, not shared with anyone",
+    "Set up within one working day, or your first month is free",
+    "A person from Vstorm helps you build your first agent",
+    "Full refund if you ask within 14 days",
+  ],
+  questions: [
+    {
+      q: "Why does setup take a working day?",
+      a: "Every company gets its own server, so your data never mixes with another company's. We set each one up by hand and email you the login details. If we take longer than one working day, your first month is free.",
+    },
+    {
+      q: "What does the price include?",
+      a: "The server, setup, updates and help with your first agent. AI models are not included: you connect your own provider key, or each person signs in with a ChatGPT, Claude or other supported plan.",
+    },
+    {
+      q: "Can the whole team share one AI plan?",
+      a: "No. A plan belongs to the person who signed in, and only their chats use it. Shared agents and schedules need a company key or your own models.",
+    },
+    {
+      q: "Do the AI providers allow this?",
+      a: "Each provider sets its own terms. Some restrict using a plan outside their own apps and may limit or suspend an account. For work the whole company relies on, use company keys or your own models.",
+    },
+    {
+      q: "Can I get a refund?",
+      a: "Yes. Ask within 14 days of paying and we return the full amount.",
+    },
+    {
+      q: "How many people can join?",
+      a: "Choose from 1 to 50 people at checkout. For a larger team, talk to us first. We are starting with 10 companies because we set up each server ourselves.",
+    },
+    {
+      q: "Can we run it ourselves instead?",
+      a: "Yes. AgenticOS is open source under Apache-2.0. Running it on your own server has no licence or seat fee.",
+    },
+  ],
+} as const;
 
 /** Vstorm's offer around AgenticOS, in the words vstorm.co/agenticos uses. */
 export const vstorm = {
@@ -642,41 +699,6 @@ export const vstorm = {
       },
     ],
   },
-  /** Agents Vstorm has put in production, with the figures its case studies publish. Not AgenticOS deployments. */
-  cases: [
-    {
-      client: "Schmitt-Thompson",
-      what: "Medical triage with guideline-executing LLMs",
-      from: "44%",
-      to: "98%",
-      unit: "accuracy",
-      href: "https://vstorm.co/case-study/reaching-expert-level-medical-triage-with-guideline-executing-llms/",
-    },
-    {
-      client: "Synera",
-      what: "Text to engineering workflow",
-      from: "2 hrs",
-      to: "3 min",
-      unit: "to generate a workflow",
-      href: "https://vstorm.co/case-study/text-to-workflow-cuts-engineers-tedious-task-time-to-seconds-with-agentic-ai-platform/",
-    },
-    {
-      client: "ARIJ Network",
-      what: "Multilingual assistant for journalist training",
-      from: "1%",
-      to: "100%",
-      unit: "of inquiries answered",
-      href: "https://vstorm.co/case-study/multilingual-ai-agent-powered-chatbot-supporting-journalist-training/",
-    },
-    {
-      client: "Mixam",
-      what: "Order recommendation and completion",
-      from: "~20%",
-      to: "~40%",
-      unit: "conversion to a final sale",
-      href: "https://vstorm.co/case-study/ai-agent-for-order-recommendation-and-completion/",
-    },
-  ],
   phases: [
     {
       n: "01",
@@ -708,12 +730,6 @@ export const vstorm = {
         "A team that runs it without Vstorm",
       ],
     },
-  ],
-  figures: [
-    { value: "30+", label: "production deployments" },
-    { value: "25+", label: "AI engineers" },
-    { value: "2017", label: "building AI systems since" },
-    { value: "9M+", label: "PyPI downloads of our open-source libraries" },
   ],
 } as const;
 
@@ -858,21 +874,17 @@ export const useCases = [
 export type ExplorerId =
   | "agents"
   | "chats"
-  | "projects"
   | "memory"
   | "computer"
   | "tables"
   | "workflows"
-  | "knowledge"
-  | "control"
-  | "triggers";
+  | "knowledge";
 
 export interface ExplorerTab {
   id: ExplorerId;
   tab: string;
   title: string;
   body: string;
-  points: readonly [string, string, string];
   href: string;
 }
 
@@ -883,119 +895,48 @@ export const explorer: readonly ExplorerTab[] = [
     tab: "Agents",
     title: "Build an agent in the browser, no code.",
     body: "Give it instructions, a model and capabilities, then publish. Every version is kept and exports as YAML to your git.",
-    points: [
-      "Switch capabilities on one at a time: knowledge, memory, browser, sandbox",
-      "Set a budget and which tools wait for a person",
-      "Publish once, answer in chat, Slack, Teams, WhatsApp or the API",
-    ],
     href: `${DOCS}/first-agent/`,
-  },
-  {
-    id: "chats",
-    tab: "Multiplayer chats",
-    title: "People and agents in the same chat.",
-    body: "Invite colleagues and type @ to bring in agents. Each agent knows who wrote every message.",
-    points: [
-      "Several people and several agents in one thread",
-      "Each agent answers with its own model, tools and memory",
-      "The sidebar shows which agent is working or waiting on you",
-    ],
-    href: `${DOCS}/projects/`,
-  },
-  {
-    id: "projects",
-    tab: "Projects",
-    title: "A home for ongoing work.",
-    body: "Files and instructions every chat in the project shares, whichever agent answers.",
-    points: [
-      "Shared files, shared instructions, a default agent",
-      "A task table for the project, with automatic tracking",
-      "Members read and continue each other’s chats",
-    ],
-    href: `${DOCS}/projects/`,
-  },
-  {
-    id: "memory",
-    tab: "Memory",
-    title: "Agents that remember, and show you what.",
-    body: "Facts, preferences and decisions as plain sentences with their source. Read them, correct them, make it forget.",
-    points: [
-      "Facts, preferences and decisions with where they came from",
-      "Search past conversations and read back what was said",
-      "Private to you, or shared with the team, by access rule",
-    ],
-    href: `${DOCS}/reference/capabilities/#memory-files`,
-  },
-  {
-    id: "computer",
-    tab: "Browser and computer use",
-    title: "Agents that click, type and operate apps.",
-    body: "An agent clicks through websites in a real browser, and with the desktop app it can use your computer too.",
-    points: [
-      "Fill forms, filter, sign in and move across pages",
-      "Operate any desktop application, not only web pages",
-      "Require approval for each batch of actions, against a screenshot",
-    ],
-    href: `${DOCS}/reference/capabilities/#browser-automation`,
-  },
-  {
-    id: "tables",
-    tab: "Tables",
-    title: "Keep your pipeline up to date.",
-    body: "Change a deal’s stage, then switch to Board to see where it went. Your team and your agents work on the same records.",
-    points: [
-      "Typed columns, select options, defaults and views",
-      "Every record shows who created and changed it",
-      "Import and export CSV, or open a record as a document",
-    ],
-    href: `${DOCS}/virtual-tables/`,
-  },
-  {
-    id: "workflows",
-    tab: "Workflows",
-    title: "Jobs that take more than one step.",
-    body: "Steps on a canvas: call an agent, branch, loop, wait for a person. Start it on a schedule or an event.",
-    points: [
-      "Drag steps in and wire one step’s output into the next",
-      "Approval steps that tell the person where they chose to hear it",
-      "A failed test run continues from the step that failed",
-    ],
-    href: `${DOCS}/workflows/`,
   },
   {
     id: "knowledge",
     tab: "Knowledge",
     title: "Answers from your own documents.",
     body: "Upload files or sync Drive and S3. Agents answer with citations, and the vectors stay in your Postgres.",
-    points: [
-      "Choose the PDF parser, chunking and OCR per collection",
-      "Scans can go through a vision model you choose",
-      "Embeddings stay in your database, separated per organization",
-    ],
     href: `${DOCS}/file-processing/`,
   },
   {
-    id: "control",
-    tab: "Approvals and budgets",
-    title: "A person decides where it matters.",
-    body: "Pick which tools wait for a person. Budgets are checked before each model request, so a run stops at its limit.",
-    points: [
-      "Approve from the console, your phone or a chat app",
-      "An approval is decided once, never twice",
-      "Alerts at the spending thresholds you set, per agent",
-    ],
-    href: `${DOCS}/governance/`,
+    id: "chats",
+    tab: "Team chats",
+    title: "People and agents in the same chat.",
+    body: "Invite colleagues and type @ to bring in agents. Each agent knows who wrote every message.",
+    href: `${DOCS}/projects/`,
   },
   {
-    id: "triggers",
-    tab: "Triggers and schedules",
-    title: "Agents that run without anyone typing.",
-    body: "Run on a schedule, or when something happens: a GitHub issue, new mail, a file in Drive.",
-    points: [
-      "Weekly reports, digests and checks on a schedule",
-      "Pushed events by webhook, or polled from connected accounts",
-      "Results posted to the chat or channel your team reads",
-    ],
-    href: `${DOCS}/triggers/`,
+    id: "workflows",
+    tab: "Workflows",
+    title: "Jobs that take more than one step.",
+    body: "Steps on a canvas: call an agent, branch, loop, wait for a person. Start it on a schedule or an event.",
+    href: `${DOCS}/workflows/`,
+  },
+  {
+    id: "tables",
+    tab: "Tables",
+    title: "Keep your pipeline up to date.",
+    body: "Change a deal’s stage, then switch to Board to see where it went. Your team and your agents work on the same records.",
+    href: `${DOCS}/virtual-tables/`,
+  },
+  {
+    id: "computer",
+    tab: "Computer use",
+    title: "Agents that click, type and operate apps.",
+    body: "An agent clicks through websites in a real browser, and with the desktop app it can use your computer too.",
+    href: `${DOCS}/reference/capabilities/#browser-automation`,
+  },
+  {
+    id: "memory",
+    tab: "Memory",
+    title: "Agents that remember, and show you what.",
+    body: "Facts, preferences and decisions as plain sentences with their source. Read them, correct them, make it forget.",
+    href: `${DOCS}/reference/capabilities/#memory-files`,
   },
 ];

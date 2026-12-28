@@ -7,7 +7,7 @@ import { PAGE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 // Date of the meaningful content revision, not the time a host rebuilds the same pages.
-const CONTENT_UPDATED = new Date("2026-11-27T00:00:00Z");
+const CONTENT_UPDATED = new Date("2026-12-28T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -23,11 +23,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.5,
     },
-    ...["subscriptions/", "product/", "developers/", "rollout/"].map((path) => ({
+    ...["cloud/", "product/", "developers/"].map((path) => ({
       url: `${PAGE_URL}/${path}`,
       lastModified: CONTENT_UPDATED,
       changeFrequency: "monthly" as const,
-      priority: path === "subscriptions/" ? 0.9 : 0.7,
+      priority: path === "developers/" ? 0.7 : 0.9,
     })),
     { url: `${PAGE_URL}/privacy/` },
     { url: `${PAGE_URL}/privacy/ios/` },
@@ -36,12 +36,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: CONTENT_UPDATED,
       changeFrequency: "monthly",
       priority: 0.7,
-    },
-    {
-      url: `${PAGE_URL}/use-cases/`,
-      lastModified: CONTENT_UPDATED,
-      changeFrequency: "monthly",
-      priority: 0.8,
     },
     ...useCaseGuides.map((item) => ({
       url: `${PAGE_URL}/use-cases/${item.slug}/`,

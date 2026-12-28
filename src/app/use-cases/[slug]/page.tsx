@@ -1,11 +1,13 @@
-import { PageHero } from "@/components/page-hero";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
-import { Nav } from "@/components/nav";
+import { guideLook } from "@/components/pages/use-cases";
+import { LinkButton, linkProps, PriceButton } from "@/components/shared/links";
+import { PayBand } from "@/components/shared/pay-band";
+import { PageTop, Questions, Section } from "@/components/shared/section";
+import { SitePage } from "@/components/shared/site-page";
 import { asset, PAGE_URL } from "@/lib/site";
 import { findUseCase, useCaseGuides } from "@/use-case-guides";
 
@@ -42,6 +44,12 @@ export default async function UseCasePage({ params }: Props) {
   const item = findUseCase((await params).slug);
   if (!item) notFound();
   const url = `${PAGE_URL}/use-cases/${item.slug}/`;
+  const look = guideLook(item.slug);
+  const facts = [
+    { title: "What you start with", body: item.input },
+    { title: "What you get", body: item.result, color: look.color },
+    { title: "How you check it", body: item.check },
+  ];
   return (
     <>
       <JsonLd
@@ -61,7 +69,7 @@ export default async function UseCasePage({ params }: Props) {
                   "@type": "ListItem",
                   position: 2,
                   name: "Use cases",
-                  item: `${PAGE_URL}/use-cases/`,
+                  item: `${PAGE_URL}/product/`,
                 },
                 {
                   "@type": "ListItem",
@@ -77,156 +85,75 @@ export default async function UseCasePage({ params }: Props) {
               url,
               name: item.title + " " + item.emphasis,
               description: item.description,
-              dateModified: "2026-11-02",
+              dateModified: "2026-12-28",
               publisher: { "@id": "https://vstorm.co/#organization" },
             },
           ],
         }}
       />
-      <Nav home={asset("/")} solid />
-      <main id="content" className="inside">
-        <PageHero
-          scene={item.slug === "company-knowledge-assistant" ? "knowledge" : item.slug === "ai-shopping-assistant" ? "nova" : item.slug === "ai-workspace-for-teams" ? "subagents" : "works"}
-          crumb={<nav className="crew-kicker" aria-label="Breadcrumb"><a href={asset("/use-cases/")}>Use cases</a> / {item.label}</nav>}
-          title={<>{item.title} <span>{item.emphasis}</span></>}
-          lead={item.description}
-          actions={<a className="inside-cta" href={item.guide} target="_blank" rel="noreferrer">{item.guideLabel}<ArrowUpRight aria-hidden size={16}/></a>}
-          note={<nav aria-label="On this page" className="flex flex-wrap gap-4">
-            <a href="#example">See the example</a>
-            <a href="#build">Build your version</a>
-            <a href="#questions">Questions to settle</a>
-          </nav>}
-        />
-        <figure
-          id="example"
-          className="mx-auto max-w-[1376px] scroll-mt-24 px-5 pt-12 md:px-8 md:pt-16"
-        >
-          <a
-            href={asset(item.image)}
-            aria-label="Open the full-size product screenshot"
-            className="block overflow-hidden rounded-[22px] bg-violet focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet"
-          >
-            <img
-              src={asset(item.image)}
-              alt={item.alt}
-              width={1600}
-              height={1000}
-              fetchPriority="high"
-              className="h-auto w-full"
-            />
+      <SitePage current="/product/">
+        <nav aria-label="Breadcrumb" className="wrap pt-5 desk:pt-10">
+          <a href={asset("/product/#use-cases")} className="key">
+            <ArrowLeft aria-hidden className="size-[18px]" strokeWidth={2.2} />
+            All use cases
           </a>
-          <figcaption className="mx-auto mt-4 max-w-[100ch] text-[12.5px] leading-relaxed text-muted">
-            {item.caption}
-          </figcaption>
-        </figure>
-        <section
-          aria-label="Input, result and check"
-          className="mx-auto grid max-w-[1240px] gap-8 px-5 py-14 md:grid-cols-3 md:px-8 md:py-20"
+        </nav>
+        <PageTop
+          title={look.title}
+          lead={look.body}
+          actions={
+            <>
+              <PriceButton />
+              <LinkButton href={item.guide} tone="line">
+                Open the guide
+              </LinkButton>
+            </>
+          }
         >
-          {[
-            { title: "Start with", body: item.input },
-            { title: "Build toward", body: item.result },
-            { title: "Check the result", body: item.check },
-          ].map(({ title, body }, i) => (
-            <div key={title} className="border-t border-line-strong pt-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-                0{i + 1} / {title}
-              </p>
-              <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">
-                {body}
-              </p>
-            </div>
-          ))}
-        </section>
-        <section
-          id="build"
-          className="scroll-mt-24 bg-card px-5 py-16 md:px-8 md:py-24"
-        >
-          <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            <div>
-              <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted">
-                From example to your data
-              </p>
-              <h2 className="display-tight mt-5 max-w-[18ch] text-[clamp(2rem,4vw,3.2rem)] font-medium leading-tight">
-                Build a version
-                <br />
-                <span className="text-accent">you can inspect.</span>
-              </h2>
-              <p className="mt-6 max-w-[42ch] text-[15px] leading-relaxed text-muted">
-                AgenticOS runs on your infrastructure. Set up the model, tools
-                and access for this task, then use the linked documentation for
-                the exact configuration.
-              </p>
-            </div>
-            <ol className="divide-y divide-line border-y border-line">
-              {item.steps.map((step, i) => (
-                <li
-                  key={step.title}
-                  className="grid grid-cols-[2rem_1fr] gap-4 py-7"
-                >
-                  <span className="pt-1 font-mono text-[12px] text-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h3 className="font-display text-[22px] font-medium leading-snug">
-                      {step.title}
-                    </h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-muted">
-                      {step.body}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-        <section
-          id="questions"
-          className="mx-auto grid max-w-[1240px] scroll-mt-24 gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[0.8fr_1.2fr]"
-        >
-          <h2 className="display-tight max-w-[18ch] text-[clamp(2rem,4vw,3rem)] font-medium leading-tight">
-            Questions worth
-            <br />
-            <span className="text-accent">settling first.</span>
-          </h2>
-          <div className="divide-y divide-line border-y border-line">
-            {item.questions.map(({ q, a }) => (
-              <details key={q} className="group py-6">
-                <summary className="cursor-pointer text-[17px] font-medium leading-snug marker:text-muted">
-                  {q}
-                </summary>
-                <p className="mt-4 max-w-[64ch] text-[15px] leading-relaxed text-muted">
-                  {a}
-                </p>
-              </details>
+          <figure>
+            <a
+              href={asset(item.image)}
+              aria-label="Open the full-size product screenshot"
+              className="block overflow-hidden rounded-[26px] px-2.5 pt-2.5 desk:rounded-[40px] desk:px-[60px] desk:pt-11"
+              style={{ background: look.color }}
+            >
+              <img src={asset(item.image)} alt={item.alt} width={2400} height={1500} fetchPriority="high" className="block h-[240px] w-full rounded-t-[17px] object-cover object-left-top desk:h-[600px] desk:rounded-t-[20px]" />
+            </a>
+            <figcaption className="mx-auto mt-4 max-w-[640px] text-balance text-center text-[15px] text-muted">{item.caption}</figcaption>
+          </figure>
+          <div className="bento mt-6 desk:mt-9">
+            {facts.map((fact) => (
+              <div key={fact.title} className="card span-4 px-5 py-[22px] desk:p-[30px]" style={{ background: fact.color }}>
+                <h2 className="heading">{fact.title}</h2>
+                <p className="mt-[9px] text-[16.5px] leading-normal">{fact.body}</p>
+              </div>
             ))}
           </div>
-        </section>
-        <section className="bg-violet px-5 py-14 text-white md:px-8">
-          <div className="mx-auto max-w-[1240px]">
-            <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-white/60">
-              Your next step
-            </p>
-            <div className="mt-6 flex flex-wrap gap-x-10 gap-y-5">
-              {[
-                { label: item.guideLabel, href: item.guide },
-                ...item.related,
-                { label: "Explore another use case", href: "/use-cases/" },
-              ].map(({ label, href }) => (
-                <a
-                  key={href}
-                  href={href.startsWith("/") ? asset(href) : href}
-                  className="inline-flex items-center gap-2 text-[15px] font-medium underline decoration-white/30 underline-offset-4"
-                >
-                  {label}
-                  <ArrowRight aria-hidden className="size-4" />
+        </PageTop>
+        <Section title="How to build it.">
+          <ol className="bento">
+            {item.steps.map((step) => (
+              <li key={step.title} className="card span-6 px-5 py-[22px] desk:px-[34px] desk:py-8">
+                <h3 className="heading">{step.title}</h3>
+                <p className="mt-[9px] text-[16.5px] leading-normal text-body">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          <ul className="mt-6 flex flex-wrap justify-center gap-[9px]">
+            {item.related.map((link) => (
+              <li key={link.href}>
+                <a {...linkProps(link.href)} className="key">
+                  {link.label}
+                  <ArrowRight aria-hidden className="size-[18px]" strokeWidth={2.2} />
                 </a>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer home={asset("/")} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+        <Questions items={item.questions} title="Good to know." />
+        <PayBand />
+        <div className="section-end" />
+      </SitePage>
     </>
   );
 }

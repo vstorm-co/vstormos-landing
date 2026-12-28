@@ -1,279 +1,84 @@
 "use client";
 
-import { ArrowDownToLine, ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { GithubStars } from "@/components/github-stars";
+import { BrandIcon } from "@/components/brand-icon";
 import { Logo } from "@/components/logo";
-import { links, vstorm } from "@/content";
+import { cloud, links } from "@/content";
+import { STARS_AT_BUILD } from "@/lib/contributors.generated";
 import { asset } from "@/lib/site";
-import { watchPageScroll } from "@/lib/page-scroll";
 
-const sections = [
-  [
-    "Product",
-    [
-      ["Product overview", asset("/product/")],
-      ["Interactive tour", "#platform"],
-      ["Compare platforms", asset("/compare/")],
-      ["Capabilities", "#capabilities"],
-      ["Subscriptions", "#subscriptions"],
-      ["Integrations", "#integrations"],
-      ["Security", "#control"],
-      ["Deployment", "#ownership"],
-    ],
-  ],
-  [
-    "Solutions",
-    [
-      ["Meet the agents", "#in-action"],
-      ["After hours", "#after-hours"],
-      ["Company pilots", "#pilots"],
-      ["Sales workflow", "#sales-flow"],
-      ["Shared chat", "#together"],
-      ["How it works", "#how"],
-      ["Coding agents", "#coding"],
-      ["Use cases", "#use-cases"],
-      ["Example guides", asset("/use-cases/")],
-      ["Rollout services", asset("/rollout/")],
-    ],
-  ],
-  [
-    "Resources",
-    [
-      ["Get started", "#quickstart"],
-      ["Documentation", links.docs],
-      ["Developers", asset("/developers/")],
-      ["Subscription guide", asset("/subscriptions/")],
-      ["Release notes", "#releases"],
-      ["GitHub", links.repo],
-      ["FAQ", "#faq"],
-    ],
-  ],
+const PAGES = [
+  { path: "/product/", label: "Product" },
+  { path: "/cloud/", label: "Cloud" },
+  { path: "/developers/", label: "Developers" },
+  { path: "/compare/", label: "Compare" },
 ] as const;
 
-const studioSections = sections
-  .flatMap(([, items]) =>
-    items.flatMap(([, href]) => (href.startsWith("#") ? [{ id: href.slice(1), href }] : [])),
-  )
-  .concat({ id: "pricing", href: "#pricing" });
+export type NavPath = (typeof PAGES)[number]["path"];
 
-function StudioNav({
-  home,
-  active,
-  open,
-  onMenu,
-}: {
-  home: string;
-  active: string | null;
-  open: boolean;
-  onMenu: (show: boolean) => void;
-}) {
-  return (
-    <nav aria-label="Main" className="crew-bar">
-      <a
-        href={home || "#top"}
-        className="crew-brand"
-        aria-label="AgenticOS home"
-        onClick={() => onMenu(false)}
-      >
-        <Logo />
-      </a>
-      <div className="crew-menus">
-        {sections.map(([title, items]) => (
-          <details
-            key={title}
-            name="home-menu"
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                event.currentTarget.open = false;
-                event.currentTarget.querySelector("summary")?.focus();
-              }
-            }}
-          >
-            <summary>
-              {title}
-              <ChevronDown size={14} aria-hidden />
-            </summary>
-            <div>
-              {items.map(([name, href]) => (
-                <a
-                  key={name}
-                  href={href.startsWith("#") ? home + href : href}
-                  aria-current={href === active ? "true" : undefined}
-                  onClick={(event) => {
-                    const panel = event.currentTarget.closest("details");
-                    if (panel) panel.open = false;
-                  }}
-                >
-                  {name}
-                  <ArrowUpRight size={16} aria-hidden />
-                </a>
-              ))}
-            </div>
-          </details>
-        ))}
-        <a href={home + "#pricing"} aria-current={active === "#pricing" ? "true" : undefined}>
-          Pricing
-        </a>
-      </div>
-      <div className="crew-quick">
-        <a href={home + "#desktop-install"}>Download</a>
-        <a href={vstorm.contact} target="_blank" rel="noreferrer">
-          Book a demo <ArrowUpRight aria-hidden size={19} />
-        </a>
-      </div>
-      <button
-        type="button"
-        className="crew-toggle"
-        aria-label={open ? "Close menu" : "Open menu"}
-        aria-expanded={open}
-        aria-controls="mobile-menu"
-        onClick={() => onMenu(!open)}
-      >
-        {open ? <X aria-hidden /> : <Menu aria-hidden />}
-      </button>
-    </nav>
-  );
-}
-
-/**
- * Highlight a link only while the matching section crosses the reading line.
- * Sections without a link should never inherit the previous section's label.
- */
-function useNavigation(alwaysSolid: boolean) {
-  const [active, setActive] = useState<string | null>(null);
-  const [solid, setSolid] = useState(alwaysSolid);
-  useEffect(() => {
-    if (alwaysSolid) return;
-    let previous: string | null = null;
-    let wasSolid = false;
-    return watchPageScroll(() => {
-      const height = window.innerHeight;
-      // Make the bar opaque before the first line of content passes underneath.
-      const threshold = 26;
-      const offset = window.scrollY - height * 0.35;
-      const sections = studioSections.flatMap(({ id, href }) => {
-        const box = document.getElementById(id)?.getBoundingClientRect();
-        return box ? [{ href, from: box.top + offset, to: box.bottom + offset }] : [];
-      });
-      return (y) => {
-        const next = sections.find(({ from, to }) => y >= from && y < to)?.href ?? null;
-        if (previous !== next) {
-          previous = next;
-          setActive(next);
-        }
-        if (wasSolid !== y > threshold) {
-          wasSolid = y > threshold;
-          setSolid(wasSolid);
-        }
-      };
-    });
-  }, [alwaysSolid]);
-  return { active, solid };
-}
-
-/**
- * Transparent at the top, then opaque while the page scrolls under the navigation.
- * `home` is prefixed to the in-page links, so a page other than the home page
- * (`asset("/")`) sends them back to the home page's sections. `solid` keeps the
- * paper bar from the start, for a page whose top band is light.
- */
-export function Nav({ home = "", solid: alwaysSolid = false }: { home?: string; solid?: boolean }) {
+/** `buy` is where the price is: on the same page, unless the page has none. */
+export function Nav({ current, buy = "#pricing" }: { current?: NavPath; buy?: string }) {
   const [open, setOpen] = useState(false);
-  const { active, solid } = useNavigation(alwaysSolid);
 
   useEffect(() => {
     if (!open) return;
-    const desktop = window.matchMedia("(min-width: 951px)");
-    const closeOnResize = () => {
-      if (desktop.matches) setOpen(false);
-    };
-    desktop.addEventListener("change", closeOnResize);
-    const onKey = (event: KeyboardEvent) => {
+    const close = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      desktop.removeEventListener("change", closeOnResize);
-    };
+    document.addEventListener("keydown", close);
+    return () => document.removeEventListener("keydown", close);
   }, [open]);
 
-  const light = !alwaysSolid && !solid && !open;
+  const buyHref = buy.startsWith("#") ? buy : asset(buy);
+  const price = <span className="rounded-2xl bg-mint px-2.5 py-1 text-[14px] text-ink desk:max-[1180px]:hidden">{cloud.price}</span>;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-200 ${
-        light ? "bg-transparent" : "bg-paper shadow-[0_1px_0_var(--color-line)]"
-      }`}
-    >
-      <a
-        href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
-      >
+    <header className="site-header sticky top-0 z-40 bg-white py-2.5 text-[15px] shadow-[0_1px_0_rgb(12_14_20/0.07)] desk:py-3">
+      <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-10 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
         Skip to content
       </a>
-      <StudioNav active={active} home={home} open={open} onMenu={setOpen} />
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-line bg-paper xl:hidden"
-          >
-            <div className="px-5 pb-6 pt-2">
-              <ul className="flex flex-col">
-                {[
-                  ...sections.flatMap(([, items]) => items.map(([label, href]) => ({ label, href }))),
-                  { label: "Pricing", href: "#pricing" },
-                ].map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href.startsWith("#") ? `${home}${item.href}` : item.href}
-                      onClick={() => setOpen(false)}
-                      aria-current={item.href === active ? "true" : undefined}
-                      {...(item.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-                      className="flex items-center justify-between border-b border-line py-4 text-[17px] font-medium text-ink"
-                    >
-                      {item.label}
-                      <ArrowRight className="size-4 text-faint" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                <GithubStars tone="dark" />
-                <a
-                  href={`${home}#desktop-install`}
-                  onClick={() => setOpen(false)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/15 px-4 text-[14px] font-medium text-ink"
-                >
-                  <ArrowDownToLine className="size-4" aria-hidden />
-                  Download the app
-                </a>
-                <a
-                  href={vstorm.contact}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setOpen(false)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[14px] font-medium text-white"
-                >
-                  Book a demo
-                  <ArrowRight className="size-4" />
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      <div className="flex items-center justify-between px-3.5 desk:mx-auto desk:grid desk:w-[min(1200px,calc(100%-80px))] desk:grid-cols-[1fr_auto_1fr] desk:px-0 wide:w-[min(1400px,calc(100%-80px))]">
+        <a href={asset("/")} className="flex min-h-11 items-center justify-self-start">
+          <Logo className="h-6 w-auto desk:h-[27px]" />
+        </a>
+        <nav aria-label="Main" className="hidden gap-1 desk:flex">
+          {PAGES.map((page) => (
+            <a
+              key={page.path}
+              href={asset(page.path)}
+              aria-current={page.path === current ? "page" : undefined}
+              className="flex min-h-11 items-center rounded-full px-3 font-medium transition-colors hover:bg-key aria-[current]:bg-key min-[1180px]:px-3.5"
+            >
+              {page.label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center justify-end gap-2 desk:gap-4">
+          <a href={links.repo} target="_blank" rel="noreferrer" aria-label={`AgenticOS on GitHub, ${STARS_AT_BUILD} stars`} className="hidden min-h-11 items-center gap-2 font-medium min-[1180px]:flex">
+            <BrandIcon name="github" mono className="size-[18px]" />
+            {STARS_AT_BUILD}
+          </a>
+          <a href={buyHref} className="btn btn-ink btn-sm max-desk:!pr-2 desk:max-[1180px]:!px-[18px]">
+            <span className="desk:hidden">Get it</span>
+            <span className="max-desk:hidden">{cloud.cta}</span>
+            {price}
+          </a>
+          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="site-menu" aria-label={open ? "Close menu" : "Open menu"} className="grid size-11 place-items-center rounded-full bg-key desk:hidden">
+            {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
+          </button>
+        </div>
+      </div>
+      {open ? (
+        <nav id="site-menu" aria-label="Menu" className="enter absolute inset-x-2.5 top-[70px] rounded-3xl bg-white px-5 py-3 shadow-[0_24px_60px_rgb(5_7_14/0.28)] desk:hidden">
+          {PAGES.map((page) => (
+            <a key={page.path} href={asset(page.path)} aria-current={page.path === current ? "page" : undefined} className="flex min-h-[52px] items-center text-[19px] font-semibold aria-[current]:text-stripe">
+              {page.label}
+            </a>
+          ))}
+        </nav>
+      ) : null}
     </header>
   );
 }
