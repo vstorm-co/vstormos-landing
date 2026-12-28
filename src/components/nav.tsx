@@ -11,15 +11,9 @@ import { asset } from "@/lib/site";
 
 const PAGES = [
   { path: "/product/", label: "Product" },
-  { path: "/use-cases/", label: "Use cases" },
-  { path: "/subscriptions/", label: "Subscriptions" },
+  { path: "/cloud/", label: "Cloud" },
   { path: "/developers/", label: "Developers" },
   { path: "/compare/", label: "Compare" },
-] as const;
-
-const MORE = [
-  { path: "/rollout/", label: "Rollout" },
-  { path: "/cloud/", label: "AgenticOS Cloud" },
 ] as const;
 
 export type NavPath = (typeof PAGES)[number]["path"];
@@ -78,7 +72,7 @@ export function Nav({ current, buy = "#pricing" }: { current?: NavPath; buy?: st
       </div>
       {open ? (
         <nav id="site-menu" aria-label="Menu" className="enter absolute inset-x-2.5 top-[70px] rounded-3xl bg-white px-5 py-3 shadow-[0_24px_60px_rgb(5_7_14/0.28)] desk:hidden">
-          {[...PAGES, ...MORE].map((page) => (
+          {PAGES.map((page) => (
             <a key={page.path} href={asset(page.path)} aria-current={page.path === current ? "page" : undefined} className="flex min-h-[52px] items-center text-[19px] font-semibold aria-[current]:text-stripe">
               {page.label}
             </a>

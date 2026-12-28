@@ -619,6 +619,14 @@ export const cloud = {
       a: "The server, setup, updates and help with your first agent. AI models are not included: you connect your own provider key, or each person signs in with a ChatGPT, Claude or other supported plan.",
     },
     {
+      q: "Can the whole team share one AI plan?",
+      a: "No. A plan belongs to the person who signed in, and only their chats use it. Shared agents and schedules need a company key or your own models.",
+    },
+    {
+      q: "Do the AI providers allow this?",
+      a: "Each provider sets its own terms. Some restrict using a plan outside their own apps and may limit or suspend an account. For work the whole company relies on, use company keys or your own models.",
+    },
+    {
       q: "Can I get a refund?",
       a: "Yes. Ask within 14 days of paying and we return the full amount.",
     },
@@ -691,41 +699,6 @@ export const vstorm = {
       },
     ],
   },
-  /** Agents Vstorm has put in production, with the figures its case studies publish. Not AgenticOS deployments. */
-  cases: [
-    {
-      client: "Schmitt-Thompson",
-      what: "Medical triage with guideline-executing LLMs",
-      from: "44%",
-      to: "98%",
-      unit: "accuracy",
-      href: "https://vstorm.co/case-study/reaching-expert-level-medical-triage-with-guideline-executing-llms/",
-    },
-    {
-      client: "Synera",
-      what: "Text to engineering workflow",
-      from: "2 hrs",
-      to: "3 min",
-      unit: "to generate a workflow",
-      href: "https://vstorm.co/case-study/text-to-workflow-cuts-engineers-tedious-task-time-to-seconds-with-agentic-ai-platform/",
-    },
-    {
-      client: "ARIJ Network",
-      what: "Multilingual assistant for journalist training",
-      from: "1%",
-      to: "100%",
-      unit: "of inquiries answered",
-      href: "https://vstorm.co/case-study/multilingual-ai-agent-powered-chatbot-supporting-journalist-training/",
-    },
-    {
-      client: "Mixam",
-      what: "Order recommendation and completion",
-      from: "~20%",
-      to: "~40%",
-      unit: "conversion to a final sale",
-      href: "https://vstorm.co/case-study/ai-agent-for-order-recommendation-and-completion/",
-    },
-  ],
   phases: [
     {
       n: "01",
@@ -757,12 +730,6 @@ export const vstorm = {
         "A team that runs it without Vstorm",
       ],
     },
-  ],
-  figures: [
-    { value: "30+", label: "production deployments" },
-    { value: "25+", label: "AI engineers" },
-    { value: "2017", label: "building AI systems since" },
-    { value: "9M+", label: "PyPI downloads of our open-source libraries" },
   ],
 } as const;
 

@@ -683,12 +683,6 @@ a.card {
   background: #fff;
 }
 
-.van {
-  offset-distance: 45%;
-  offset-rotate: 0deg;
-  animation: drive linear infinite alternate;
-}
-
 .wire-flow { animation: wire 0.9s linear infinite; }
 
 .node {
@@ -713,6 +707,7 @@ a.card {
 }
 
 .hop { animation: hop 0.55s ease-in-out; }
+.crate { animation: crate 0.42s cubic-bezier(0.3, 1.25, 0.5, 1) backwards; }
 .sit { transform-box: fill-box; transform-origin: 50% 100%; animation: sit 0.5s var(--ease-spring) backwards; }
 .approve { animation: nudge 1.3s ease-in-out infinite; }
 
@@ -745,9 +740,9 @@ a.card {
   .node-agent { top: var(--y); left: var(--x); width: 72px; transform: translate(28px, -98px); }
 }
 
-@keyframes drive { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 @keyframes wire { to { stroke-dashoffset: -16; } }
 @keyframes hop { 45% { transform: translateY(-34px) scale(0.95, 1.06); } 85% { transform: scale(1.08, 0.92); } }
+@keyframes crate { from { opacity: 0; transform: translateY(-70px); } }
 @keyframes sit { from { opacity: 0; transform: translateY(24px) scale(0.7); } }
 @keyframes nudge { 50% { transform: scale(1.035); } }
 

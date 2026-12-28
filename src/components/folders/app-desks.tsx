@@ -4,22 +4,14 @@ import { useState } from "react";
 
 import { Readout } from "@/components/folders/folder-parts";
 import type { StageProps } from "@/components/folders/folder-stack";
+import { Box, makeFloor } from "@/components/folders/iso";
 import { Blob, Character, type AgentIndex } from "@/components/shared/character";
 import { useAutoplay } from "@/lib/use-autoplay";
 
-const HALF = 41;
 const ROOM = { x: 8.1, y: 6.3 };
-const ORIGIN = { x: 268, y: 92 };
+const FLOOR = makeFloor({ x: 268, y: 92 }, 41);
 const WALL = 74;
 const DESK = { x: 1.75, y: 0.85, height: 25 };
-
-/** A point in the room, in tiles along both walls and pixels above the floor, on the picture. */
-function at(x: number, y: number, z = 0): string {
-  return `${(ORIGIN.x + (x - y) * HALF).toFixed(1)} ${(ORIGIN.y + ((x + y) * HALF) / 2 - z).toFixed(1)}`;
-}
-function spot(x: number, y: number, z = 0): { x: number; y: number } {
-  return { x: ORIGIN.x + (x - y) * HALF, y: ORIGIN.y + ((x + y) * HALF) / 2 - z };
-}
 
 /** Three rows of three, listed from the back of the room to the front so that nearer desks cover the ones behind. */
 const DESKS = [0, 1, 2]
@@ -42,19 +34,8 @@ const TONES = {
   mine: ["#ffd67a", "#ffb52e", "#f0982a"],
 } as const;
 
-function Box({ x, y, z = 0, w, d, h, tones }: { x: number; y: number; z?: number; w: number; d: number; h: number; tones: readonly [string, string, string] }) {
-  const [top, left, right] = tones;
-  return (
-    <>
-      <path d={`M${at(x, y + d, z + h)}L${at(x + w, y + d, z + h)}L${at(x + w, y + d, z)}L${at(x, y + d, z)}Z`} fill={left} />
-      <path d={`M${at(x + w, y, z + h)}L${at(x + w, y + d, z + h)}L${at(x + w, y + d, z)}L${at(x + w, y, z)}Z`} fill={right} />
-      <path d={`M${at(x, y, z + h)}L${at(x + w, y, z + h)}L${at(x + w, y + d, z + h)}L${at(x, y + d, z + h)}Z`} fill={top} />
-    </>
-  );
-}
-
 function Plant({ x, y }: { x: number; y: number }) {
-  const foot = spot(x, y);
+  const foot = FLOOR.spot(x, y);
   return (
     <g transform={`translate(${foot.x} ${foot.y})`}>
       <path d="M0-14C-30-24-32-50-24-62C-8-54-2-36 0-14ZM0-14C30-24 32-50 24-62C8-54 2-36 0-14ZM0-14C-14-38-10-64 0-76C10-64 14-38 0-14Z" fill="#2fae82" />
@@ -64,13 +45,13 @@ function Plant({ x, y }: { x: number; y: number }) {
 }
 
 function Room() {
-  const pane = (from: number, to: number) => `M${at(from, 0, 22)}L${at(to, 0, 22)}L${at(to, 0, 62)}L${at(from, 0, 62)}Z`;
-  const sidePane = (from: number, to: number) => `M${at(0, from, 22)}L${at(0, to, 22)}L${at(0, to, 62)}L${at(0, from, 62)}Z`;
+  const pane = (from: number, to: number) => FLOOR.shape([from, 0, 22], [to, 0, 22], [to, 0, 62], [from, 0, 62]);
+  const sidePane = (from: number, to: number) => FLOOR.shape([0, from, 22], [0, to, 22], [0, to, 62], [0, from, 62]);
   return (
     <>
-      <path d={`M${at(0, 0)}L${at(ROOM.x, 0)}L${at(ROOM.x, ROOM.y)}L${at(0, ROOM.y)}Z`} fill="#eef2fb" stroke="#d3dbee" strokeWidth="10" strokeLinejoin="round" />
-      <path d={`M${at(0, 0)}L${at(ROOM.x, 0)}L${at(ROOM.x, 0, WALL)}L${at(0, 0, WALL)}Z`} fill="#c9d8ff" />
-      <path d={`M${at(0, 0)}L${at(0, ROOM.y)}L${at(0, ROOM.y, WALL)}L${at(0, 0, WALL)}Z`} fill="#afc4fb" />
+      <path d={FLOOR.shape([0, 0], [ROOM.x, 0], [ROOM.x, ROOM.y], [0, ROOM.y])} fill="#eef2fb" stroke="#d3dbee" strokeWidth="10" strokeLinejoin="round" />
+      <path d={FLOOR.shape([0, 0], [ROOM.x, 0], [ROOM.x, 0, WALL], [0, 0, WALL])} fill="#c9d8ff" />
+      <path d={FLOOR.shape([0, 0], [0, ROOM.y], [0, ROOM.y, WALL], [0, 0, WALL])} fill="#afc4fb" />
       <path d={[pane(0.6, 2.2), pane(2.9, 4.5), pane(5.2, 6.8)].join("")} fill="#fff" />
       <path d={[sidePane(0.9, 2.6), sidePane(3.5, 5.2)].join("")} fill="#e6eeff" />
     </>
@@ -108,8 +89,8 @@ export function DeskPlan({ running }: StageProps) {
           const person = today?.people[desk.id];
           const own = booked === desk.id;
           const open = person === undefined && !own;
-          const seat = spot(desk.x + 0.72, desk.y - 0.1, 14);
-          const top = spot(desk.x + DESK.x / 2, desk.y + DESK.y / 2, DESK.height);
+          const seat = FLOOR.spot(desk.x + 0.72, desk.y - 0.1, 14);
+          const top = FLOOR.spot(desk.x + DESK.x / 2, desk.y + DESK.y / 2, DESK.height);
           return (
             <g
               key={desk.id}
@@ -136,11 +117,11 @@ export function DeskPlan({ running }: StageProps) {
                   </svg>
                 </g>
               )}
-              <Box x={desk.x} y={desk.y} w={DESK.x} d={DESK.y} h={DESK.height} tones={own ? TONES.mine : open ? TONES.free : TONES.taken} />
+              <Box floor={FLOOR} x={desk.x} y={desk.y} w={DESK.x} d={DESK.y} h={DESK.height} tones={own ? TONES.mine : open ? TONES.free : TONES.taken} />
               {open ? (
                 <path d={`M${top.x - 9} ${top.y}h18M${top.x} ${top.y - 9}v18`} stroke="#0b3d2e" strokeWidth="4.5" strokeLinecap="round" className="origin-center transition-transform duration-300 ease-spring [transform-box:fill-box] group-hover:scale-150" />
               ) : (
-                <Box x={desk.x + 0.75} y={desk.y + 0.42} z={DESK.height} w={0.6} d={0.08} h={11} tones={["#4a5168", "#23283a", "#181c2a"]} />
+                <Box floor={FLOOR} x={desk.x + 0.75} y={desk.y + 0.42} z={DESK.height} w={0.6} d={0.08} h={11} tones={["#4a5168", "#23283a", "#181c2a"]} />
               )}
             </g>
           );

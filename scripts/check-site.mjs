@@ -110,10 +110,17 @@ async function checkControls() {
   await step("footer links under the agents", async () => {
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     await page.waitForTimeout(3000);
-    await page.locator('footer a[href$="/use-cases/"]').click();
-    await page.waitForURL("**/use-cases/");
+    await page.locator('footer a[href$="/product/#use-cases"]').click();
+    await page.waitForURL("**/product/#use-cases");
     return true;
   });
+  for (const [from, to] of [["use-cases", "/product/#use-cases"], ["subscriptions", "/cloud/#models"], ["rollout", "/cloud/#rollout"]]) {
+    await step(`old address /${from}/`, async () => {
+      await page.goto(`${base}/${from}/`);
+      await page.waitForURL(`**${to}`);
+      return page.locator(to.replace(/.*#/, "#")).isVisible();
+    });
+  }
   await page.close();
 
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

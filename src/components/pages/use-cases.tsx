@@ -64,7 +64,7 @@ export function GuideTiles() {
           <div key={guide.slug} className={`card ${look.span}`} style={{ background: look.color }}>
             <div className="flex flex-1 flex-col justify-center px-4 pt-[18px] desk:min-h-[330px] desk:px-[30px] desk:pt-[30px]">{look.scene}</div>
             <div className="relative z-10 px-5 pb-6 pt-[18px] desk:px-8 desk:pb-8 desk:pt-6">
-              <h2 className="heading">{look.title}</h2>
+              <h3 className="heading">{look.title}</h3>
               <p className="mt-[7px] max-w-[480px] text-[16.5px] leading-[1.45]">{look.body}</p>
               <a href={asset(`/use-cases/${guide.slug}/`)} className="btn btn-ink mt-[18px]" aria-label={`See how: ${look.title}`}>
                 See how

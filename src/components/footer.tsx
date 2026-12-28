@@ -8,8 +8,8 @@ const COLUMNS = [
     items: [
       { label: "Product tour", href: "/product/" },
       { label: "AgenticOS Cloud", href: "/cloud/" },
-      { label: "Use cases", href: "/use-cases/" },
-      { label: "Subscriptions", href: "/subscriptions/" },
+      { label: "Use cases", href: "/product/#use-cases" },
+      { label: "AI plans and models", href: "/cloud/#models" },
       { label: "Compare", href: "/compare/" },
     ],
   },
@@ -26,7 +26,7 @@ const COLUMNS = [
   {
     title: "Vstorm",
     items: [
-      { label: "Rollout with Vstorm", href: "/rollout/" },
+      { label: "Rollout with Vstorm", href: "/cloud/#rollout" },
       { label: "Case studies", href: vstorm.caseStudies },
       { label: "Schedule a meeting", href: vstorm.meeting },
       { label: "Contact", href: vstorm.contact },

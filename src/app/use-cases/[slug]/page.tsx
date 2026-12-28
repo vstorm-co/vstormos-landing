@@ -69,7 +69,7 @@ export default async function UseCasePage({ params }: Props) {
                   "@type": "ListItem",
                   position: 2,
                   name: "Use cases",
-                  item: `${PAGE_URL}/use-cases/`,
+                  item: `${PAGE_URL}/product/`,
                 },
                 {
                   "@type": "ListItem",
@@ -91,9 +91,9 @@ export default async function UseCasePage({ params }: Props) {
           ],
         }}
       />
-      <SitePage current="/use-cases/">
+      <SitePage current="/product/">
         <nav aria-label="Breadcrumb" className="wrap pt-5 desk:pt-10">
-          <a href={asset("/use-cases/")} className="key">
+          <a href={asset("/product/#use-cases")} className="key">
             <ArrowLeft aria-hidden className="size-[18px]" strokeWidth={2.2} />
             All use cases
           </a>
