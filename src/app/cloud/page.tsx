@@ -64,7 +64,7 @@ export default function CloudPage() {
           lead={`${cloud.price} per person a month. Your company gets a private server, and a person from Vstorm helps you build your first agent.`}
           actions={
             <ButtonLink href={cloud.checkout} className="h-12 px-6">
-              {cloud.cta} <ArrowRight className="size-4" />
+              {cloud.pay} <ArrowRight className="size-4" />
             </ButtonLink>
           }
           note={cloud.setup}
@@ -147,7 +147,7 @@ export default function CloudPage() {
             </dl>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <ButtonLink href={cloud.checkout} className="h-12 px-6">
-                {cloud.cta} <ArrowRight className="size-4" />
+                {cloud.pay} <ArrowRight className="size-4" />
               </ButtonLink>
               <ButtonLink href={vstorm.contact} tone="ghost-dark" className="h-12 px-6">
                 More than {cloud.maxSeats} people? Talk to us

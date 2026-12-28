@@ -49,6 +49,7 @@ export default function Home() {
         <Explorer />
         <Together />
         <HowItWorks />
+        <Pricing />
         <Control />
         <Ownership />
         <Subscriptions />
@@ -57,7 +58,6 @@ export default function Home() {
         <Integrations />
         <News />
         <UseCases />
-        <Pricing />
         <Quickstart />
         <Faq />
         <Cta />

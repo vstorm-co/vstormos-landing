@@ -127,8 +127,8 @@ function StudioNav({
         <a href={vstorm.contact} target="_blank" rel="noreferrer">
           Book a demo
         </a>
-        <a href={cloud.checkout} target="_blank" rel="noreferrer">
-          {cloud.cta} <ArrowUpRight aria-hidden size={19} />
+        <a href={home + "#pricing"}>
+          {cloud.cta} <ArrowRight aria-hidden size={19} />
         </a>
       </div>
       <button

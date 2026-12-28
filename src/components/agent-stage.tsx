@@ -204,8 +204,8 @@ export function AgentStage({ selected, choose }: { selected: Agent; choose: (age
             files. You decide what needs approval.
           </p>
           <div className="crew-links">
-            <a href={cloud.checkout} target="_blank" rel="noreferrer">
-              {cloud.cta} <ArrowUpRight aria-hidden size={18} />
+            <a href="#pricing" className="crew-buy">
+              {cloud.cta} <span>{cloud.price}</span>
             </a>
             <LaunchFilm />
           </div>

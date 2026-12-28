@@ -5,6 +5,7 @@ import "./globals.css";
 import "./editorial.css";
 import "./capability-art.css";
 import "./company.css";
+import "./cloud-offer.css";
 import "./inside.css";
 
 import { links, RELEASE, vstorm } from "@/content";

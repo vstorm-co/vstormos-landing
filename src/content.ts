@@ -590,8 +590,12 @@ export const faq = [
  */
 export const cloud = {
   checkout: "https://vstorm.co/contact-us/",
+  contact: "https://vstorm.co/contact-us/",
+  /** `cta` leads to the pricing section; `pay` leads to checkout. */
   cta: "Get my workspace",
+  pay: "Continue to payment",
   price: "$29",
+  seatPrice: 29,
   maxSeats: 50,
   setup: "Private server, set up for you within one working day.",
   steps: [

@@ -1,0 +1,35 @@
+/* The paid plan: one wide panel above the other ways to run AgenticOS. */
+.cloud-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  margin-top: 32px;
+  padding: clamp(24px, 3.4vw, 50px);
+  border-radius: clamp(26px, 3vw, 42px);
+  color: white;
+  background: radial-gradient(ellipse 62% 90% at 78% 18%, #7a66ff, transparent 72%), linear-gradient(125deg, #2b1c8f, #4a32d6);
+  box-shadow: 0 44px 90px -46px #2b1c8fcc;
+}
+.cloud-offer-name { font-size: 18px; font-weight: 700; color: #d9d3ff }
+.cloud-offer h3 { margin-top: 10px; font: 640 clamp(76px, 9vw, 136px)/.92 var(--font-inter), sans-serif; letter-spacing: -.065em }
+.cloud-offer h3 span { display: block; margin-top: 14px; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.2; letter-spacing: -.025em; font-weight: 560; color: #e6e2ff }
+.cloud-offer-lead { margin-top: 20px; max-width: 44ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; color: #edeaff }
+.cloud-offer ul { display: grid; gap: 11px; margin: 24px 0 20px; font-size: 16.5px; line-height: 1.4 }
+.cloud-offer li { display: flex; gap: 11px }
+.cloud-offer li svg { flex: none; margin-top: 2px; color: #ffb38a }
+.cloud-offer-more, .cloud-offer-note a { text-decoration: underline; text-underline-offset: 4px }
+.cloud-offer-more { font-weight: 650 }
+.cloud-offer-buy > img { width: min(52%, 236px); height: auto; margin: 0 auto -26px; position: relative; filter: drop-shadow(0 24px 22px #140b4a80) }
+.cloud-offer-box { padding: clamp(24px, 2.4vw, 34px); padding-top: 44px; border-radius: 28px; background: white; color: var(--color-ink) }
+.cloud-offer-box label { display: flex; justify-content: space-between; font-size: 17px; font-weight: 650 }
+.cloud-offer-box input { width: 100%; height: 32px; margin-top: 10px; accent-color: #513ae1; cursor: pointer }
+.cloud-offer-total { margin-top: 12px; font-size: 18px; color: var(--color-muted) }
+.cloud-offer-total strong { font: 640 clamp(40px, 3.6vw, 54px)/1 var(--font-inter), sans-serif; letter-spacing: -.05em; color: var(--color-ink) }
+.cloud-offer-pay { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; margin-top: 20px; border-radius: 99px; background: #513ae1; color: white; font-size: 18px; font-weight: 650; transition: background-color .2s }
+.cloud-offer-pay:hover { background: var(--color-ink) }
+.cloud-offer-note { margin-top: 14px; text-align: center; font-size: 14.5px; line-height: 1.45; color: var(--color-muted) }
+.cloud-offer :is(a, input):focus-visible { outline: 3px solid #ffb38a; outline-offset: 3px }
+@media (max-width: 900px) {
+  .cloud-offer { grid-template-columns: minmax(0, 1fr); padding-inline: 20px }
+}

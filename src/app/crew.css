@@ -50,7 +50,7 @@
   gap: .85em;
   padding: .86em 1.3em;
   border-radius: 99px;
-  background: var(--color-ink);
+  background: #513ae1;
   color: white;
 }
 .crew-intro {
@@ -118,6 +118,9 @@
   white-space: nowrap;
 }
 .crew-links > a { background: var(--color-ink); color: white }
+.crew-links > a.crew-buy { background: #513ae1; font-weight: 680; padding-right: .55em; box-shadow: 0 18px 34px -16px #513ae1d9 }
+.crew-links > a.crew-buy:hover { background: var(--color-ink) }
+.crew-buy span { padding: .5em .8em; border-radius: 99px; background: white; color: #3722b8 }
 .crew-offer { margin-top: 1.3em; max-width: 46ch; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.5; color: var(--color-ink-soft) }
 .crew-offer strong { color: var(--color-ink) }
 .crew-offer a { text-decoration: underline; text-underline-offset: 4px }
@@ -126,7 +129,8 @@
 .crew-links .launch-watch { background: #ffffff4d; border: 1px solid #28224233; color: var(--color-ink) }
 .crew-links .launch-watch span { font-size: .79em; color: #696678 }
 .crew-links .launch-watch:hover { background: white; border-color: #3a336061 }
-.crew-links > a:hover, .crew-quick a:last-child:hover { background: #513ae1 }
+.crew-links > a:hover { background: #513ae1 }
+.crew-quick a:last-child:hover { background: var(--color-ink) }
 
 /* The hardware is rendered once. The display, rotor, shadow and actor move separately. */
 .workbench {
