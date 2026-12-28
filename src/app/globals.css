@@ -593,8 +593,6 @@ details > summary::-webkit-details-marker {
 @media (max-width: 640px) { .install-mobile { flex-wrap: wrap; padding-inline: 4px; } .install-mobile p { flex-basis: calc(100% - 64px); } .install-mobile > a { margin-inline-start: 62px; } }
 
 /* Capability explorer (components/explorer.tsx): the tab's progress bar and the drawn windows' small motions. */
-@keyframes explorer-progress { from { width: 0; } to { width: 100%; } }
-.explorer-progress { animation: explorer-progress linear forwards; }
 @keyframes explorer-dot { 0%, 60%, 100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-2px); } }
 .explorer-dots i { display: block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: explorer-dot 1.2s infinite; }
 .explorer-dots i:nth-child(2) { animation-delay: .15s; }
@@ -612,5 +610,5 @@ details > summary::-webkit-details-marker {
 @keyframes explorer-meter { from { width: 0; } }
 .explorer-meter { animation: explorer-meter 1.2s .2s cubic-bezier(.22, 1, .36, 1) both; }
 @media (prefers-reduced-motion: reduce) {
-  .explorer-progress, .explorer-dots i, .explorer-pulse, .explorer-cursor, .explorer-wire path, .explorer-wait, .explorer-new td, .explorer-meter { animation: none; }
+  .explorer-dots i, .explorer-pulse, .explorer-cursor, .explorer-wire path, .explorer-wait, .explorer-new td, .explorer-meter { animation: none; }
 }

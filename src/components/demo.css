@@ -18,11 +18,9 @@
   border-radius: 20px;
   container-type: inline-size;
 }
-.example-paper[data-window="tables"],
-.example-paper[data-window="projects"] {
+.example-paper[data-window="tables"] {
   --studio: #def1eb;
 }
-.example-paper[data-window="triggers"],
 .example-paper[data-window="knowledge"] {
   --studio: #ffede3;
 }
@@ -87,13 +85,8 @@
 .demo-switch[aria-checked="true"] i::after {
   transform: translateX(12px);
 }
-.demo-switch:hover,
-.demo-trigger:hover {
+.demo-switch:hover {
   border-color: var(--color-accent);
-}
-.demo-trigger {
-  padding-block: 6px;
-  border-bottom: 1px solid transparent;
 }
 .demo-decision {
   display: inline-flex;
@@ -350,6 +343,21 @@
   color: white;
   border-radius: 20px;
 }
+@container (width < 760px) {
+  .flow-canvas {
+    display: grid;
+    gap: 10px;
+    height: auto;
+    padding: 12px;
+  }
+  .flow-canvas > :is(svg, .flow-label) {
+    display: none;
+  }
+  .flow-node {
+    position: static;
+    width: 100%;
+  }
+}
 @container (width < 660px) {
   .lead-board {
     grid-template-columns: repeat(5, 134px);
@@ -378,15 +386,6 @@
     grid-template-columns: 1fr;
   }
   .demo-decision {
-    flex-wrap: wrap;
-  }
-  [data-window="control"] .demo-live .ml-auto {
-    width: 100%;
-  }
-  [data-window="control"] .demo-live dd {
-    overflow-wrap: anywhere;
-  }
-  [data-window="control"] .demo-live .mt-3.flex {
     flex-wrap: wrap;
   }
   [data-window="agents"] .demo-live .grid-cols-2 {
@@ -422,7 +421,17 @@
   .demo-switch {
     padding: 8px;
   }
-  .demo-live > .bg-white > .border-b {
+  .memory-row {
+    grid-template-columns: 86px minmax(0, 1fr);
+  }
+  .memory-row > :last-child {
+    grid-column: 2;
+    margin-top: 6px;
+  }
+  .knowledge-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .example-paper .bg-white > .border-b:first-child {
     flex-wrap: wrap;
   }
 }
@@ -459,7 +468,6 @@
     padding: 18px 8px;
   }
   .example-paper[data-window="agents"],
-  .example-paper[data-window="control"],
   .example-paper[data-window="tables"],
   .example-paper[data-window="computer"] {
     min-height: 400px;
@@ -475,25 +483,13 @@
   .lead-body {
     animation: switch-view 0.32s var(--ease-out-soft) both;
   }
-  @supports (animation-timeline: view()) {
-    .example-paper,
-    .conversation-paper {
-      view-timeline-name: --open-work;
-    }
-    .example-paper > *,
-    .conversation-paper > div {
-      animation: open-work linear both;
-      animation-timeline: --open-work;
-      animation-range: entry 0% cover 42%;
-    }
+  .explorer-view {
+    animation: explorer-view 0.2s ease-out both;
   }
 }
-@keyframes open-work {
+@keyframes explorer-view {
   from {
-    transform: perspective(1300px) translateY(28px) rotateX(10deg) scale(0.91);
-  }
-  to {
-    transform: none;
+    opacity: 0;
   }
 }
 @keyframes switch-view {

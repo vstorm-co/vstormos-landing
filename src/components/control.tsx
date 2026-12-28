@@ -2,43 +2,6 @@ import { ArrowUpRight } from "lucide-react";
 import { ApprovalPanel } from "@/components/approval-panel";
 import { Reveal } from "@/components/ui";
 import { controls, links } from "@/content";
-import { asset } from "@/lib/site";
-
-function ScreenCard({
-  src,
-  alt,
-  title,
-  body,
-}: {
-  src: string;
-  alt: string;
-  title: string;
-  body: string;
-}) {
-  return (
-    <article className="spotlight lift flex h-full flex-col overflow-hidden rounded-[24px] bg-card ring-1 ring-line">
-      <div className="p-7 pb-0 md:p-8 md:pb-0">
-        <h3 className="font-display text-[21px] font-medium tracking-[-0.02em]">
-          {title}
-        </h3>
-        <p className="mt-2 max-w-[48ch] text-pretty text-[15px] leading-relaxed text-muted">
-          {body}
-        </p>
-      </div>
-      {/* Preserve the entire console window, without edge fades or enlarged crops. */}
-      <a href={asset(src)} target="_blank" rel="noreferrer" aria-label={"Open full image · "+title} className="mx-7 mb-7 mt-7 block cursor-zoom-in overflow-hidden rounded-[14px] bg-[#f3f4f6] ring-1 ring-line md:mx-8 md:mb-8">
-        <img
-          src={asset(src)}
-          alt={alt}
-          loading="lazy"
-          width={1600}
-          height={1000}
-          className="aspect-[16/10] w-full object-contain"
-        />
-      </a>
-    </article>
-  );
-}
 
 export function Control() {
   return (
@@ -52,35 +15,16 @@ export function Control() {
           <ApprovalPanel />
         </div>
 
-        <div className="rail sm:grid mt-5 gap-4 lg:grid-cols-2 lg:gap-5">
-          <Reveal>
-            <ScreenCard
-              src="/screens/approvals.webp"
-              alt="Activity shows reviewed requests, decisions and their timestamps"
-              title="A person decides what matters"
-              body="Sensitive tools wait for approval. The run pauses, the request lands here, and the decision is recorded with who made it."
-            />
-          </Reveal>
-          <Reveal delay={0.08}>
-            <ScreenCard
-              src="/screens/spend.webp"
-              alt="Daily spend and costs by agent, with a warning for unpriced runs"
-              title="See what each run costs"
-              body="Monthly budgets per agent and organization are checked before each model request, and every run records its tokens and cost."
-            />
-          </Reveal>
-        </div>
-
-        <div className="mt-12 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
-          {controls.map((item, index) => (
-            <details key={item.title} className="control-detail">
-              <summary><span>0{index+1}</span>{item.title}</summary>
-              <p>{item.body}</p>
-            </details>
+        <ul className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+          {controls.map((item) => (
+            <li key={item.title}>
+              <h3 className="text-[19px] font-extrabold tracking-[-0.02em]">{item.title}</h3>
+              <p className="mt-1.5 text-pretty text-[16px] leading-relaxed text-muted">{item.body}</p>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <Reveal className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14.5px] font-medium">
+        <Reveal className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[14.5px] font-medium">
           {[
             { label: "Security and data flows", href: links.security },
             { label: "Data protection", href: links.dataProtection },

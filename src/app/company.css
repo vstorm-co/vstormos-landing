@@ -151,7 +151,8 @@
   background: var(--stage-wash);
 }
 .company-home main > .bg-paper { padding-bottom: var(--space) }
-.company-home :is(#platform,#integrations,#how) { padding-top:var(--space) }
+.studio-site :is(#platform,#integrations,#how) { padding-top:var(--space) }
+.inside .kit { margin-block:var(--space) }
 .studio-site :is(.pilots,.location-copy,.patch-copy) h2 span { color: var(--color-accent) }
 
 /* Keep each miniature and its caption together. */
@@ -175,8 +176,6 @@
 .studio-site :is(.conversation-paper, #how > div > div:last-child, .install-panel code) { font-family: var(--font-inter), sans-serif }
 .studio-site #platform [role=tab] { border-radius:32px; font-size:16px; font-weight:720; letter-spacing:-.01em }
 .studio-site #platform [role=tab][aria-selected=true] { background: var(--coal); color: white; box-shadow: none }
-.studio-site #platform [role=tab][aria-selected=true] > span { color: #cec6ff }
-.studio-site #platform [role=tab] i { background:#aa99ff }
 .studio-site #platform [role=tab][aria-selected=false]:hover { background: var(--mist) }
 .studio-site #platform-panel {
   background: var(--stage-wash);
@@ -184,8 +183,7 @@
   border-radius: var(--studio-card);
 }
 .studio-site #platform-panel h3 { font: 610 clamp(25px,2.15vw,35px)/1.08 var(--crew-display); letter-spacing:-.044em }
-.studio-site #platform-panel .example-paper { background:transparent }
-.studio-site #platform-panel .example-paper > div { box-shadow:var(--glass-shadow) }
+.studio-site #platform-panel .example-paper { background:transparent; border:0 }
 .studio-site #together {
   margin-bottom:0;
   background:radial-gradient(ellipse at 30% 65%,#d1cdff,transparent 58%),linear-gradient(132deg,#f8f6fc,#edecfb);
@@ -201,11 +199,6 @@
 .room-stage button[aria-pressed] > span:last-child span:first-child { font-size:17px;font-weight:780 }
 .room-stage button[aria-pressed] > span:last-child span:last-child { font-size:15px }
 .studio-site #control { padding-top:0 }
-.studio-site #control article { border-radius:var(--studio-card); background:linear-gradient(135deg,#f8f7fd,#eae8fa); box-shadow:none }
-.studio-site #control article a { box-shadow: var(--glass-shadow) }
-.studio-site #control details summary {font-weight:730}
-.studio-site #control details summary span { color:var(--color-accent) }
-.studio-site #control details p { font-size: 16px }
 
 /* Deployment */
 .model-route,.kit-show,.patch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:6% }
@@ -386,3 +379,6 @@
   .code-picks {display:grid;grid-template-columns:1fr 1fr}
   .code-picks button {font-size:14px;line-height:1.15;padding:9px 5px}
 }
+
+/* The MCP server example on the developer page. */
+.connect-mcp { background: radial-gradient(ellipse at 68% 115%,#51458f,transparent 70%),#1c1b27 }

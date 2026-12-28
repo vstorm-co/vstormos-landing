@@ -1,61 +1,19 @@
-"use client";
-
-import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/site";
-import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 import type { Agent } from "./agent-stage";
 import { stories } from "./team-stories";
 
-const timeline = [
-  { time: "18:00", scene: "lid", angle: -66 },
-  { time: "22:00", scene: "desks", angle: -15 },
-  { time: "07:00", scene: "morning", angle: 62 },
-] as const;
-
+/** One night with the selected agent, told in full: nothing plays and nothing has to be pressed. */
 export function NightShift({ agent }: { agent: Agent }) {
   const story = stories[agent.team];
-  const [selected, select] = useState<(typeof timeline)[number]>(timeline[0]);
-  const [playing, setPlaying] = useState(true);
-  const [manual, setManual] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const reduce = useReducedMotion();
-  const running = playing && visible && !reduce;
-  const surface = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!surface.current || reduce) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setVisible((entry?.intersectionRatio ?? 0) >= 0.3);
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(surface.current);
-    return () => observer.disconnect();
-  }, [reduce]);
-
-  useEffect(() => {
-    if (!running || manual) return;
-    const timeout = window.setTimeout(() => {
-      const next = timeline[timeline.indexOf(selected) + 1];
-      if (next) select(next);
-      else setPlaying(false);
-    }, 5600);
-    return () => window.clearTimeout(timeout);
-  }, [running, selected, manual]);
-
-  const [title, text] =
-    selected.scene === "lid"
-      ? ["You finish for the day.", story.routine]
-      : selected.scene === "desks"
-        ? story.check
-        : story.handoff;
-  const media = asset("/crew/" + selected.scene);
+  const hours = [
+    ["18:00", "You finish for the day.", story.routine],
+    ["22:00", ...story.check],
+    ["07:00", ...story.handoff],
+  ] as const;
   return (
-    <section id="after-hours" aria-label="Overnight routine" data-scene={selected.scene}>
-      <div className="shift" ref={surface}>
+    <section id="after-hours" aria-label="Overnight routine">
+      <div className="shift">
         <div className="shift-image" aria-hidden="true">
           <svg width="0" height="0">
             <defs>
@@ -67,23 +25,9 @@ export function NightShift({ agent }: { agent: Agent }) {
               </clipPath>
             </defs>
           </svg>
-          <div className="shift-clock">
-            <div className="shift-sun" style={{ rotate: selected.angle + "deg" }} />
-          </div>
-          <div className="shift-mask" key={selected.time}>
-            <img width="640" height="640" src={media + ".jpg"} loading="lazy" alt="" />
-            {running && (
-              <video
-                src={media + ".mp4"}
-                poster={media + ".jpg"}
-                autoPlay
-                muted
-                playsInline
-                onEnded={() => {
-                  if (manual) setPlaying(false);
-                }}
-              />
-            )}
+          <div className="shift-moon" />
+          <div className="shift-mask">
+            <img width="640" height="640" src={asset("/crew/desks.jpg")} loading="lazy" alt="" />
           </div>
         </div>
         <div className="shift-copy">
@@ -91,46 +35,17 @@ export function NightShift({ agent }: { agent: Agent }) {
           <h2>
             Your team clocks out. <span>AgenticOS keeps working.</span>
           </h2>
-          <div role="group" aria-label="Overnight timeline" className="shift-hours">
-            {timeline.map((item) => (
-              <button
-                type="button"
-                key={item.time}
-                aria-pressed={selected === item}
-                onClick={() => {
-                  setManual(true);
-                  setPlaying(true);
-                  select(item);
-                }}
-              >
-                {item.time}
-              </button>
+          <ol className="shift-hours">
+            {hours.map(([time, title, text]) => (
+              <li key={time}>
+                <time>{time}</time>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
             ))}
-            {!reduce && (
-              <button
-                type="button"
-                className="shift-player"
-                aria-label={playing ? "Pause timeline" : "Play timeline"}
-                onClick={() => {
-                  if (!playing && selected === timeline[2]) select(timeline[0]);
-                  setManual(false);
-                  setPlaying(!playing);
-                }}
-              >
-                {playing ? (
-                  <Pause size={17} fill="currentColor" aria-hidden />
-                ) : (
-                  <Play size={17} fill="currentColor" aria-hidden />
-                )}
-              </button>
-            )}
-          </div>
-          <div aria-live={running && !manual ? "off" : "polite"}>
-            <div className="shift-result" key={selected.time}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          </div>
+          </ol>
         </div>
       </div>
     </section>

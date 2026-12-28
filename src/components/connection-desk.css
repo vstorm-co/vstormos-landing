@@ -80,7 +80,6 @@
   box-shadow:inset 0 0 0 .45cqw #7764f0,0 .23cqw .38cqw #4934db,0 0 2cqw #7871ff;
   background:linear-gradient(#e7e4ff,#fff);
 }
-.connect-mcp {background:radial-gradient(ellipse at 68% 115%,#51458f,transparent 70%),#1c1b27}
 .connect-details summary {text-align:left}
 .connect-details summary svg {flex:none}
 @media (max-width:880px){

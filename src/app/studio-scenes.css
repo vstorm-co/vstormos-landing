@@ -13,8 +13,8 @@
   color: var(--color-ink-soft);
   text-wrap: pretty;
 }
-.shift-result h3, .sales-panel h3 { font-weight: 790; line-height: 1.1; font-size: clamp(21px, 2vw, 29px); letter-spacing: -.025em }
-.shift-result p, .sales-panel p { margin-top: 8px; max-width: 46ch; font-size: clamp(16px, 1.2vw, 18px); text-wrap: pretty }
+.sales-panel h3 { font-weight: 790; line-height: 1.1; font-size: clamp(21px, 2vw, 29px); letter-spacing: -.025em }
+.sales-panel p { margin-top: 8px; max-width: 46ch; font-size: clamp(16px, 1.2vw, 18px); text-wrap: pretty }
 
 /* The position of the carton follows the actual approval state. */
 .sales-flow {
@@ -24,7 +24,7 @@
   border-radius: var(--curve);
   overflow: clip;
 }
-.sales-head, .sales-desk, .sales-panel {
+.sales-head, .sales-desk {
   margin: auto;
   max-width: 1190px;
   display: flex;
@@ -96,29 +96,8 @@
 .sales-stages li[aria-current]::before { background:#6753ea; box-shadow:0 0 0 .28em #e7e4ff }
 .sales-stages li[data-complete=true]::before { background:#1ab182 }
 .sales-stages li[data-complete=true]::after { background:#b3dacc }
-.sales-panel { min-height: 145px; padding-block: 22px; gap: 3% }
-.sales-panel [aria-live] { flex: 1 }
-.sales-count { flex: 0 0 25%; width: 100%; font: 500 14px/1.3 var(--font-inter),sans-serif }
-.sales-count span { display: flex; justify-content: space-between; gap: 10px }
-.sales-count strong { color: #513ae1; font-variant-numeric: tabular-nums }
-.sales-count input { cursor: pointer; display: block; width: 100%; accent-color: #5944c9; min-height: 32px }
+.sales-panel { min-height: 118px; padding-block: 22px }
 .sales-panel p { max-width: 65ch; color: #565361 }
-.sales-actions { display: flex; flex-direction: row-reverse; flex-wrap: wrap; flex-shrink: 0; gap: .6em }
-.sales-actions button {
-  display: flex;
-  align-items: center;
-  gap: .8em;
-  padding: .8em 1.42em;
-  background: var(--coal);
-  color: white;
-  font-size: clamp(15px, 1.2vw, 19px);
-  font-weight: 750;
-  border-radius: 80px;
-}
-.sales-actions button + button { color: var(--coal); background: var(--mist) }
-.sales-actions button:hover { background: var(--color-accent); color: white }
-[data-step=review] .sales-actions button:first-child { background: var(--color-accent) }
-[data-step=review] .sales-actions button:first-child:hover { background: #4130b1 }
 
 .approval-board {
   background: radial-gradient(ellipse at 75% 100%, #45444f, #1d1d21 73%);
@@ -208,12 +187,11 @@
 .crew-orbit > div:nth-child(4) { width: 14%; left: 6%; top: 18%; rotate: -11deg }
 .crew-orbit > div:nth-child(5) { width: 17%; right: 12%; top: 69%; rotate: 7deg }
 @media (prefers-reduced-motion: no-preference) {
-  .shift-mask { animation: shift-start .65s var(--ease-out-soft) }
-  .shift-result, .sales-panel [aria-live] div { animation: crew-arrive .4s var(--ease-out-soft) }
-  .sales-actions button, .shift-hours button, .approval-example button { transition: background .24s, color .24s }
+  .sales-panel { animation: crew-arrive .4s var(--ease-out-soft) }
+  .approval-example button { transition: background .24s, color .24s }
   .sales-left, .sales-right { transition: transform .6s cubic-bezier(.36,.06,.22,1.14) }
   [data-step="approved"] .sales-right { transition-delay: 1.12s }
-  [data-step="declined"] .sales-left, [data-step="inquiry"] .sales-left { transition-delay: .6s }
+  [data-step="inquiry"] .sales-left { transition-delay: .6s }
   [data-step="stock"] .sales-parcel { transition-delay: .18s }
   .sales-parcel { transition: transform .79s cubic-bezier(.24,.74,.27,1) }
   [data-step="approved"] .sales-parcel { transition-delay: .54s }
@@ -224,24 +202,13 @@
   .approval-example:has(label:last-of-type:is(:hover, :focus-within)) img { translate: -1% 26% }
   .crew-orbit .crew-body { animation: crew-hover 4.6s ease-in-out infinite }
   .crew-orbit > div:nth-child(even) .crew-body { animation-delay: -2.4s }
-  @supports (animation-timeline: view()) {
-    .crew-orbit, .sales-track, .shift-image {
-      animation: scene-enter linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 42%;
-    }
-  }
 }
-@keyframes scene-enter { from { transform: translateY(9%) scale(.91) } }
-@keyframes shift-start { from { opacity: .48; scale: .97 } }
 @keyframes press { 0%, 100% { transform: translateY(0) } 48%, 60% { transform: translateY(2.4%) } }
 @media (max-width: 940px) {
   .approval-board { grid-template-columns: 1fr; gap: 30px }
   .approval-title p, .approval-title h2 { max-width: 590px }
   .approval-example { width: 100%; max-width: 620px; padding-right: 23% }
   .approval-example img { width: 94%; left: 80% }
-  .sales-panel { align-items: flex-start; flex-direction: column; gap: 16px; min-height:235px }
-  .sales-count { flex-basis: auto }
   .sales-head p { max-width: 45% }
   .crew-closing { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) }
 }
@@ -252,13 +219,11 @@
   .sales-head h2, .sales-head p { max-width: none }
   .sales-track { width: 110%; margin: 23px -5% 10px }
   .sales-desk { padding-inline: 16px; border-radius: 19px }
-  .sales-panel { padding-block: 18px; min-height: 242px; justify-content: space-between }
+  .sales-panel { padding-block: 18px; min-height: 150px }
   .sales-stages { justify-content: space-between; font-size: clamp(10px,2.77vw,14px); gap: 2px }
   .sales-stages li { flex-direction:column }
   .sales-stages li:not(:last-child) { flex: none }
   .sales-stages li:not(:last-child)::after { display:none }
-  .sales-actions button { padding: .78em 1em; gap: 6px; font-size: 14px }
-  .sales-actions { gap: 5px; flex-direction: row }
   .approval-example { padding: 0 }
   .approval-example img { left: 72%; top: -10px; width: 59%; z-index: 1; transform: translateY(-23%) scaleX(-1) rotate(28deg); pointer-events: none }
   .approval-example fieldset { border-radius: 22px }
@@ -268,8 +233,6 @@
 }
 @media (max-width: 390px) {
   .approval-example img { top: -26px }
-  .sales-actions button { font-size: 13px; padding-inline: .8em }
-  .sales-actions button svg { display: none }
 }
 
 @media (min-width: 741px) and (max-width: 940px) {
@@ -279,26 +242,9 @@
   .approval-example:has(label:is(:hover, :focus-within)) img { translate: none }
 }
 
-.sales-player, .sales-play { display: flex; align-items: center; justify-content: center }
-.sales-player { gap: 12px; flex-shrink: 0 }
-.sales-play { width: 44px; height: 44px; border-radius: 50%; background: var(--color-ink); color: white }
-.sales-manual { padding: 11px 20px; font: 520 15px/1.4 var(--font-inter), sans-serif; background: var(--mist); border-radius: 25px }
-.sales-player button:hover { color: white; background: var(--color-accent) }
-.sales-actions button[aria-label] { padding: 0; width: 44px; height: 44px; justify-content: center }
-.sales-actions button[aria-label] svg { display: block }
-@media (max-width: 940px) {
-  .sales-flow[data-auto=true] .sales-panel { min-height: 196px }
-  .sales-flow[data-auto=true] .sales-panel [aria-live] { flex: 1 0 auto }
-  .sales-player { justify-content: space-between; width: 100% }
-  .sales-manual { font-size: 14px; padding-inline: 16px }
-}
-@media (max-width: 440px) {
-  .sales-flow[data-auto=true] .sales-panel { min-height: 224px }
-  .sales-panel .sales-actions button { padding-inline: 11px }
-}
 @media (prefers-reduced-motion:no-preference) {
-  [data-auto=true][data-step="inquiry"] .sales-parcel { animation: parcel-arrive .64s var(--ease-out-soft) both }
-  [data-auto=true][data-step="inquiry"] .sales-left { transition-delay: .22s }
+  .sales-flow[data-step="inquiry"] .sales-parcel { animation: parcel-arrive .64s var(--ease-out-soft) both }
+  .sales-flow[data-step="inquiry"] .sales-left { transition-delay: .22s }
   [data-running=true][data-step="approved"] .sales-piston { animation-delay: .21s }
 }
 @keyframes parcel-arrive { from { opacity:0; transform:translate(-24.6%, -6%) } to { opacity:1; transform:translate(-24.6%, 0) } }

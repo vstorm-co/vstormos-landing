@@ -1,7 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
-
 import { ServiceIcon } from "@/components/brand-icon";
-import { ButtonLink, Reveal, SplitHeading } from "@/components/ui";
+import { ButtonLink, Reveal } from "@/components/ui";
 import {
   companyModels,
   links,
@@ -12,24 +10,15 @@ import { SubscriptionPreview } from "@/components/subscription-preview";
 import { asset } from "@/lib/site";
 
 /** Personal plans, with company keys and own models beside them: the subscription angle never stands alone. */
-export function Subscriptions({ onPage = false }: { onPage?: boolean }) {
+export function Subscriptions() {
   return (
     <section
       id="subscriptions"
       className="bg-paper px-5 pb-24 md:px-8 md:pb-32"
     >
       <div className="mx-auto max-w-[1240px]">
-        {onPage ? null : (
-          <SplitHeading
-            eyebrow="Your subscriptions"
-            title="Use the AI plans"
-            muted="your team already has."
-            body="Choose from 28 model providers. People can use their subscriptions in chat. Shared work runs on company accounts or models on your servers."
-          />
-        )}
-
         <div
-          className={`grid gap-4 lg:grid-cols-[minmax(0,1.13fr)_minmax(0,0.87fr)] lg:gap-5 ${onPage ? "" : "mt-14"}`}
+          className="grid gap-4 lg:grid-cols-[minmax(0,1.13fr)_minmax(0,0.87fr)] lg:gap-5"
         >
           <Reveal className="h-full">
             <SubscriptionPreview />
@@ -87,28 +76,12 @@ export function Subscriptions({ onPage = false }: { onPage?: boolean }) {
           delay={0.12}
           className="mt-8 flex flex-wrap items-center justify-center gap-3"
         >
-          {onPage ? (
-            <ButtonLink href={asset("/#quickstart")}>
-              Run it in 10 minutes
-            </ButtonLink>
-          ) : (
-            <ButtonLink href={asset("/subscriptions/")}>
-              Every supported plan
-            </ButtonLink>
-          )}
+          <ButtonLink href={asset("/#quickstart")}>
+            Run it in 10 minutes
+          </ButtonLink>
           <ButtonLink href={links.subscriptionAccounts} tone="ghost-dark">
             How sign-in works <span aria-hidden>↗</span>
           </ButtonLink>
-          {onPage ? null : (
-            <a
-              href={links.models}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-0.5 text-[14px] font-medium text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-ink"
-            >
-              All model providers <ArrowUpRight className="size-3.5" />
-            </a>
-          )}
         </Reveal>
       </div>
     </section>

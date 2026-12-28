@@ -1,15 +1,18 @@
 import { ArrowRight } from "lucide-react";
 
+import { Capabilities } from "@/components/capabilities";
 import { Cta } from "@/components/cta";
 import { Draws } from "@/components/draws";
 import { Everywhere } from "@/components/everywhere";
 import { Expertise } from "@/components/expertise";
 import { Footer } from "@/components/footer";
+import { HowItWorks } from "@/components/how-it-works";
 import { JsonLd } from "@/components/json-ld";
 import { Nav } from "@/components/nav";
 import { PageHero } from "@/components/page-hero";
 import { PlatformChoice } from "@/components/platform-choice";
 import { Showcase } from "@/components/showcase";
+import { Together } from "@/components/together";
 import { VisibleMotion } from "@/components/visible-motion";
 import { Spotlights } from "@/components/spotlights";
 import { ButtonLink } from "@/components/ui";
@@ -57,9 +60,12 @@ export default function ProductPage() {
           }
         />
         <Showcase />
+        <Together />
+        <HowItWorks />
         <Expertise />
         <Draws />
         <WorkflowMotion />
+        <Capabilities />
         <Everywhere />
         <PlatformChoice />
         <Cta />

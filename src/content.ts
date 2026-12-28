@@ -907,21 +907,17 @@ export const useCases = [
 export type ExplorerId =
   | "agents"
   | "chats"
-  | "projects"
   | "memory"
   | "computer"
   | "tables"
   | "workflows"
-  | "knowledge"
-  | "control"
-  | "triggers";
+  | "knowledge";
 
 export interface ExplorerTab {
   id: ExplorerId;
   tab: string;
   title: string;
   body: string;
-  points: readonly [string, string, string];
   href: string;
 }
 
@@ -932,119 +928,48 @@ export const explorer: readonly ExplorerTab[] = [
     tab: "Agents",
     title: "Build an agent in the browser, no code.",
     body: "Give it instructions, a model and capabilities, then publish. Every version is kept and exports as YAML to your git.",
-    points: [
-      "Switch capabilities on one at a time: knowledge, memory, browser, sandbox",
-      "Set a budget and which tools wait for a person",
-      "Publish once, answer in chat, Slack, Teams, WhatsApp or the API",
-    ],
     href: `${DOCS}/first-agent/`,
-  },
-  {
-    id: "chats",
-    tab: "Multiplayer chats",
-    title: "People and agents in the same chat.",
-    body: "Invite colleagues and type @ to bring in agents. Each agent knows who wrote every message.",
-    points: [
-      "Several people and several agents in one thread",
-      "Each agent answers with its own model, tools and memory",
-      "The sidebar shows which agent is working or waiting on you",
-    ],
-    href: `${DOCS}/projects/`,
-  },
-  {
-    id: "projects",
-    tab: "Projects",
-    title: "A home for ongoing work.",
-    body: "Files and instructions every chat in the project shares, whichever agent answers.",
-    points: [
-      "Shared files, shared instructions, a default agent",
-      "A task table for the project, with automatic tracking",
-      "Members read and continue each other’s chats",
-    ],
-    href: `${DOCS}/projects/`,
-  },
-  {
-    id: "memory",
-    tab: "Memory",
-    title: "Agents that remember, and show you what.",
-    body: "Facts, preferences and decisions as plain sentences with their source. Read them, correct them, make it forget.",
-    points: [
-      "Facts, preferences and decisions with where they came from",
-      "Search past conversations and read back what was said",
-      "Private to you, or shared with the team, by access rule",
-    ],
-    href: `${DOCS}/reference/capabilities/#memory-files`,
-  },
-  {
-    id: "computer",
-    tab: "Browser and computer use",
-    title: "Agents that click, type and operate apps.",
-    body: "An agent clicks through websites in a real browser, and with the desktop app it can use your computer too.",
-    points: [
-      "Fill forms, filter, sign in and move across pages",
-      "Operate any desktop application, not only web pages",
-      "Require approval for each batch of actions, against a screenshot",
-    ],
-    href: `${DOCS}/reference/capabilities/#browser-automation`,
-  },
-  {
-    id: "tables",
-    tab: "Tables",
-    title: "Keep your pipeline up to date.",
-    body: "Change a deal’s stage, then switch to Board to see where it went. Your team and your agents work on the same records.",
-    points: [
-      "Typed columns, select options, defaults and views",
-      "Every record shows who created and changed it",
-      "Import and export CSV, or open a record as a document",
-    ],
-    href: `${DOCS}/virtual-tables/`,
-  },
-  {
-    id: "workflows",
-    tab: "Workflows",
-    title: "Jobs that take more than one step.",
-    body: "Steps on a canvas: call an agent, branch, loop, wait for a person. Start it on a schedule or an event.",
-    points: [
-      "Drag steps in and wire one step’s output into the next",
-      "Approval steps that tell the person where they chose to hear it",
-      "A failed test run continues from the step that failed",
-    ],
-    href: `${DOCS}/workflows/`,
   },
   {
     id: "knowledge",
     tab: "Knowledge",
     title: "Answers from your own documents.",
     body: "Upload files or sync Drive and S3. Agents answer with citations, and the vectors stay in your Postgres.",
-    points: [
-      "Choose the PDF parser, chunking and OCR per collection",
-      "Scans can go through a vision model you choose",
-      "Embeddings stay in your database, separated per organization",
-    ],
     href: `${DOCS}/file-processing/`,
   },
   {
-    id: "control",
-    tab: "Approvals and budgets",
-    title: "A person decides where it matters.",
-    body: "Pick which tools wait for a person. Budgets are checked before each model request, so a run stops at its limit.",
-    points: [
-      "Approve from the console, your phone or a chat app",
-      "An approval is decided once, never twice",
-      "Alerts at the spending thresholds you set, per agent",
-    ],
-    href: `${DOCS}/governance/`,
+    id: "chats",
+    tab: "Team chats",
+    title: "People and agents in the same chat.",
+    body: "Invite colleagues and type @ to bring in agents. Each agent knows who wrote every message.",
+    href: `${DOCS}/projects/`,
   },
   {
-    id: "triggers",
-    tab: "Triggers and schedules",
-    title: "Agents that run without anyone typing.",
-    body: "Run on a schedule, or when something happens: a GitHub issue, new mail, a file in Drive.",
-    points: [
-      "Weekly reports, digests and checks on a schedule",
-      "Pushed events by webhook, or polled from connected accounts",
-      "Results posted to the chat or channel your team reads",
-    ],
-    href: `${DOCS}/triggers/`,
+    id: "workflows",
+    tab: "Workflows",
+    title: "Jobs that take more than one step.",
+    body: "Steps on a canvas: call an agent, branch, loop, wait for a person. Start it on a schedule or an event.",
+    href: `${DOCS}/workflows/`,
+  },
+  {
+    id: "tables",
+    tab: "Tables",
+    title: "Keep your pipeline up to date.",
+    body: "Change a deal’s stage, then switch to Board to see where it went. Your team and your agents work on the same records.",
+    href: `${DOCS}/virtual-tables/`,
+  },
+  {
+    id: "computer",
+    tab: "Computer use",
+    title: "Agents that click, type and operate apps.",
+    body: "An agent clicks through websites in a real browser, and with the desktop app it can use your computer too.",
+    href: `${DOCS}/reference/capabilities/#browser-automation`,
+  },
+  {
+    id: "memory",
+    tab: "Memory",
+    title: "Agents that remember, and show you what.",
+    body: "Facts, preferences and decisions as plain sentences with their source. Read them, correct them, make it forget.",
+    href: `${DOCS}/reference/capabilities/#memory-files`,
   },
 ];

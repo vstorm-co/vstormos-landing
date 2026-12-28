@@ -1,11 +1,9 @@
-import { Capabilities } from "@/components/capabilities";
 import { Control } from "@/components/control";
 import { Cta } from "@/components/cta";
 import { Faq } from "@/components/faq";
 import { JsonLd } from "@/components/json-ld";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
-import { HowItWorks } from "@/components/how-it-works";
 import { Integrations } from "@/components/integrations";
 import { Nav } from "@/components/nav";
 import { Ownership } from "@/components/ownership";
@@ -14,13 +12,9 @@ import { VisibleMotion } from "@/components/visible-motion";
 import { Spotlights } from "@/components/spotlights";
 import { SalesFlow } from "@/components/sales-flow";
 import { Statement } from "@/components/statement";
-import { Subscriptions } from "@/components/subscriptions";
 import { Explorer } from "@/components/explorer";
-import { Together } from "@/components/together";
-import { Coding } from "@/components/coding";
 import { UseCases } from "@/components/use-cases";
 import { Pricing } from "@/components/pricing";
-import { News } from "@/components/news";
 import { faq } from "@/content";
 import { PAGE_URL } from "@/lib/site";
 
@@ -47,16 +41,10 @@ export default function Home() {
         <Statement />
         <SalesFlow />
         <Explorer />
-        <Together />
-        <HowItWorks />
         <Pricing />
+        <Integrations />
         <Control />
         <Ownership />
-        <Subscriptions />
-        <Coding />
-        <Capabilities />
-        <Integrations />
-        <News />
         <UseCases />
         <Quickstart />
         <Faq />

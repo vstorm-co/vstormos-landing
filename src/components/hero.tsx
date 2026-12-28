@@ -186,7 +186,7 @@ export function Hero() {
           </div>
         </div>
         <div className="launch-foot">
-          <a href="#subscriptions">
+          <a href={asset("/subscriptions/")}>
             Use the models and subscriptions you already have
             <ChevronDown size={16} aria-hidden />
           </a>

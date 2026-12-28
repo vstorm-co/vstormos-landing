@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 
 import { ServiceIcon, type LogoName } from "@/components/brand-icon";
-import { McpClients } from "@/components/mcp-clients";
 import { ConnectionDesk } from "@/components/connection-desk";
 import { Reveal } from "@/components/ui";
 import { connections, links, surfaces } from "@/content";
@@ -111,24 +110,6 @@ export function Integrations() {
                 </li>
               ))}
             </ul>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.05} className="mt-5">
-          <div className="connect-mcp relative grid gap-8 overflow-hidden rounded-[36px] p-6 text-white md:p-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-12">
-            <div className="min-w-0">
-              <p className="crew-kicker text-blob">AgenticOS is an MCP server too</p>
-              <h3 className="display-tight mt-4 text-balance text-[clamp(1.6rem,2.6vw,2.3rem)] font-medium">
-                Work in AgenticOS from Claude Code, Codex or Cursor
-              </h3>
-              <p className="mt-4 text-pretty text-[15.5px] leading-relaxed text-white/70">
-                Add it with one command. Your coding assistant can run agents, read their runs and costs, and
-                fill knowledge bases, within what you allowed.
-              </p>
-            </div>
-            <div className="min-w-0">
-              <McpClients />
-            </div>
           </div>
         </Reveal>
       </div>

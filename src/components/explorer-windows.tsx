@@ -1,3 +1,4 @@
+import { GitBranch, MousePointer2, Workflow } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { LeadDemo } from "@/components/lead-demo";
 
@@ -6,8 +7,8 @@ import { BrandIcon, Mark, ServiceIcon, providerGlyph } from "@/components/brand-
 import type { ExplorerId } from "@/content";
 
 /*
- * The explorer scales fixed-width illustrations to fit the panel. Editable
- * examples reflow on mobile so their controls stay usable.
+ * Each window has a width it is drawn for and reflows below it, so its text
+ * stays readable on a phone.
  * Names, companies and figures are fictional demo data.
  */
 
@@ -30,14 +31,11 @@ const PEOPLE = {
 export const WINDOW_WIDTH: Record<ExplorerId, number> = {
   agents: 580,
   chats: 600,
-  projects: 600,
   memory: 580,
   computer: 690,
   tables: 680,
   workflows: 660,
   knowledge: 660,
-  control: 600,
-  triggers: 560,
 };
 
 function Win({ head, children }: { head: ReactNode; children: ReactNode }) {
@@ -210,7 +208,7 @@ function ChatWindow() {
       </div>
       <div className="mt-3.5 flex items-center justify-between rounded-[12px] border border-[#e7e6ee] px-3 py-2 text-faint">
         Message Supplier contract, or type @ to bring someone in
-        <span className="grid size-5 place-items-center rounded-full bg-ink text-[10px] text-white">↑</span>
+        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-ink text-[10px] text-white">↑</span>
       </div>
     </Win>
   );
@@ -221,78 +219,10 @@ function FileTag({ kind }: { kind: "PDF" | "XLS" | "MD" }) {
   return <i className={`w-8 shrink-0 rounded px-1 py-px text-center text-[9.5px] font-bold not-italic ${tone}`}>{kind}</i>;
 }
 
-function Check({ done = false }: { done?: boolean }) {
-  return (
-    <i className={`grid size-3.5 shrink-0 place-items-center rounded-[4px] border text-[9px] not-italic text-white ${done ? "border-ok bg-ok" : "border-[#cfcdd8]"}`}>
-      {done ? "✓" : null}
-    </i>
-  );
-}
-
-function ProjectWindow() {
-  return (
-    <Win
-      head={
-        <>
-          <span className="grid size-7 place-items-center rounded-lg bg-[#ecebfd] text-[10.5px] font-semibold text-[#4b44c4]">Q1</span>
-          <Title>Q1 launch</Title>
-          <Chip>Project · 6 members</Chip>
-          <Spacer />
-          <span className="flex -space-x-1.5">
-            <Person initials="MC" />
-            <Person initials="JR" />
-            <Person initials="TB" />
-          </span>
-        </>
-      }
-    >
-      <div className="grid grid-cols-2 gap-5">
-        <div>
-          <Label>Files</Label>
-          <ul className="space-y-1.5">
-            <li className="flex items-center gap-2"><FileTag kind="PDF" />launch-brief.pdf</li>
-            <li className="flex items-center gap-2"><FileTag kind="XLS" />pricing-q1.xlsx</li>
-            <li className="flex items-center gap-2"><FileTag kind="MD" />brand-voice.md</li>
-            <li className="flex items-center gap-2"><FileTag kind="MD" />press-release.md<em className="ml-auto text-[11px] not-italic text-faint">by Writer</em></li>
-          </ul>
-          <Label>Instructions</Label>
-          <p className="rounded-[10px] border border-[#e7e6ee] px-3 py-2 text-[12px] text-[#3b3846]">
-            Launch is 2 February. Use brand-voice.md. Prices only from pricing-q1.xlsx.
-          </p>
-        </div>
-        <div>
-          <Label>Chats</Label>
-          <ul className="space-y-2">
-            <li className="flex items-center gap-2">
-              <Face color={AGENT.writer} />
-              <span className="min-w-0"><b className="block text-[12px]">Hero image options</b><small className="text-faint">Maya, Writer · now</small></span>
-              <i className="ml-auto size-2 rounded-full bg-ok" />
-            </li>
-            <li className="flex items-center gap-2">
-              <Face color={AGENT.sales} />
-              <span><b className="block text-[12px]">Competitor pricing</b><small className="text-faint">Tom, Sales Researcher · 2h</small></span>
-            </li>
-            <li className="flex items-center gap-2">
-              <Face color={AGENT.chief} />
-              <span><b className="block text-[12px]">Launch checklist</b><small className="text-faint">Chief of Staff · Mon</small></span>
-            </li>
-          </ul>
-          <Label>Task table</Label>
-          <ul className="space-y-1.5">
-            <li className="flex items-center gap-2"><Check done />Final pricing<span className="ml-auto"><Chip tone="ok">Done</Chip></span></li>
-            <li className="flex items-center gap-2"><Check />Press release<span className="ml-auto"><Chip tone="warn">Review</Chip></span></li>
-            <li className="flex items-center gap-2"><Check />Launch post<span className="ml-auto"><Chip>To do</Chip></span></li>
-          </ul>
-        </div>
-      </div>
-    </Win>
-  );
-}
-
 function MemoryRow({ tone, kind, text, source }: { tone: keyof typeof CHIP; kind: string; text: ReactNode; source: string }) {
   return (
-    <div className="grid grid-cols-[86px_minmax(0,1fr)_auto] items-start gap-x-3 border-b border-[#f0eff4] py-2.5 last:border-0">
-      <Chip tone={tone}>{kind}</Chip>
+    <div className="memory-row grid grid-cols-[86px_minmax(0,1fr)_auto] items-start gap-x-3 border-b border-[#f0eff4] py-2.5 last:border-0">
+      <span><Chip tone={tone}>{kind}</Chip></span>
       <div>
         <p>{text}</p>
         <small className="text-[11px] text-faint">{source}</small>
@@ -326,7 +256,7 @@ function MemoryWindow() {
       <MemoryRow tone="ok" kind="Decision" text="Refunds over €75 need a person’s approval." source="from the Ops project · 28 Nov · team" />
       <MemoryRow tone="plain" kind="Fact" text="Nordic Steel’s contract renews on 1 March; notice is 60 days." source="from nordic-steel-agreement.pdf, p. 4 · team" />
       <div className="grid grid-cols-[86px_minmax(0,1fr)] gap-x-3 pt-2.5 opacity-55">
-        <Chip>Fact</Chip>
+        <span><Chip>Fact</Chip></span>
         <p><s>Notice is 30 days.</s> Replaced by the line above. <small className="text-faint">corrected 10 Dec</small></p>
       </div>
     </Win>
@@ -379,7 +309,7 @@ function BrowserWindow() {
           <Step state="now">Reading 3 open invoices</Step>
           <Step state="ask">
             Pay invoice INV-2207?
-            <Decision />
+            <span className="mt-1.5 block"><Decision /></span>
           </Step>
         </ol>
         <div className="overflow-hidden rounded-xl border border-[#e7e6ee]">
@@ -416,7 +346,7 @@ function BrowserWindow() {
                 ))}
               </tbody>
             </table>
-            <span aria-hidden className="explorer-cursor absolute size-3.5 rotate-[-20deg] border-l-[7px] border-r-[7px] border-t-[12px] border-l-transparent border-r-transparent border-t-ink" />
+            <MousePointer2 aria-hidden className="explorer-cursor absolute size-4 fill-ink text-white" />
           </div>
         </div>
       </div>
@@ -427,7 +357,7 @@ function BrowserWindow() {
 function Node({ icon, title, detail, wait = false, style }: { icon: ReactNode; title: string; detail: string; wait?: boolean; style: { left: number; top: number } }) {
   return (
     <div
-      className={`absolute flex w-[190px] items-center gap-2.5 rounded-xl border bg-white px-3 py-2.5 shadow-[0_8px_20px_-12px_rgba(22,20,31,0.35)] ${wait ? "explorer-wait border-[#e5a50a]" : "border-[#e7e6ee]"}`}
+      className={`flow-node absolute flex w-[190px] items-center gap-2.5 rounded-xl border bg-white px-3 py-2.5 shadow-[0_8px_20px_-12px_rgba(22,20,31,0.35)] ${wait ? "explorer-wait border-[#e5a50a]" : "border-[#e7e6ee]"}`}
       style={style}
     >
       {icon}
@@ -452,7 +382,7 @@ function FlowWindow() {
     <Win
       head={
         <>
-          <span className="grid size-7 place-items-center rounded-lg bg-[#ecebfd] text-[13px] text-[#4b44c4]">⟿</span>
+          <span className="grid size-7 place-items-center rounded-lg bg-[#ecebfd] text-[#4b44c4]"><Workflow className="size-4" /></span>
           <Title>Refunds over €75</Title>
           <Chip tone="ok">Published · v3</Chip>
           <Spacer />
@@ -460,22 +390,23 @@ function FlowWindow() {
         </>
       }
     >
-      <div className="relative h-[250px] rounded-xl bg-[radial-gradient(#dcdae4_1px,transparent_1px)] [background-size:16px_16px]">
+      <div className="flow-canvas relative h-[250px] rounded-xl bg-[radial-gradient(#dcdae4_1px,transparent_1px)] [background-size:16px_16px]">
         <svg className="absolute inset-0 size-full" viewBox="0 0 628 250" aria-hidden fill="none">
           <g className="explorer-wire" stroke="#b9b6c6" strokeWidth="1.6">
             <path d="M200 52 H 216" />
             <path d="M406 52 H 422" />
             <path d="M516 80 C 516 130, 110 120, 110 166" />
             <path d="M516 80 V 166" />
+            <path d="M206 194 H 422" />
           </g>
         </svg>
         <Node style={{ left: 10, top: 24 }} icon={<IconBox><ServiceIcon name="shopify" className="size-4" /></IconBox>} title="New refund request" detail="Shopify trigger" />
         <Node style={{ left: 216, top: 24 }} icon={<Face color={AGENT.support} size="size-7" />} title="Check the refund policy" detail="Agent · Support Desk" />
-        <Node style={{ left: 422, top: 24 }} icon={<IconBox>⑂</IconBox>} title="Over €75?" detail="Branch" />
+        <Node style={{ left: 422, top: 24 }} icon={<IconBox><GitBranch className="size-4" /></IconBox>} title="Over €75?" detail="Branch" />
         <Node wait style={{ left: 16, top: 166 }} icon={<Person initials="MC" />} title="Ask Maya to approve" detail="Waiting · told in Slack" />
         <Node style={{ left: 422, top: 166 }} icon={<IconBox><BrandIcon name="stripe" className="size-4" /></IconBox>} title="Send the refund" detail="Stripe" />
-        <span className="absolute left-[300px] top-[112px] rounded-full bg-white px-2 text-[10.5px] text-muted ring-1 ring-[#e7e6ee]">yes</span>
-        <span className="absolute left-[524px] top-[112px] rounded-full bg-white px-2 text-[10.5px] text-muted ring-1 ring-[#e7e6ee]">no</span>
+        <span className="flow-label absolute left-[300px] top-[112px] rounded-full bg-white px-2 text-[10.5px] text-muted ring-1 ring-[#e7e6ee]">yes</span>
+        <span className="flow-label absolute left-[524px] top-[112px] rounded-full bg-white px-2 text-[10.5px] text-muted ring-1 ring-[#e7e6ee]">no</span>
       </div>
     </Win>
   );
@@ -494,7 +425,7 @@ function KnowledgeWindow() {
         </>
       }
     >
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-4">
+      <div className="knowledge-split grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-4">
         <div className="rounded-xl border border-[#e7e6ee] bg-[#fbfbfd] p-3">
           <p className="mb-2 flex items-center gap-2 text-[11px] text-muted"><FileTag kind="PDF" />nordic-steel-agreement.pdf · page 4</p>
           <div className="space-y-1.5">
@@ -529,109 +460,12 @@ function KnowledgeWindow() {
   );
 }
 
-function ControlWindow() {
-  const [decision, setDecision] = useState("");
-  return (
-    <div className="space-y-4">
-      <Win
-        head={
-          <>
-            <Face color={AGENT.sales} />
-            <Title>Sales Researcher wants to send email</Title>
-            <Spacer />
-            <Chip tone={decision === "Approved" ? "ok" : "warn"}>{decision || "Waiting for you"}</Chip>
-          </>
-        }
-      >
-        <dl className="grid grid-cols-[64px_minmax(0,1fr)] gap-x-3 gap-y-1.5">
-          <dt className="text-faint">To</dt>
-          <dd>ops@baltic-logistics.example</dd>
-          <dt className="text-faint">Subject</dt>
-          <dd>Your Q1 volumes</dd>
-          <dt className="text-faint">Body</dt>
-          <dd className="text-[#3b3846]">Hi Anna, following our call, here are the three volume tiers we discussed…</dd>
-        </dl>
-        <div className="mt-3 flex items-center gap-2 border-t border-[#eeedf2] pt-3">
-          <Decision onChoose={setDecision} />
-          <span className="ml-1 text-[11px] text-muted">{decision === "Rejected" ? "The email stays unsent." : decision ? "The run can continue." : "Check the recipient and the message."}</span>
-        </div>
-      </Win>
-      <div className="ml-auto w-[78%]">
-        <Win
-          head={
-            <>
-              <Face color={AGENT.support} />
-              <Title>Support Desk</Title>
-              <Spacer />
-              <Chip>December budget</Chip>
-            </>
-          }
-        >
-          <div className="relative h-2 rounded-full bg-[#eeedf2]">
-            <i className="explorer-meter absolute inset-y-0 left-0 w-[73%] rounded-full bg-accent" />
-            <i className="absolute -top-1 left-[80%] h-4 w-px bg-[#e5a50a]" />
-          </div>
-          <p className="mt-2 flex items-baseline gap-1.5">
-            <b className="text-[15px]">€182</b> of €250
-            <span className="ml-auto text-[11px] text-faint">alert at 80% · stops at 100%</span>
-          </p>
-        </Win>
-      </div>
-    </div>
-  );
-}
-
-function TriggerRow({ icon, title, detail, active: initial = true }: { icon: ReactNode; title: string; detail: string; active?: boolean }) {
-  const [active, setActive] = useState(initial);
-  return (
-    <div className="flex items-center gap-3 border-b border-[#f0eff4] py-2.5 last:border-0">
-      {icon}
-      <span className="min-w-0 flex-1">
-        <b className="block text-[12.5px]">{title}</b>
-        <small className="text-[11px] text-faint">{detail}</small>
-      </span>
-      <button type="button" className="demo-trigger" role="switch" aria-label={title} aria-checked={active} onClick={()=>setActive(!active)}><Chip tone={active ? "ok" : "plain"}>{active ? "Active" : "Paused"}</Chip></button>
-    </div>
-  );
-}
-
-function TriggerWindow() {
-  return (
-    <Win
-      head={
-        <>
-          <span className="grid size-7 place-items-center rounded-lg bg-[#fdf1dc] text-[13px]">⏱</span>
-          <Title>Triggers</Title>
-          <Spacer />
-          <small>Click a status to change it</small>
-        </>
-      }
-    >
-      <TriggerRow icon={<IconBox bg="#fdf1dc"><span className="text-[10px] font-semibold">08:00</span></IconBox>} title="Every weekday at 08:00" detail="Chief of Staff · weekly digest to Teams" />
-      <TriggerRow icon={<IconBox><ServiceIcon name="github" className="size-4" /></IconBox>} title="GitHub · issue opened" detail="Triage agent labels and assigns it" />
-      <TriggerRow icon={<IconBox><ServiceIcon name="gmail" className="size-4" /></IconBox>} title="Gmail · new mail to support@" detail="Support Desk drafts a reply for approval" />
-      <TriggerRow icon={<IconBox><ServiceIcon name="gdrive" className="size-4" /></IconBox>} title="Google Drive · file added to /Contracts" detail="Contract Reviewer checks it" active={false} />
-      <div className="mt-1 flex items-center gap-3 rounded-xl bg-[#f4f3ff] px-3 py-2.5">
-        <Face color={AGENT.chief} size="size-7" />
-        <span className="flex-1">
-          <b className="block text-[12.5px]">Ran 4 minutes ago</b>
-          <small className="text-[11px] text-faint">Digest posted to Ops leads · €0.04</small>
-        </span>
-        <Chip tone="ok">✓</Chip>
-      </div>
-    </Win>
-  );
-}
-
 export const EXPLORER_WINDOWS: Record<ExplorerId, () => ReactNode> = {
   agents: AgentWindow,
   chats: ChatWindow,
-  projects: ProjectWindow,
   memory: MemoryWindow,
   computer: BrowserWindow,
   tables: LeadDemo,
   workflows: FlowWindow,
   knowledge: KnowledgeWindow,
-  control: ControlWindow,
-  triggers: TriggerWindow,
 };

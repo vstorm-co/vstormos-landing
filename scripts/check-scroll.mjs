@@ -11,8 +11,7 @@ try {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(base);
-  const capabilities = page.locator("#capabilities");
-  await expect(capabilities).toHaveAttribute("data-offscreen", "");
+  await expect(page.locator("#integrations")).toHaveAttribute("data-offscreen", "");
   await expect(page.locator(".launch-track")).toHaveCSS("animation-play-state", "running");
   await expect(page.locator("h1 strong")).toHaveCSS("font-family", /inter/i);
   await page.mouse.move(60, 420);
@@ -40,9 +39,9 @@ try {
   assert.ok(movement < 2, "Unexpected scroll drift after a wheel event");
 
   const nav = page.getByRole("navigation", { name: "Main", exact: true });
-  for (const id of ["control", "capabilities", "pricing"]) {
+  for (const id of ["control", "integrations", "pricing"]) {
     if (id !== "pricing") await nav.locator("summary", { hasText: "Product" }).click();
-    await nav.locator('a[href="#' + id + '"]').click();
+    await nav.locator('.crew-menus a[href="#' + id + '"]').click();
     await expect.poll(() => page.locator("#" + id).evaluate((el) => Math.round(el.getBoundingClientRect().top)))
       .toBe(88);
     await expect(nav.locator('a[aria-current="true"]')).toHaveAttribute("href", "#" + id);
@@ -51,11 +50,15 @@ try {
     await expect(demo).toBeInViewport();
     await expect(page.locator("a.fixed[aria-label='Book a demo']")).toHaveCount(0);
   }
-  // A resizable viewport can leave the subscription controls in the bottom quarter.
-  await page.locator("#subscriptions").evaluate((section) => {
-    window.scrollBy({ top: section.getBoundingClientRect().top - 0.75 * innerHeight, behavior: "instant" });
-  });
-  await expect(page.locator("a.fixed[aria-label='Book a demo']")).toBeHidden();
+  // The overnight story is a still; the quote plays by itself and offers no player.
+  await expect(page.locator("#after-hours").locator("video, button")).toHaveCount(0);
+  const sales = page.locator("#sales-flow");
+  await sales.scrollIntoViewIfNeeded();
+  await page.locator(".sales-track").evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await expect(sales.locator("button")).toHaveCount(0);
+  for (const step of ["stock", "review", "approved", "inquiry"]) {
+    await expect(sales).toHaveAttribute("data-step", step, { timeout: 6000 });
+  }
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
@@ -71,6 +74,7 @@ try {
   await expect.poll(() => video.evaluate((v) => v.currentTime), { timeout: 15000 }).toBeGreaterThan(0);
   await page.keyboard.press("Escape");
   await expect(video).toHaveCount(0);
+  await page.goto(new URL("subscriptions/", base).href);
   const switcher = page.getByRole("group", { name: "Model usage examples" });
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });

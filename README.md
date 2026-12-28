@@ -147,7 +147,7 @@ src/
     *.generated.ts    generated tables: brand glyphs, logos, contributors
     capability-art.ts isometric illustrations from the AgenticOS console
 public/
-  crew/               the five agents, mechanical artwork and overnight timeline clips
+  crew/               the five agents, mechanical artwork and the empty office still
   images/             photography, landscapes, the brand mark and the social card
   screens/            screenshots of the AgenticOS console (Northwind Labs demo organization)
   people/, contributors/, logos/
@@ -161,9 +161,7 @@ scripts/              logo and contributor generators
 - The homepage uses the console’s Inter and Geist Mono, with Nunito for the supporting text.
   The fonts and their SIL Open Font License 1.1 notices are in `src/app/fonts/`.
 - The desktop station, agents, pointing hand, press and conveyor are original Blender renders. The overnight example
-  uses short Pexels clips of a [closing laptop](https://www.pexels.com/video/woman-closing-laptop-at-the-office-8873053/),
-  an [empty office](https://www.pexels.com/video/an-empty-office-8347237/) and the
-  [city at sunrise](https://www.pexels.com/video/drone-footage-of-city-buildings-5665029/).
+  uses a still from a Pexels clip of an [empty office](https://www.pexels.com/video/an-empty-office-8347237/).
 - **Service logos:** the [`logos`](https://github.com/gilbarbara/logos) set, CC0, through
   `@iconify-json/logos`. Brand glyphs in `src/lib/brand-glyphs.ts` come from the AgenticOS console
   (Simple Icons CC0, Font Awesome Free CC BY 4.0, @lobehub/icons MIT). The marks are their owners'
@@ -211,8 +209,8 @@ The desktop station and chat share five examples for Finance, Support, Operation
 Choose a team below the station or use the dial, the character, a swipe or the arrow keys.
 The display opens the corresponding chat. Small screens also show the result below the team selector.
 A mouse entering the station requests a single 30-view WebP sheet for the active agent.
-Touch and reduced motion use the original stills. The A above the chat uses its own 56-frame strip. The overnight clips play in view and have still alternatives for reduced motion.
-The sales example plays in view and pauses offscreen. With reduced motion or in manual mode you can walk through stock checks and approvals at your own pace. The workflow, draft editor, connection keys and approval switches run locally. They never send a quote, connect an account or edit permissions.
+Touch and reduced motion use the original stills. The A above the chat uses its own 56-frame strip.
+The sales example plays by itself in view, pauses offscreen and shows the finished quote with reduced motion. The workflow, draft editor, connection keys and approval switches run locally. They never send a quote, connect an account or edit permissions.
 
 Run `node scripts/check-company.mjs` to check the carousel, draft editor, automatic sales workflow, approval paths, model options, capabilities, connection keys and guide navigation across screen sizes.
 The check uses the same preview and Playwright settings as the scroll check.

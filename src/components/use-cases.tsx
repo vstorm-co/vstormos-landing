@@ -60,12 +60,6 @@ export function UseCases() {
 
         <Reveal className="mt-8 flex flex-col items-center gap-3 text-center">
           <a
-            href={asset("/use-cases/")}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[14.5px] font-medium text-white"
-          >
-            Explore four product examples <ArrowRight aria-hidden className="size-4" />
-          </a>
-          <a
             href={links.useCases}
             target="_blank"
             rel="noreferrer"

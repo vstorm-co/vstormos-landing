@@ -1,10 +1,13 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
+import { Coding } from "@/components/coding";
 import { Cta } from "@/components/cta";
 import { Engineers } from "@/components/engineers";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
+import { McpServer } from "@/components/mcp-server";
 import { Nav } from "@/components/nav";
+import { News } from "@/components/news";
 import { PageHero } from "@/components/page-hero";
 import { Spotlights } from "@/components/spotlights";
 import { ButtonLink, Reveal } from "@/components/ui";
@@ -57,6 +60,8 @@ export default function DevelopersPage() {
           }
         />
         <Engineers />
+        <McpServer />
+        <Coding />
         <section className="bg-paper px-5 pb-24 md:px-8 md:pb-32">
           <Reveal className="mx-auto max-w-[1240px]">
             <h2 className="display-tight text-[clamp(1.8rem,3.4vw,2.6rem)] font-medium text-ink">Start here</h2>
@@ -74,6 +79,7 @@ export default function DevelopersPage() {
             </ul>
           </Reveal>
         </section>
+        <News />
         <Cta />
       </main>
       <Footer home={asset("/")} />

@@ -121,7 +121,7 @@ export default function SubscriptionsPage() {
             </>
           }
         />
-        <Subscriptions onPage />
+        <Subscriptions />
 
         <section className="bg-paper px-5 pb-24 md:px-8 md:pb-32">
           <div className="mx-auto max-w-[1240px]">
