@@ -1,11 +1,11 @@
 import { ArrowRight, Check } from "lucide-react";
 
 import { Reveal, SplitHeading } from "@/components/ui";
-import { links, vstorm } from "@/content";
+import { cloud, vstorm } from "@/content";
 import { asset } from "@/lib/site";
 
 interface Plan {
-  art: "atlas" | "lumi" | "nova";
+  art: "atlas" | "lumi" | "nova" | "server";
   name: string;
   price: string;
   priceNote: string;
@@ -16,7 +16,7 @@ interface Plan {
 }
 
 /*
- * Three ways to have it, in the terms the product and Vstorm publish: the
+ * Four ways to have it, in the terms the product and Vstorm publish: the
  * licence (Apache-2.0, every control in every deployment), and Vstorm's offer
  * (implementation and tailoring, no subscription or seat count, maintenance
  * when the team is not ready to own it). No figure is invented here.
@@ -37,6 +37,16 @@ const PLANS: readonly Plan[] = [
     cta: { label: "Get started free", href: "#quickstart", external: false },
   },
   {
+    art: "server",
+    name: "AgenticOS Cloud",
+    price: cloud.price,
+    priceNote: "Per person a month",
+    body: "Your company's own AgenticOS on a private server. We set it up and run it. You connect your own AI models.",
+    points: cloud.points,
+    cta: { label: cloud.cta, href: asset("/cloud/"), external: false },
+    featured: true,
+  },
+  {
     art: "lumi",
     name: "Rolled out by Vstorm",
     price: "Per project",
@@ -49,11 +59,10 @@ const PLANS: readonly Plan[] = [
       "No subscription, no seat count, no long-term commitment",
     ],
     cta: { label: "Book a demo", href: vstorm.contact, external: true },
-    featured: true,
   },
   {
     art: "nova",
-    name: "Run by Vstorm",
+    name: "Maintained by Vstorm",
     price: "Ongoing",
     priceNote: "If you are not ready to own it yet",
     body: "Vstorm maintains the platform for you, on your infrastructure, until your own team takes it over.",
@@ -117,8 +126,8 @@ export function Pricing() {
           muted="Help when you want it."
           body={
             <>
-              AgenticOS has no seat fees or credit packs. Run it yourself, or have the team that
-              builds it put it into production for you. Model usage is billed by your own provider, under your own
+              Running AgenticOS yourself has no seat fees or credit packs. If you do not want to run a server,
+              the team that builds it can host it for you. Model usage is billed by your own provider, under your own
               contract.{" "}
               <a href={asset("/compare/")} className="font-medium text-ink-soft underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-ink">
                 Compare with per-seat products
@@ -126,7 +135,7 @@ export function Pricing() {
             </>
           }
         />
-        <div className="rail sm:grid mt-14 gap-4 lg:grid-cols-3 lg:items-stretch">
+        <div className="rail sm:grid mt-14 gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:items-stretch">
           {PLANS.map((plan, index) => (
             <Reveal key={plan.name} delay={index * 0.07} className="h-full">
               <PlanCard plan={plan} />

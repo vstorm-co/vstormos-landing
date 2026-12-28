@@ -11,6 +11,7 @@ const COLUMNS = [
     title: "Product",
     items: [
       { label: "Product tour", href: asset("/product/") },
+      { label: "AgenticOS Cloud", href: asset("/cloud/") },
       { label: "Use your subscriptions", href: asset("/subscriptions/") },
       { label: "Use cases", href: asset("/use-cases/") },
       { label: "How it works", href: "#how" },

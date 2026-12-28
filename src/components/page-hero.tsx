@@ -11,7 +11,8 @@ type Scene =
   | "knowledge"
   | "studio"
   | "local"
-  | "nova";
+  | "nova"
+  | "server";
 
 export function PageHero({
   scene,

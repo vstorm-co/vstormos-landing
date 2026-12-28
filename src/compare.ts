@@ -173,7 +173,7 @@ export const comparisons = [
       },
       {
         q: "What does AgenticOS cost compared with ChatGPT Enterprise?",
-        a: "AgenticOS has no seat or licence fee: you pay your model provider and run a host with 4 vCPU and 8 GB of RAM. ChatGPT Business starts at $20 per seat a month billed annually, and Enterprise is priced by OpenAI's sales team.",
+        a: "Self-hosted AgenticOS has no seat or licence fee: you pay your model provider and run a host with 4 vCPU and 8 GB of RAM. A private server run by Vstorm is $29 per person a month. ChatGPT Business starts at $20 per seat a month billed annually, and Enterprise is priced by OpenAI's sales team.",
       },
       {
         q: "What replaces OpenAI's Agent Builder after it shuts down?",
@@ -280,7 +280,7 @@ export const comparisons = [
       },
       {
         q: "Does AgenticOS charge per seat?",
-        a: "No. There is no seat or licence fee. Claude Team starts at $20 per seat per month billed annually, and Claude Enterprise adds usage at API rates to its seat fee.",
+        a: "Not when you host it yourself. A private server run by Vstorm is $29 per person a month, with models billed by your provider. Claude Team starts at $20 per seat per month billed annually, and Claude Enterprise adds usage at API rates to its seat fee.",
       },
       {
         q: "Can people outside the company use an AgenticOS agent?",
