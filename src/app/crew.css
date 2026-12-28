@@ -118,6 +118,11 @@
   white-space: nowrap;
 }
 .crew-links > a { background: var(--color-ink); color: white }
+.crew-offer { margin-top: 1.3em; max-width: 46ch; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.5; color: var(--color-ink-soft) }
+.crew-offer strong { color: var(--color-ink) }
+.crew-offer a { text-decoration: underline; text-underline-offset: 4px }
+.crew-offer a:hover { color: #513ae1 }
+.crew-offer span { display: block; margin-top: .35em }
 .crew-links .launch-watch { background: #ffffff4d; border: 1px solid #28224233; color: var(--color-ink) }
 .crew-links .launch-watch span { font-size: .79em; color: #696678 }
 .crew-links .launch-watch:hover { background: white; border-color: #3a336061 }
@@ -328,7 +333,7 @@
 @media (max-width: 550px) {
   .crew-quick { margin-right: 7px }
   .crew-quick a:last-child { padding: .68em 1em; font-size: 13px; gap: .45em }
-  .crew-quick a:last-child svg { width: 15px }
+  .crew-quick a:last-child svg { display: none }
   .crew-title { font-size: 8.86vw; letter-spacing: -.062em; line-height: 1.05 }
   .crew-intro-copy { padding-top: 16px }
   .crew-intro-copy > p { max-width: 24em; font-size: clamp(14px, 3.78vw, 16px); line-height: 1.4; margin-top: 15px }

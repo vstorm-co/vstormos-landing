@@ -12,6 +12,7 @@ interface Plan {
   body: string;
   points: readonly string[];
   cta: { label: string; href: string; external: boolean };
+  more?: { label: string; href: string };
   featured?: boolean;
 }
 
@@ -43,7 +44,8 @@ const PLANS: readonly Plan[] = [
     priceNote: "Per person a month",
     body: "Your company's own AgenticOS on a private server. We set it up and run it. You connect your own AI models.",
     points: cloud.points,
-    cta: { label: cloud.cta, href: asset("/cloud/"), external: false },
+    cta: { label: cloud.cta, href: cloud.checkout, external: true },
+    more: { label: "See what’s included", href: asset("/cloud/") },
     featured: true,
   },
   {
@@ -93,7 +95,17 @@ function PlanCard({ plan }: { plan: Plan }) {
           <span className="display-tight block text-[34px] font-medium leading-none">{plan.price}</span>
           <span className={`mt-2 block text-[13.5px] ${dark ? "text-white/60" : "text-muted"}`}>{plan.priceNote}</span>
         </p>
-        <p className={`mt-3 text-pretty text-[14.5px] leading-relaxed ${dark ? "text-white/75" : "text-muted"}`}>{plan.body}</p>
+        <p className={`mt-3 text-pretty text-[14.5px] leading-relaxed ${dark ? "text-white/75" : "text-muted"}`}>
+          {plan.body}
+          {plan.more && (
+            <>
+              {" "}
+              <a href={plan.more.href} className="underline underline-offset-4 hover:text-white">
+                {plan.more.label}
+              </a>
+            </>
+          )}
+        </p>
         <ul className={`mb-8 mt-6 space-y-2.5 border-t pt-5 ${dark ? "border-white/10" : "border-line"}`}>
           {plan.points.map((point) => (
             <li key={point} className={`flex items-start gap-2.5 text-[14px] leading-snug ${dark ? "text-white/85" : "text-ink-soft"}`}>

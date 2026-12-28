@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 
 import { Character } from "@/components/agent-stage";
 import { ButtonLink, Eyebrow, Reveal } from "@/components/ui";
-import { links, vstorm } from "@/content";
+import { cloud, links } from "@/content";
 import { asset } from "@/lib/site";
 
 export function Cta() {
@@ -34,15 +34,15 @@ export function Cta() {
               Which task should be ready by morning?
             </h2>
             <p className="mt-5 max-w-[46ch] text-[16.5px] leading-relaxed text-white/80">
-              Start with one task your team already repeats. Run AgenticOS on your servers or plan a rollout
-              with Vstorm.
+              Start with one task your team already repeats. Get a private server that we set up for you,
+              or run AgenticOS on your own.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href={asset("/#quickstart")} tone="white" className="h-12 px-6">
-                Get started <ArrowRight className="size-4" />
+              <ButtonLink href={cloud.checkout} tone="white" className="h-12 px-6">
+                {cloud.cta} <ArrowRight className="size-4" />
               </ButtonLink>
-              <ButtonLink href={vstorm.contact} tone="ghost-light" className="h-12 px-6">
-                Talk to Vstorm about a rollout
+              <ButtonLink href={asset("/#quickstart")} tone="ghost-light" className="h-12 px-6">
+                Run it yourself, free
               </ButtonLink>
             </div>
             <a

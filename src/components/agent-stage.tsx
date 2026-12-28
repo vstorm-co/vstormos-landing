@@ -5,6 +5,7 @@ import { useRef, type PointerEvent, type ReactNode } from "react";
 import { useAgentTurn } from "./use-agent-turn";
 import { TeamDial } from "./team-dial";
 import { LaunchFilm } from "@/components/launch-film";
+import { cloud } from "@/content";
 import { asset } from "@/lib/site";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -203,10 +204,17 @@ export function AgentStage({ selected, choose }: { selected: Agent; choose: (age
             files. You decide what needs approval.
           </p>
           <div className="crew-links">
-            <a href="#quickstart">
-              Get started free <ArrowUpRight aria-hidden size={18} />
+            <a href={cloud.checkout} target="_blank" rel="noreferrer">
+              {cloud.cta} <ArrowUpRight aria-hidden size={18} />
             </a>
             <LaunchFilm />
+          </div>
+          <div className="crew-offer">
+            <strong>{cloud.price} per person a month.</strong> {cloud.setup}{" "}
+            <a href={asset("/cloud/")}>See what’s included</a>
+            <span>
+              Have your own server? <a href="#quickstart">Run it free</a>
+            </span>
           </div>
         </div>
 

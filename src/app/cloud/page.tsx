@@ -18,6 +18,19 @@ export const metadata = pageMetadata(
   `AgenticOS on a private server that Vstorm sets up and runs for you. ${cloud.price} per person a month, ready within one working day, 14-day refund.`,
 );
 
+const SCREENS = [
+  {
+    src: "/screens/highlight-builder-test.webp",
+    alt: "The Finance Analyst's instructions and model beside a test chat that totals an invoice",
+    caption: "Write what the agent should do, choose a model and test it in the same window.",
+  },
+  {
+    src: "/screens/highlight-launch-room.webp",
+    alt: "The Sales Desk agent waiting for a person to approve sending a quote through Gmail",
+    caption: "The agent prepares the email. It goes out when you approve it.",
+  },
+] as const;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -85,9 +98,45 @@ export default function CloudPage() {
           </div>
         </section>
 
+        <section className="bg-paper px-5 pb-20 md:px-8 md:pb-28">
+          <div className="mx-auto max-w-[1240px]">
+            <h2 className="display-tight text-[clamp(1.8rem,3vw,2.6rem)] font-medium text-ink">From payment to your first agent</h2>
+            <ol className="mt-8 grid gap-4 md:grid-cols-3">
+              {cloud.steps.map((step, index) => (
+                <li key={step.title} className="rounded-[22px] bg-card p-6 ring-1 ring-line md:p-7">
+                  <span aria-hidden className="flex size-9 items-center justify-center rounded-full bg-ink text-[15px] font-semibold text-white">
+                    {index + 1}
+                  </span>
+                  <h3 className="mt-5 text-[19px] font-semibold text-ink">{step.title}</h3>
+                  <p className="mt-2 text-[16px] leading-relaxed text-muted">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="bg-paper px-5 pb-20 md:px-8 md:pb-28">
+          <div className="mx-auto max-w-[1240px]">
+            <h2 className="display-tight text-[clamp(1.8rem,3vw,2.6rem)] font-medium text-ink">What it looks like</h2>
+            <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">
+              {SCREENS.map((screen) => (
+                <figure key={screen.src}>
+                  <img
+                    src={asset(screen.src)}
+                    alt={screen.alt}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full rounded-[20px] object-cover object-top ring-1 ring-line"
+                  />
+                  <figcaption className="mt-4 text-[16.5px] leading-snug text-ink-soft">{screen.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="questions" className="px-5 md:px-8">
           <div className="mx-auto max-w-[860px]">
-            <SectionHeading eyebrow="Before you pay" title="How it works" />
+            <SectionHeading eyebrow="FAQ" title="Before you pay" />
             <dl className="mt-10 divide-y divide-line rounded-[22px] bg-card px-6 ring-1 ring-line md:px-8">
               {cloud.questions.map((item) => (
                 <div key={item.q} className="py-6">

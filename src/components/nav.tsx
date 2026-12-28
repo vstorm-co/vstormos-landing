@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 import { GithubStars } from "@/components/github-stars";
 import { Logo } from "@/components/logo";
-import { links, vstorm } from "@/content";
+import { cloud, links, vstorm } from "@/content";
 import { asset } from "@/lib/site";
 import { watchPageScroll } from "@/lib/page-scroll";
 
@@ -15,6 +15,8 @@ const sections = [
     "Product",
     [
       ["Product overview", asset("/product/")],
+      ["AgenticOS Cloud", asset("/cloud/")],
+      ["Download the app", "#desktop-install"],
       ["Interactive tour", "#platform"],
       ["Compare platforms", asset("/compare/")],
       ["Capabilities", "#capabilities"],
@@ -122,9 +124,11 @@ function StudioNav({
         </a>
       </div>
       <div className="crew-quick">
-        <a href={home + "#desktop-install"}>Download</a>
         <a href={vstorm.contact} target="_blank" rel="noreferrer">
-          Book a demo <ArrowUpRight aria-hidden size={19} />
+          Book a demo
+        </a>
+        <a href={cloud.checkout} target="_blank" rel="noreferrer">
+          {cloud.cta} <ArrowUpRight aria-hidden size={19} />
         </a>
       </div>
       <button

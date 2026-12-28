@@ -594,6 +594,11 @@ export const cloud = {
   price: "$29",
   maxSeats: 50,
   setup: "Private server, set up for you within one working day.",
+  steps: [
+    { title: "Choose your team size and pay", body: "Pay by card through Stripe. You are billed monthly for each person." },
+    { title: "We set up your server", body: "Within one working day, a person from Vstorm emails you the address and login details." },
+    { title: "Build your first agent together", body: "Pick a task your team repeats. We help you set up an agent for it, then you invite your colleagues." },
+  ],
   points: [
     "A private server for your company, not shared with anyone",
     "Set up within one working day, or your first month is free",
