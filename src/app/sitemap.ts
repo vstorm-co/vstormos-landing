@@ -2,12 +2,9 @@ import type { MetadataRoute } from "next";
 
 import { comparisons } from "@/compare";
 import { useCaseGuides } from "@/use-case-guides";
-import { PAGE_URL } from "@/lib/site";
+import { CONTENT_UPDATED, PAGE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
-
-// Date of the meaningful content revision, not the time a host rebuilds the same pages.
-const CONTENT_UPDATED = new Date("2026-12-28T00:00:00Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -16,12 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: CONTENT_UPDATED,
       changeFrequency: "weekly",
       priority: 1,
-    },
-    {
-      url: `${PAGE_URL}/llms.txt`,
-      lastModified: CONTENT_UPDATED,
-      changeFrequency: "weekly",
-      priority: 0.5,
     },
     ...["cloud/", "product/", "developers/"].map((path) => ({
       url: `${PAGE_URL}/${path}`,

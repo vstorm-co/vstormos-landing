@@ -20,7 +20,7 @@ export function Everywhere() {
           <h3 className="heading">On your phone</h3>
           <p className="mb-[26px] mt-[7px] text-[16.5px] leading-snug">Approve, ask or call from the iPhone app.</p>
           <div className="mx-auto -mb-[70px] max-h-[440px] w-[240px] rounded-[44px] bg-ink p-2 desk:-mb-[150px] desk:max-h-none desk:w-[300px]">
-            <img src={asset("/screens/phone.jpg")} alt="AgenticOS chat on a phone" loading="lazy" className="block w-full rounded-[37px]" />
+            <img src={asset("/screens/phone.jpg")} alt="AgenticOS chat on a phone" width={520} height={1125} loading="lazy" className="block h-auto w-full rounded-[37px]" />
           </div>
         </div>
         <div className="card span-7 px-[18px] py-[22px] desk:p-8">

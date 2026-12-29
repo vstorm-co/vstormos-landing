@@ -1,7 +1,8 @@
-import { useId, type SVGProps } from "react";
+import type { SVGProps } from "react";
 
 import { BRAND_GLYPHS, PROVIDER_GLYPHS, type BrandName, type Glyph } from "@/lib/brand-glyphs";
-import { SERVICE_LOGOS, type ServiceName } from "@/lib/logos.generated";
+import type { ServiceName } from "@/lib/logos.generated";
+import { asset } from "@/lib/site";
 
 interface MarkProps extends SVGProps<SVGSVGElement> {
   glyph: Glyph;
@@ -54,27 +55,10 @@ export function BrandIcon({ name, mono = false, ...props }: Omit<MarkProps, "gly
 const GLYPH_ONLY = ["hubspot", "stripe"] as const satisfies readonly BrandName[];
 export type LogoName = ServiceName | (typeof GLYPH_ONLY)[number];
 
-/**
- * A service's mark in its own colours, as on light surfaces. The SVG bodies are
- * generated from the `logos` set (scripts/gen-logos.mjs), never typed in here.
- */
-export function ServiceIcon({ name, className }: { name: LogoName; className?: string }) {
-  const id = useId();
+/** A service's mark in its own colours, as on light surfaces: a file written by scripts/gen-logos.mjs. */
+export function ServiceIcon({ name, className = "size-[1em]" }: { name: LogoName; className?: string }) {
   if (name === "hubspot" || name === "stripe") return <BrandIcon name={name} className={className} />;
-  const logo = SERVICE_LOGOS[name];
-  return (
-    <svg
-      viewBox={logo.viewBox}
-      width="1em"
-      height="1em"
-      aria-hidden
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-      preserveAspectRatio="xMidYMid meet"
-      // Gradients and masks are found by id: a copy inside a hidden block must not serve the visible ones.
-      dangerouslySetInnerHTML={{ __html: logo.body.replace(/(\bid="|url\(#|href="#)/g, `$1${id}`) }}
-    />
-  );
+  return <img src={asset(`/logos/service/${name}.svg`)} width={24} height={24} alt="" loading="lazy" decoding="async" className={`${className} object-contain`} />;
 }
 
 /** The provider table is keyed by string; the page is rendered at build time, so a typo stops the build. */

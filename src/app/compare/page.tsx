@@ -1,39 +1,45 @@
 import type { Metadata } from "next";
 
+import { comparisons } from "@/compare";
+import { JsonLd } from "@/components/json-ld";
 import { QuickTable, RivalGroups } from "@/components/pages/comparison";
 import { linkProps } from "@/components/shared/links";
 import { PayBand } from "@/components/shared/pay-band";
 import { PageTop, Section } from "@/components/shared/section";
 import { SitePage } from "@/components/shared/site-page";
 import { DOCS, links } from "@/content";
+import { breadcrumb, pageMetadata } from "@/lib/page-meta";
+import { PAGE_URL } from "@/lib/site";
 
 const description =
   "Compare AI agent platforms: team workspaces, open-source platforms, self-hosted chat, European vendors and automation. Review deployment, licences and controls.";
 
 export const metadata: Metadata = {
-  title: "Compare AgenticOS with ChatGPT, Claude, Copilot Studio and more",
-  description,
-  alternates: { canonical: "compare/" },
-  openGraph: {
-    type: "website",
-    url: "compare/",
-    siteName: "AgenticOS",
-    title: "Compare AgenticOS",
-    description,
-    images: [
-      {
-        url: "/images/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Compare AgenticOS",
-      },
-    ],
-  },
+  ...pageMetadata("compare/", "Compare AgenticOS with ChatGPT, Claude, Copilot Studio and more", description),
+  title: { absolute: "AI agent platforms compared: AgenticOS and its alternatives" },
+};
+
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [
+    breadcrumb("compare/", "Compare"),
+    {
+      "@type": "ItemList",
+      name: "AgenticOS compared with other products",
+      itemListElement: comparisons.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: `AgenticOS vs ${item.name}`,
+        url: `${PAGE_URL}/compare/${item.slug}/`,
+      })),
+    },
+  ],
 };
 
 export default function CompareIndex() {
   return (
     <SitePage current="/compare/">
+      <JsonLd data={data} />
       <PageTop title="Which one fits your team?" lead="See where each product runs, which models it takes and when the other one is the better choice.">
         <QuickTable />
       </PageTop>

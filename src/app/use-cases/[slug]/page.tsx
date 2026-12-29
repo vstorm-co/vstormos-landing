@@ -8,7 +8,7 @@ import { LinkButton, linkProps, PriceButton } from "@/components/shared/links";
 import { PayBand } from "@/components/shared/pay-band";
 import { PageTop, Questions, Section } from "@/components/shared/section";
 import { SitePage } from "@/components/shared/site-page";
-import { asset, PAGE_URL } from "@/lib/site";
+import { asset, CONTENT_UPDATED, PAGE_URL } from "@/lib/site";
 import { findUseCase, useCaseGuides } from "@/use-case-guides";
 
 export const dynamicParams = false;
@@ -85,7 +85,7 @@ export default async function UseCasePage({ params }: Props) {
               url,
               name: item.title + " " + item.emphasis,
               description: item.description,
-              dateModified: "2026-12-28",
+              dateModified: CONTENT_UPDATED,
               publisher: { "@id": "https://vstorm.co/#organization" },
             },
           ],

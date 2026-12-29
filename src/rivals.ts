@@ -1,3 +1,5 @@
+import { Bot, PawPrint } from "lucide-react";
+
 import type { MarkSource } from "@/components/shared/mark";
 import type { AgentIndex } from "@/components/shared/character";
 
@@ -29,6 +31,14 @@ export const RIVAL_MARKS: Readonly<Record<string, readonly MarkSource[]>> = {
   "openai-dots": [{ logo: "openai" }],
   muse: [{ file: "muse.svg" }],
   "claude-duet": [{ logo: "claude" }],
+  "gemini-enterprise": [{ logo: "gemini" }],
+  "microsoft-agent-365": [{ brand: "microsoft" }],
+  "claude-code": [{ logo: "claudecode" }],
+  codex: [{ logo: "codex" }],
+  opencode: [{ logo: "opencode" }],
+  // Neither publishes a mark we may redistribute.
+  viktor: [{ icon: Bot }],
+  openclaw: [{ icon: PawPrint }],
 };
 
 export function rivalMarks(slug: string): readonly MarkSource[] {
@@ -38,12 +48,13 @@ export function rivalMarks(slug: string): readonly MarkSource[] {
 }
 
 export const RIVAL_GROUPS: readonly { title: string; color?: string; span: string; slugs: readonly string[] }[] = [
-  { title: "For the whole team", color: "#bbd1ff", span: "span-7", slugs: ["chatgpt-enterprise", "claude-enterprise", "slack-agents", "sauna", "grok-bot"] },
+  { title: "For the whole team", color: "#bbd1ff", span: "span-7", slugs: ["chatgpt-enterprise", "claude-enterprise", "gemini-enterprise", "slack-agents", "viktor", "sauna", "grok-bot"] },
   { title: "Open source", span: "span-5", slugs: ["kortix", "lobehub", "agno", "openagents", "openhuman"] },
   { title: "Self-hosted chat and search", span: "span-5", slugs: ["open-webui-librechat", "onyx", "diy-stack"] },
   { title: "From Europe", color: "#ffc24b", span: "span-7", slugs: ["langdock", "dust", "mistral", "deepset"] },
-  { title: "Automation", color: "#ff9fc6", span: "span-6", slugs: ["copilot-studio", "n8n", "dify"] },
-  { title: "Personal assistants", span: "span-6", slugs: ["openbot", "openai-dots", "muse", "claude-duet"] },
+  { title: "Automation and control", color: "#ff9fc6", span: "span-6", slugs: ["copilot-studio", "microsoft-agent-365", "n8n", "dify"] },
+  { title: "Personal assistants", span: "span-6", slugs: ["openclaw", "openbot", "openai-dots", "muse", "claude-duet"] },
+  { title: "Coding agents, to use together", color: "#d9c8ff", span: "span-12", slugs: ["claude-code", "codex", "opencode"] },
 ];
 
 /** The six shown on the home page, and the facts a reader wants first. */

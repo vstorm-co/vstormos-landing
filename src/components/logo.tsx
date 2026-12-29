@@ -6,13 +6,14 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 /** The A is part of the outlined wordmark. Keep one accessible name for the entire image. */
-export function Logo({ tone = "dark", className = "h-7 w-auto" }: { tone?: "dark" | "light"; className?: string }) {
+export function Logo({ tone = "dark", className = "h-7 w-auto", lazy = false }: { tone?: "dark" | "light"; className?: string; lazy?: boolean }) {
   return (
     <img
       src={asset(tone === "light" ? "/agenticos-on-dark.svg" : "/agenticos.svg")}
       width={1483}
       height={302}
       alt="AgenticOS"
+      loading={lazy ? "lazy" : undefined}
       className={className}
     />
   );

@@ -25,7 +25,7 @@ bun run dev        # http://localhost:3100
 | `bun run build` | Static export into `out/` |
 | `bun run preview` | Serves `out/` on port 3100, to check the build |
 | `bun run typecheck` | `tsc --noEmit` |
-| `bun run gen:logos` | Regenerates `src/lib/logos.generated.ts` from the CC0 `logos` icon set |
+| `bun run gen:logos` | Regenerates `public/logos/service/` and `src/lib/logos.generated.ts` from the CC0 `logos` icon set |
 | `bun run gen:contributors` | Refreshes contributors, their avatars and the build-time star count from GitHub |
 
 Stop `bun run dev` before `bun run build`: both use `.next/`, and a build under a running dev
@@ -78,17 +78,20 @@ which most hosts serve for missing paths without configuration.
 
 What the build produces, and why:
 
-- **Metadata** in `src/app/layout.tsx`: title, description, keywords, canonical URL, Open Graph
-  and Twitter cards with `public/images/og.jpg` (1200×630), robots directives with large image
-  previews, theme colour, and the web app manifest (`src/app/manifest.ts`).
-- **Structured data** (JSON-LD, one `@graph`): `Organization` (Vstorm), `WebSite`,
-  `SoftwareApplication` (licence, price 0, version, features, download and docs links) and
-  `FAQPage`, built from the same `faq` entries the page shows, so the two never disagree.
+- **Metadata** in `src/app/layout.tsx` and `src/lib/page-meta.ts`: title, description, keywords,
+  canonical URL, Open Graph and Twitter cards, robots directives with large image previews, theme
+  colour, and the web app manifest (`src/app/manifest.ts`).
+- **Share cards:** the home page uses `public/images/og.jpg`; every other page has its own in
+  `public/images/og/`, a picture of its top. Build and serve the site, then `bun run gen:og`.
+- **Structured data** (JSON-LD): `Organization` (Vstorm), `WebSite` and `SoftwareApplication`
+  (licence, version, features, the free and the Cloud offer) on every page; `FAQPage`,
+  `BreadcrumbList`, `WebPage` and `ItemList` where they apply, built from the entries the page shows.
 - **Crawling:** `robots.txt` allows every crawler, answer engines included, and points at
-  `sitemap.xml`. Both are generated from `NEXT_PUBLIC_SITE_URL`.
-- **`public/llms.txt`:** a plain-text summary for language models and AI search, following the
-  [llms.txt](https://llmstxt.org) convention: what AgenticOS is, the key facts and figures, and
-  links to the docs, the source and the contact page.
+  `sitemap.xml`. Both are generated from `NEXT_PUBLIC_SITE_URL`. Move `CONTENT_UPDATED` in
+  `src/lib/site.ts` when the content changes.
+- **`/llms.txt` and `/llms-full.txt`** ([llmstxt.org](https://llmstxt.org)): what AgenticOS is, the
+  key facts, every page and every comparison, for language models and AI search. `src/lib/llms.ts`
+  writes them from the same constants as the pages, so a new comparison is listed by itself.
 - **Content in the HTML:** every section is server-rendered into `index.html`, about 3,700 words
   readable without JavaScript. There is one `h1`, sections use `h2`, and every image carries
   an `alt` (empty for decorative ones).
@@ -120,7 +123,7 @@ Copy, figures and links live in **`src/content.ts`**. Components only lay them o
 | What a comparison says | `src/lib/comparison-guides.generated.ts`, written by `node scripts/gen-comparisons.mjs ../agenticos` from `docs/about` in the AgenticOS repository. Five products with an older guide there are written by hand in `src/comparison-notes.ts` |
 | AgenticOS Cloud: price, terms and the Stripe Payment Link | `cloud` in `src/content.ts`. Change the price in Stripe at the same time |
 | Vstorm offer, founders, case studies, awards, the conference talk | `vstorm` in `src/content.ts` |
-| The facts in `llms.txt` | `public/llms.txt`, by hand, after any change to the figures above |
+| The facts in `llms.txt` | `FACTS` in `src/lib/llms.ts`, after any change to the figures above |
 | Contributors and star count | `bun run gen:contributors`, then commit the generated file and avatars |
 | Service logos | Add a row to `LOGOS` in `scripts/gen-logos.mjs`, then `bun run gen:logos` |
 
@@ -156,7 +159,7 @@ public/
   logos/rivals/       logos of the compared products
   images/             the social card
   screens/            screenshots of the AgenticOS console (demo organizations)
-  people/, contributors/, llms.txt, .nojekyll
+  people/, contributors/, .nojekyll
 scripts/              logo and contributor generators, the browser check
 .github/workflows/    GitHub Pages deploy
 ```
