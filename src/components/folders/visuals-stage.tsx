@@ -7,10 +7,11 @@ import { OrdersGlobe } from "@/components/folders/visual-globe";
 import { MoneyStreams } from "@/components/folders/visual-money";
 import { useAutoplay } from "@/lib/use-autoplay";
 
+/** The first one is what a visitor sees before picking a question. */
 const VISUALS = [
-  { ask: "When are we busiest?", title: "Orders this week" },
-  { ask: "Where does every $100 go?", title: "Money in, money out" },
-  { ask: "Where do our orders go?", title: "Orders around the world" },
+  { ask: "Where do our orders go?", title: "Orders around the world", Visual: OrdersGlobe },
+  { ask: "When are we busiest?", title: "Orders this week", Visual: BusyCity },
+  { ask: "Where does every $100 go?", title: "Money in, money out", Visual: MoneyStreams },
 ] as const;
 
 export function VisualsStage({ running }: StageProps) {
@@ -25,7 +26,7 @@ export function VisualsStage({ running }: StageProps) {
     >
       <div key={visual.title} onPointerDown={() => choose(current)} onKeyDown={() => choose(current)} className="flex h-full flex-col">
         <ScreenBar title={visual.title} />
-        {current === 0 ? <BusyCity running={running} /> : current === 1 ? <MoneyStreams running={running} /> : <OrdersGlobe running={running} />}
+        <visual.Visual running={running} />
       </div>
     </FolderLayout>
   );

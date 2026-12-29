@@ -59,7 +59,7 @@ export function Proof() {
           </span>
           <span>
             <h3 className="heading">Innovation Award 2026</h3>
-            <p className="mt-1.5 text-[16.5px] leading-snug">From the Agentic AI Foundation.</p>
+            <img src={asset("/logos/aaif.svg")} alt="From the Agentic AI Foundation" width={838} height={203} loading="lazy" className="mt-3.5 h-auto w-full max-w-[190px] desk:max-w-[230px]" />
           </span>
         </div>
       </div>

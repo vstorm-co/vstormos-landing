@@ -12,14 +12,14 @@ export const CONTRIBUTORS: readonly Contributor[] = [
   {
     "login": "DEENUU1",
     "name": "Kacper Włodarczyk",
-    "contributions": 1281,
+    "contributions": 1442,
     "url": "https://github.com/DEENUU1",
     "avatar": "/contributors/DEENUU1.png"
   },
   {
     "login": "OchnikBartek",
     "name": "OchnikBartek",
-    "contributions": 186,
+    "contributions": 211,
     "url": "https://github.com/OchnikBartek",
     "avatar": "/contributors/OchnikBartek.png"
   },
@@ -31,30 +31,58 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     "avatar": "/contributors/MichalZelasko.png"
   },
   {
-    "login": "galaxai",
-    "name": "Szymon Hawryluk",
-    "contributions": 17,
-    "url": "https://github.com/galaxai",
-    "avatar": "/contributors/galaxai.png"
-  },
-  {
     "login": "rrajpuro",
     "name": "Rahul Raj Purohit",
-    "contributions": 15,
+    "contributions": 23,
     "url": "https://github.com/rrajpuro",
     "avatar": "/contributors/rrajpuro.png"
   },
   {
+    "login": "galaxai",
+    "name": "Szymon Hawryluk",
+    "contributions": 20,
+    "url": "https://github.com/galaxai",
+    "avatar": "/contributors/galaxai.png"
+  },
+  {
+    "login": "pinjun99",
+    "name": "pinjun99",
+    "contributions": 17,
+    "url": "https://github.com/pinjun99",
+    "avatar": "/contributors/pinjun99.png"
+  },
+  {
     "login": "Woleek",
     "name": "Dawid Wolkiewicz",
-    "contributions": 4,
+    "contributions": 9,
     "url": "https://github.com/Woleek",
     "avatar": "/contributors/Woleek.png"
   },
   {
+    "login": "dongphuongman",
+    "name": "dongphuongman",
+    "contributions": 9,
+    "url": "https://github.com/dongphuongman",
+    "avatar": "/contributors/dongphuongman.png"
+  },
+  {
+    "login": "BruceLIOU",
+    "name": "Bruce LIOU",
+    "contributions": 6,
+    "url": "https://github.com/BruceLIOU",
+    "avatar": "/contributors/BruceLIOU.png"
+  },
+  {
+    "login": "dmzjb",
+    "name": "Jakub Domowicz",
+    "contributions": 5,
+    "url": "https://github.com/dmzjb",
+    "avatar": "/contributors/dmzjb.png"
+  },
+  {
     "login": "Kali-G",
     "name": "Julius Doe",
-    "contributions": 4,
+    "contributions": 5,
     "url": "https://github.com/Kali-G",
     "avatar": "/contributors/Kali-G.png"
   },
@@ -80,6 +108,13 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     "avatar": "/contributors/lxcxjxhx.png"
   },
   {
+    "login": "MikeeeN",
+    "name": "Michał Nowaczyk",
+    "contributions": 2,
+    "url": "https://github.com/MikeeeN",
+    "avatar": "/contributors/MikeeeN.png"
+  },
+  {
     "login": "rahul05ranjan",
     "name": "Rahul",
     "contributions": 2,
@@ -92,6 +127,20 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     "contributions": 2,
     "url": "https://github.com/jihtsan",
     "avatar": "/contributors/jihtsan.png"
+  },
+  {
+    "login": "al-global-tech",
+    "name": "AL Global",
+    "contributions": 1,
+    "url": "https://github.com/al-global-tech",
+    "avatar": "/contributors/al-global-tech.png"
+  },
+  {
+    "login": "alikhalilx",
+    "name": "AliK",
+    "contributions": 1,
+    "url": "https://github.com/alikhalilx",
+    "avatar": "/contributors/alikhalilx.png"
   },
   {
     "login": "arnavsharma2077-a11y",
@@ -108,11 +157,32 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     "avatar": "/contributors/tistaharahap.png"
   },
   {
-    "login": "BruceLIOU",
-    "name": "Bruce LIOU",
+    "login": "HeyImBG",
+    "name": "Berat Gül",
     "contributions": 1,
-    "url": "https://github.com/BruceLIOU",
-    "avatar": "/contributors/BruceLIOU.png"
+    "url": "https://github.com/HeyImBG",
+    "avatar": "/contributors/HeyImBG.png"
+  },
+  {
+    "login": "Burakceliks",
+    "name": "Burak Celik",
+    "contributions": 1,
+    "url": "https://github.com/Burakceliks",
+    "avatar": "/contributors/Burakceliks.png"
+  },
+  {
+    "login": "FiendSaws",
+    "name": "Fiend Saws",
+    "contributions": 1,
+    "url": "https://github.com/FiendSaws",
+    "avatar": "/contributors/FiendSaws.png"
+  },
+  {
+    "login": "gaby",
+    "name": "Juan Calderon-Perez",
+    "contributions": 1,
+    "url": "https://github.com/gaby",
+    "avatar": "/contributors/gaby.png"
   },
   {
     "login": "LovingCivilian",
@@ -122,11 +192,39 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     "avatar": "/contributors/LovingCivilian.png"
   },
   {
+    "login": "MichielMAnalytics",
+    "name": "Michiel Voortman",
+    "contributions": 1,
+    "url": "https://github.com/MichielMAnalytics",
+    "avatar": "/contributors/MichielMAnalytics.png"
+  },
+  {
+    "login": "pluginmd",
+    "name": "Pluginmd",
+    "contributions": 1,
+    "url": "https://github.com/pluginmd",
+    "avatar": "/contributors/pluginmd.png"
+  },
+  {
     "login": "breezeFur",
     "name": "breezeFur",
     "contributions": 1,
     "url": "https://github.com/breezeFur",
     "avatar": "/contributors/breezeFur.png"
+  },
+  {
+    "login": "eddiehoang183",
+    "name": "eddiehoang183",
+    "contributions": 1,
+    "url": "https://github.com/eddiehoang183",
+    "avatar": "/contributors/eddiehoang183.png"
+  },
+  {
+    "login": "gavin-mint",
+    "name": "gavin-mint",
+    "contributions": 1,
+    "url": "https://github.com/gavin-mint",
+    "avatar": "/contributors/gavin-mint.png"
   },
   {
     "login": "knowhycodata",
@@ -148,6 +246,13 @@ export const CONTRIBUTORS: readonly Contributor[] = [
     "contributions": 1,
     "url": "https://github.com/mcauthorn",
     "avatar": "/contributors/mcauthorn.png"
+  },
+  {
+    "login": "odoo-mvds",
+    "name": "odoo-mvds",
+    "contributions": 1,
+    "url": "https://github.com/odoo-mvds",
+    "avatar": "/contributors/odoo-mvds.png"
   }
 ];
 
