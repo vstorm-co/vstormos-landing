@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import { BrandIcon } from "@/components/brand-icon";
 import { Logo } from "@/components/logo";
 import { cloud, links } from "@/content";
-import { STARS_AT_BUILD } from "@/lib/contributors.generated";
 import { asset } from "@/lib/site";
+import { useGithubStars } from "@/lib/use-github-stars";
 
 const PAGES = [
   { path: "/product/", label: "Product" },
@@ -21,6 +21,7 @@ export type NavPath = (typeof PAGES)[number]["path"];
 /** `buy` is where the price is: on the same page, unless the page has none. */
 export function Nav({ current, buy = "#pricing" }: { current?: NavPath; buy?: string }) {
   const [open, setOpen] = useState(false);
+  const stars = useGithubStars();
 
   useEffect(() => {
     if (!open) return;
@@ -56,9 +57,9 @@ export function Nav({ current, buy = "#pricing" }: { current?: NavPath; buy?: st
           ))}
         </nav>
         <div className="flex items-center justify-end gap-2 desk:gap-4">
-          <a href={links.repo} target="_blank" rel="noreferrer" aria-label={`AgenticOS on GitHub, ${STARS_AT_BUILD} stars`} className="hidden min-h-11 items-center gap-2 font-medium min-[1180px]:flex">
+          <a href={links.repo} target="_blank" rel="noreferrer" aria-label={`AgenticOS on GitHub, ${stars} stars`} className="hidden min-h-11 items-center gap-2 font-medium min-[1180px]:flex">
             <BrandIcon name="github" mono className="size-[18px]" />
-            {STARS_AT_BUILD}
+            {stars}
           </a>
           <a href={buyHref} className="btn btn-ink btn-sm max-desk:!pr-2 desk:max-[1180px]:!px-[18px]">
             <span className="desk:hidden">Get it</span>
