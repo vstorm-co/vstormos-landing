@@ -1,12 +1,15 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { BrandIcon } from "@/components/brand-icon";
-import { AGENT_INDEXES, AGENTS, Peeking } from "@/components/shared/character";
+import { Scene } from "@/components/scenes/scene";
+import { useSceneLink } from "@/components/scenes/use-playing";
+import { AGENT_INDEXES, Peeking } from "@/components/shared/character";
 import { LinkButton, PayButton, SelfHostButton } from "@/components/shared/links";
 import { cloud } from "@/content";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const INCLUDED = [
   ["Private server", "Included"],
@@ -17,10 +20,43 @@ const INCLUDED = [
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
+/** Counts towards `target` instead of jumping to it. */
+function useGlide(target: number, on: boolean): number {
+  const [value, setValue] = useState(target);
+  const at = useRef(target);
+  useEffect(() => {
+    if (!on || at.current === target) return;
+    let frame = 0;
+    let last = performance.now();
+    const step = (now: number) => {
+      const next = at.current + (target - at.current) * (1 - Math.exp(-Math.min(0.05, (now - last) / 1000) * 6));
+      last = now;
+      at.current = Math.abs(target - next) < 0.01 ? target : next;
+      setValue(at.current);
+      if (at.current !== target) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [on, target]);
+  return on ? value : target;
+}
+
 /** The price as people: one agent per seat, and what that makes a month. */
 export function Pricing({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
   const [seats, setSeats] = useState(10);
-  const set = (next: number) => setSeats(Math.max(1, Math.min(cloud.maxSeats, next)));
+  /** Clicking the box adds a person; the slider fills or empties it. */
+  const office = useSceneLink(() => ({ auto: true, onPeople: (people) => setSeats(people) }));
+  const reduced = useReducedMotion();
+  const shown = useGlide(seats, !reduced);
+  /** While the box fills by itself the price is a picture, not news for a screen reader. */
+  const [touched, setTouched] = useState(false);
+  const set = (next: number) => {
+    setTouched(true);
+    const people = Math.max(1, Math.min(cloud.maxSeats, next));
+    office.auto = false;
+    office.set?.(people);
+    setSeats(people);
+  };
   const round = "grid size-[52px] flex-none place-items-center rounded-full bg-white/15";
 
   return (
@@ -35,27 +71,12 @@ export function Pricing({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
               We run the server.
             </Heading>
             <p className="mt-[18px] max-w-[470px] leading-normal text-[#cfd3df] desk:text-[19px]">Your company gets its own private AgenticOS. Ready in one working day, or the first month is free.</p>
-            <div aria-hidden className="mb-3.5 mt-[26px] grid max-w-[560px] grid-cols-10 gap-[5px] desk:mb-[22px] desk:mt-10 desk:gap-[9px]">
-              {Array.from({ length: cloud.maxSeats }, (_, seat) => {
-                const taken = seat < seats;
-                return (
-                  <span
-                    key={seat}
-                    className="grid aspect-square place-items-center rounded-full transition-[transform,background] duration-300 ease-spring"
-                    style={{ background: taken ? AGENTS[AGENT_INDEXES[(seat * 3 + Math.floor(seat / 10)) % 5] ?? 0].color : "rgb(255 255 255 / 0.09)", transform: taken ? "none" : "scale(0.72)" }}
-                  >
-                    <svg viewBox="0 0 30 30" className="w-[46%]" style={{ opacity: taken ? 1 : 0 }}>
-                      <path d="M7.5 5v20M22.5 5v20" stroke="#0b0f18" strokeWidth="7" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                );
-              })}
-            </div>
+            <Scene name="seats" crop={[300, 170, 680, 550]} link={office} className="mb-5 mt-6 max-w-[560px] rounded-[30px] bg-[#ffe9c4]" />
             <div className="flex max-w-[560px] items-center gap-3.5">
               <button type="button" className={round} onClick={() => set(seats - 1)} aria-label="One person fewer">
                 <Minus aria-hidden className="size-5" strokeWidth={2.4} />
               </button>
-              <input type="range" min={1} max={cloud.maxSeats} value={seats} onChange={(event) => set(Number(event.target.value))} aria-label="Number of people" className="slider text-white/20" style={{ "--thumb": "#533afd" }} />
+              <input type="range" min={1} max={cloud.maxSeats} step={shown === seats ? 1 : 0.01} value={shown} aria-valuetext={`${seats}`} onChange={(event) => set(Math.round(Number(event.target.value)))} aria-label="Number of people" className="slider text-white/20" style={{ "--thumb": "#533afd" }} />
               <button type="button" className={round} onClick={() => set(seats + 1)} aria-label="One person more">
                 <Plus aria-hidden className="size-5" strokeWidth={2.4} />
               </button>
@@ -70,8 +91,9 @@ export function Pricing({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
                   Stripe
                 </b>
               </div>
-              <div aria-live="polite">
-                <b className="figure block text-[76px] desk:text-[104px]">{money.format(seats * cloud.seatPrice)}</b>
+              <div aria-live={touched ? "polite" : "off"}>
+                <b className="sr-only">{money.format(seats * cloud.seatPrice)}</b>
+                <b aria-hidden className="figure block text-[76px] desk:text-[104px]">{money.format(shown * cloud.seatPrice)}</b>
                 <span className="mt-2.5 block text-[18px]">
                   a month for{" "}
                   <b>

@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 import { ServiceIcon, type LogoName } from "@/components/brand-icon";
+import { Headline } from "@/components/home/headline";
 import { HeroChat, type Decision } from "@/components/home/hero-chat";
 import { HERO_JOBS } from "@/components/home/hero-jobs";
+import { DotsBackdrop } from "@/components/scenes/fluid-scene";
 import { AGENT_INDEXES, AGENTS, Character, type AgentIndex } from "@/components/shared/character";
 import { PriceButton, SelfHostButton } from "@/components/shared/links";
 import { Actions } from "@/components/shared/section";
@@ -38,7 +40,7 @@ const seatWidth = "w-[16.2%] desk:w-[136px]";
 
 function FloatingTools({ used, color }: { used: ReadonlySet<LogoName>; color: string }) {
   return (
-    <div aria-hidden className="absolute inset-0 hidden desk:block">
+    <div aria-hidden className="absolute inset-x-0 bottom-0 top-[126px] hidden desk:block">
       {TOOLS.map((tool, index) => (
         <div key={tool.name} className="bob absolute" style={{ left: `${tool.left}%`, top: tool.top, animationDelay: `-${index * 0.9}s`, animationDuration: "6.5s" }}>
           <div
@@ -162,21 +164,10 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden">
+      <DotsBackdrop />
       <FloatingTools used={used} color={agent.color} />
       <div className="relative flex flex-col items-center gap-[18px] px-[18px] pt-9 text-center desk:gap-6 desk:px-8 desk:pt-14">
-        <h1 className="text-[min(62px,15.8vw)] font-semibold leading-[0.98] tracking-[-0.055em] desk:whitespace-nowrap desk:text-[min(124px,8.6vw)]">
-          Put an agent <br className="desk:hidden" />
-          on{" "}
-          <span className="inline-flex items-center gap-[0.2em] rounded-[0.36em] pb-[0.07em] pl-[0.26em] pr-[0.3em] align-baseline transition-colors duration-300" style={{ background: agent.color }}>
-            <svg viewBox="0 0 30 30" aria-hidden className="h-[0.62em] w-[0.5em] flex-none">
-              <g className="eye" fill="#0b0f18">
-                <rect x="3" y="3" width="8" height="24" rx="4" />
-                <rect x="19" y="3" width="8" height="24" rx="4" />
-              </g>
-            </svg>
-            it
-          </span>
-        </h1>
+        <Headline />
         <p className="max-w-[690px] text-[17px] leading-[1.55] text-body desk:text-[20px]">
           It does the work in your own files and tools, and builds what you need: apps, tables, workflows and routines. It asks before it acts. It runs on the plan you already pay for:{" "}
           {PLANS.map((plan, index) => (

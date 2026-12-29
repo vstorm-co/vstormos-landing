@@ -1,4 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
+import { Launch } from "@/components/pages/launch";
 import { ModelSources } from "@/components/pages/plans";
 import { CloudSteps, Receipt } from "@/components/pages/receipt";
 import { Rollout } from "@/components/pages/rollout";
@@ -25,6 +26,7 @@ export default function CloudPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [breadcrumb(PATH, "Cloud"), faqData(PATH, cloud.questions)] }} />
       <SitePage current="/cloud/">
         <Pricing as="h1" />
+        <Launch />
         <CloudSteps />
         <Receipt />
         <ModelSources />
