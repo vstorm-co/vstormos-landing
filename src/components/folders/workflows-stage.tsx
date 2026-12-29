@@ -13,37 +13,29 @@ interface Step {
   title: string;
   result: string;
   icon: { logo: LogoName } | { symbol: LucideIcon };
+  /** Fill of the round icon. */
+  tint: string;
   /** Centre of the node in percent: desktop, then phone. */
   at: readonly [number, number];
   phone: readonly [number, number];
 }
 
 const STEPS: readonly Step[] = [
-  { title: "A bug comes in", result: "Checkout stops on Safari", icon: { logo: "github" }, at: [19, 27], phone: [27, 18] },
-  { title: "Find the cause", result: "An old cookie check", icon: { symbol: SearchCode }, at: [50, 47], phone: [73, 34] },
-  { title: "Write the fix", result: "48 tests pass", icon: { symbol: FileCode2 }, at: [81, 27], phone: [27, 52] },
-  { title: "Ask you", result: "You said yes", icon: { symbol: Hand }, at: [68, 80], phone: [73, 69] },
-  { title: "Tell the team", result: "Posted in #product", icon: { logo: "slack" }, at: [28, 80], phone: [27, 87] },
+  { title: "A bug comes in", result: "Checkout stops on Safari", icon: { logo: "github" }, tint: "#e6e8ee", at: [19, 27], phone: [27, 18] },
+  { title: "Find the cause", result: "An old cookie check", icon: { symbol: SearchCode }, tint: "#bbd1ff", at: [50, 47], phone: [73, 34] },
+  { title: "Write the fix", result: "48 tests pass", icon: { symbol: FileCode2 }, tint: "#ffde93", at: [80, 27], phone: [27, 52] },
+  { title: "Ask you", result: "You said yes", icon: { symbol: Hand }, tint: "#ffc4b0", at: [68, 80], phone: [73, 69] },
+  { title: "Tell the team", result: "Posted in #product", icon: { logo: "slack" }, tint: "#c4f2e0", at: [28, 80], phone: [27, 87] },
 ];
 const APPROVAL = 3;
 const DONE = STEPS.length;
 
 const waitAt = (step: number) => (step === APPROVAL ? 5200 : step === DONE ? 4200 : 1900);
 
-function wire(points: readonly (readonly [number, number])[], vertical: boolean): string {
-  return points
-    .map(([x, y], index) => {
-      const before = points[index - 1];
-      if (before === undefined) return `M${x} ${y}`;
-      const [px, py] = before;
-      return vertical ? `C${px} ${(py + y) / 2} ${x} ${(py + y) / 2} ${x} ${y}` : `C${(px + x) / 2} ${py} ${(px + x) / 2} ${y} ${x} ${y}`;
-    })
-    .join("");
-}
-
+/** Curves through the node centres in `STEPS`, in percent of the board. */
 const WIRES = [
-  { d: wire(STEPS.map((step) => step.at), false), className: "max-desk:hidden" },
-  { d: wire(STEPS.map((step) => step.phone), true), className: "desk:hidden" },
+  { d: "M19 27C19 54 34 52 50 47C67 42 62 20 81 27C104 36 100 80 68 80C56 98 40 98 28 80", className: "max-desk:hidden" },
+  { d: "M27 18C62 14 73 20 73 34C73 48 27 38 27 52C27 66 73 55 73 69C73 83 62 91 27 87", className: "desk:hidden" },
 ];
 
 export function WorkflowsStage({ running }: StageProps) {
@@ -84,6 +76,7 @@ export function WorkflowsStage({ running }: StageProps) {
         {STEPS.map((item, index) => {
           const finished = index < step;
           const active = index === step;
+          const waiting = active && index === APPROVAL;
           const Symbol = "symbol" in item.icon ? item.icon.symbol : null;
           return (
             <div
@@ -91,20 +84,27 @@ export function WorkflowsStage({ running }: StageProps) {
               className="node"
               style={{ "--x": `${item.at[0]}%`, "--y": `${item.at[1]}%`, "--px": `${item.phone[0]}%`, "--py": `${item.phone[1]}%`, background: active ? "#ffc24b" : "#fff" }}
             >
-              <span className="flex items-center gap-2">
-                <span className="grid size-6 flex-none place-items-center desk:size-7">
+              <span className="flex items-center gap-2 desk:gap-2.5">
+                <span className="relative grid size-9 flex-none place-items-center rounded-full desk:size-11" style={{ background: active ? "#fff" : item.tint }}>
                   {Symbol ? <Symbol aria-hidden className="size-[18px] desk:size-5" /> : "logo" in item.icon ? <ServiceIcon name={item.icon.logo} className="size-[18px] desk:size-5" /> : null}
+                  {finished ? (
+                    <span className="pop absolute -bottom-0.5 -right-0.5 grid size-[17px] place-items-center rounded-full bg-ok text-white ring-2 ring-white">
+                      <Check aria-hidden className="size-2.5" strokeWidth={4} />
+                    </span>
+                  ) : null}
                 </span>
-                <b className="min-w-0 flex-1 text-[14px] leading-tight desk:text-[17px]">{item.title}</b>
-                {finished ? <Check aria-hidden className="pop size-[17px] flex-none text-ok" strokeWidth={3} /> : null}
+                <span className="min-w-0 flex-1">
+                  <b className="block text-[14px] leading-tight desk:text-[15.5px]">{item.title}</b>
+                  {waiting ? null : (
+                    <span className={`mt-0.5 block text-[12.5px] leading-tight transition-opacity desk:text-[13.5px] ${finished ? "text-muted" : "opacity-60"}`}>{finished ? item.result : active ? "Working on it" : "Next"}</span>
+                  )}
+                </span>
               </span>
-              {active && index === APPROVAL ? (
-                <button type="button" onClick={() => setStep(APPROVAL + 1)} className="approve mt-1.5 min-h-11 w-full rounded-xl bg-ink text-[15px] font-semibold text-white desk:mt-2.5">
+              {waiting ? (
+                <button type="button" onClick={() => setStep(APPROVAL + 1)} className="approve mt-1.5 min-h-11 w-full rounded-full bg-ink text-[15px] font-semibold text-white desk:mt-2">
                   Approve
                 </button>
-              ) : (
-                <span className={`mt-1 block text-[13px] leading-tight transition-opacity desk:mt-1.5 desk:text-[15px] ${finished ? "text-muted" : "opacity-60"}`}>{finished ? item.result : active ? "Working on it" : "Next"}</span>
-              )}
+              ) : null}
             </div>
           );
         })}
