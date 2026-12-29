@@ -2,8 +2,9 @@ import { BrandIcon } from "@/components/brand-icon";
 import { Character } from "@/components/shared/character";
 import { linkProps } from "@/components/shared/links";
 import { Section } from "@/components/shared/section";
+import { StarCount } from "@/components/shared/star-count";
 import { links } from "@/content";
-import { CONTRIBUTORS, STARS_AT_BUILD } from "@/lib/contributors.generated";
+import { CONTRIBUTORS } from "@/lib/contributors.generated";
 import { asset } from "@/lib/site";
 
 const PILOTS = [
@@ -19,7 +20,7 @@ export function Proof() {
         <a {...linkProps(links.repo)} className="card span-4 min-h-[230px] justify-between px-[22px] py-[26px] desk:min-h-[360px] desk:p-[34px]" style={{ background: "#ffc24b" }}>
           <BrandIcon name="github" mono className="size-[42px]" />
           <span>
-            <b className="figure block text-[92px] desk:text-[130px]">{STARS_AT_BUILD}</b>
+            <b className="figure block text-[92px] desk:text-[clamp(100px,9.2vw,128px)]"><StarCount /></b>
             <b className="mt-2 block text-[19px]">stars on GitHub</b>
           </span>
         </a>
