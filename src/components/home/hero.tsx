@@ -71,7 +71,7 @@ function AgentRow({ active, onPick }: { active: AgentIndex; onPick: (agent: Agen
           type="button"
           onClick={() => onPick(agent)}
           aria-pressed={agent === active}
-          aria-label={`${AGENTS[agent].name}: ${HERO_JOBS[agent]?.kind}`}
+          aria-label={agent === active ? `${HERO_JOBS[agent]?.say} ${AGENTS[agent].name}: ${HERO_JOBS[agent]?.kind}` : `${AGENTS[agent].name}: ${HERO_JOBS[agent]?.kind}`}
           className={`relative block transition-transform duration-500 ease-spring ${seatWidth} ${agent === active ? "-translate-y-[30%] desk:-translate-y-[12%]" : "-translate-y-[11%] desk:translate-y-[5%]"}`}
         >
           <Character agent={agent} />

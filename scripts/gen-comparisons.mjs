@@ -28,6 +28,13 @@ const GUIDES = {
   mistral: "mistral",
   deepset: "deepset",
   "slack-agents": "slack-agents",
+  "gemini-enterprise": "gemini-enterprise",
+  "microsoft-agent-365": "microsoft-agent-365",
+  viktor: "viktor",
+  "claude-code": "claude-code",
+  codex: "codex",
+  opencode: "opencode",
+  openclaw: "openclaw",
 };
 
 const CHANNELS = "Web chat, widget, hosted page, API, Slack, Teams, WhatsApp, Telegram, Mattermost, Discord, Matrix, SMS, email, iMessage and telephone calls";
@@ -55,6 +62,7 @@ const FIXES = [
   [/after it shuts down\?/, "after its shutdown?"],
   [/; see security$/, ""],
   [/ ?Record (?:the results?|what each allows) with the comparison method\./, ""],
+  [/; see AgenticOS vs ChatGPT\./, "."],
   [/the shared document agent/g, "the same document agent"],
   [/the shared document fixture/g, "the same handbook"],
   [/the first document agent fixture/g, "the same document task"],
@@ -68,7 +76,7 @@ const FIXES = [
 
 const SECTIONS = {
   further: /^Where AgenticOS goes further$/,
-  enough: /^When .+ (?:better fit|enough)$/,
+  enough: /^When .+ (?:better fit|enough|the right tool)$/,
   together: /^(?:Use (?:them together|both)|Better together|Keep parts you already run)$/,
   trial: /^(?:Try |Compare a change)/,
   faq: /^Frequently asked questions$/,

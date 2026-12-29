@@ -52,7 +52,7 @@ export function QuickTable() {
               ) : (
                 <Marks slug={row.slug} size={28} />
               )}
-              {row.slug === null ? row.name : <a href={asset(`/compare/${row.slug}/`)}>{row.name}</a>}
+              {row.slug === null ? row.name : <a href={asset(`/compare/${row.slug}/`)} className="flex min-h-11 items-center">{row.name}</a>}
             </span>
             {[
               ["Where it runs", row.runsOn],

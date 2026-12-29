@@ -1,11 +1,11 @@
 // Product statements checked against AgenticOS v1.95.0 (27 November 2026); the hero models, `whatsNew`,
-// the channel list and RELEASE against v1.120.0 (10 December 2026).
+// the channel list and RELEASE against v1.135.0 (29 December 2026).
 // The MCP count is the gallery's number and nothing else.
 import type { LogoName } from "@/components/brand-icon";
 import { asset } from "@/lib/site";
 
 /** The product release the page describes; update it with the figures below at each release. */
-export const RELEASE = "1.120.0";
+export const RELEASE = "1.135.0";
 
 export const DOCS = "https://vstorm-co.github.io/agenticos";
 export const REPO = "https://github.com/vstorm-co/agenticos";
@@ -304,7 +304,7 @@ export const capabilityGroups = [
     art: "channel_tools",
     label: "Calls",
     title: "Channels and calls",
-    body: "Agents answer in Slack, Teams, WhatsApp, email and seven more channels, and can call an opted-in person on the phone.",
+    body: "Agents answer in Slack, Teams, WhatsApp, email and nine more channels, and can call an opted-in person on the phone.",
     names: ["Telephone calls"],
   },
 ] as const;
@@ -321,6 +321,8 @@ export const surfaces = [
   "Microsoft Teams",
   "WhatsApp",
   "Google Chat",
+  "Feishu and Lark",
+  "Zalo",
   "Discord",
   "Matrix",
   "SMS",
@@ -572,7 +574,7 @@ export const faq = [
   },
   {
     q: "Which sign-in methods and roles does it support?",
-    a: "Email and password with magic links, Google, OIDC single sign-on (Entra ID, Okta, Keycloak, Auth0, Authentik), LDAP and Kerberos. Six built-in roles combine with department groups and per-resource sharing. MFA comes from your identity provider; there is no native MFA, SAML or SCIM yet.",
+    a: "Email and password with magic links, Google, OIDC single sign-on (Entra ID, Okta, Keycloak, Auth0, Authentik), LDAP and Kerberos. Six built-in roles, and roles you define yourself, combine with department groups and per-resource sharing. MFA comes from your identity provider; there is no native MFA, SAML or SCIM yet.",
   },
   {
     q: "How is it different from ChatGPT Enterprise, Copilot Studio or n8n?",

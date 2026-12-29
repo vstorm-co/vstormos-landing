@@ -15,7 +15,7 @@ export type MarkSource =
 function Drawing({ source }: { source: MarkSource }) {
   if ("logo" in source) return <ServiceIcon name={source.logo} className="size-full" />;
   if ("brand" in source) return <BrandIcon name={source.brand} className="size-full" />;
-  if ("file" in source) return <img src={asset(`/logos/rivals/${source.file}`)} alt="" loading="lazy" className="size-full rounded-[22%] object-contain" />;
+  if ("file" in source) return <img src={asset(`/logos/rivals/${source.file}`)} width={24} height={24} alt="" loading="lazy" decoding="async" className="size-full rounded-[22%] object-contain" />;
   if ("icon" in source) return <source.icon aria-hidden className="size-full" strokeWidth={2} />;
   return <Mark glyph={providerGlyph(source.provider)} className="size-full" />;
 }

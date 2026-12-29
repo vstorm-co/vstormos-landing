@@ -8,7 +8,8 @@ import { Costs, Differences, FaceOff, GlanceTable, ProductScreens, RivalGroups, 
 import { linkProps } from "@/components/shared/links";
 import { PageTop, Questions, Section } from "@/components/shared/section";
 import { SitePage } from "@/components/shared/site-page";
-import { asset, PAGE_URL } from "@/lib/site";
+import { shareCard } from "@/lib/page-meta";
+import { asset, CONTENT_UPDATED, PAGE_URL } from "@/lib/site";
 
 // Only the comparisons in `@/compare` exist; anything else is the 404 page.
 export const dynamicParams = false;
@@ -23,8 +24,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = findComparison((await params).slug);
   if (item === undefined) notFound();
   const path = `compare/${item.slug}/`;
+  const card = shareCard(`compare-${item.slug}`, `AgenticOS or ${item.name}?`);
   return {
-    title: item.metaTitle,
+    // The site's name is not said twice, and a long title keeps its own words.
+    title: item.metaTitle.includes("AgenticOS") || item.metaTitle.length > 48 ? { absolute: item.metaTitle } : item.metaTitle,
     description: item.description,
     alternates: { canonical: path },
     openGraph: {
@@ -33,19 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "AgenticOS",
       title: `AgenticOS vs ${item.name}`,
       description: item.description,
-      images: [
-        {
-          url: "/images/og.jpg",
-          width: 1200,
-          height: 630,
-          alt: `AgenticOS vs ${item.name}`,
-        },
-      ],
+      images: [card],
     },
     twitter: {
       card: "summary_large_image",
       title: `AgenticOS vs ${item.name}`,
       description: item.description,
+      images: [card],
     },
   };
 }
@@ -81,6 +78,16 @@ export default async function ComparisonPage({ params }: Props) {
             item: url,
           },
         ],
+      },
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: `AgenticOS vs ${item.name}`,
+        description: item.description,
+        dateModified: CONTENT_UPDATED,
+        about: [{ "@id": `${PAGE_URL}/#software` }, { "@type": "Thing", name: item.name }],
+        publisher: { "@id": "https://vstorm.co/#organization" },
       },
       {
         "@type": "FAQPage",

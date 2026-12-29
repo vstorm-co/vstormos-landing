@@ -36,6 +36,7 @@ export default function ProductPage() {
             </>
           }
         >
+          <h2 className="sr-only">What your agents make</h2>
           <FolderStack />
         </PageTop>
         <Section id="use-cases" title="What would you like off your desk?" lead="Four examples from start to finish. Pick one and see how it is made.">

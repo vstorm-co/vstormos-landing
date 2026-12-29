@@ -2414,5 +2414,825 @@ export const COMPARISON_GUIDES: Readonly<Record<string, ComparisonGuide>> = {
         "a": "At its launch in June 2026 Claude Tag worked in Slack, with other platforms announced. Check Anthropic's current page."
       }
     ]
+  },
+  "gemini-enterprise": {
+    "checked": "21 October 2026",
+    "glance": [
+      {
+        "area": "Where it runs",
+        "them": [
+          "Google Cloud, in global, us, eu and some national regions"
+        ],
+        "us": "Your infrastructure, or a private server we run for you"
+      },
+      {
+        "area": "Source",
+        "them": [
+          "Proprietary"
+        ],
+        "us": "Apache-2.0"
+      },
+      {
+        "area": "Models",
+        "them": [
+          "Gemini in the app and Workflow Builder; other models only in custom agents on Agent Platform"
+        ],
+        "us": "28 providers in every agent, including local"
+      },
+      {
+        "area": "Who uses it",
+        "them": [
+          "Employees with a seat"
+        ],
+        "us": "Employees, customers and systems, on over a dozen surfaces"
+      },
+      {
+        "area": "Surfaces",
+        "them": [
+          "Web app, mobile app, Slack"
+        ],
+        "us": "Web chat, widget, hosted page, API, Slack, Teams, WhatsApp, Telegram, Mattermost, Discord, Matrix, SMS, email, iMessage and telephone calls"
+      },
+      {
+        "area": "Building",
+        "them": [
+          "Workflow Builder; custom and partner agents on Standard and Plus"
+        ],
+        "us": "The Builder, for every agent"
+      },
+      {
+        "area": "Limits",
+        "them": [
+          "Daily pooled quotas, such as one new agent a day on Standard"
+        ],
+        "us": "A budget per agent and per organization, checked before each model request"
+      },
+      {
+        "area": "Spend control",
+        "them": [
+          "Monthly spend limits on the billing account"
+        ],
+        "us": "Budgets per agent, alerts to the people you choose"
+      },
+      {
+        "area": "Pricing",
+        "them": [
+          "Per seat, by edition (Business, Standard, Plus, Frontline) or pay-as-you-go; Google's pages no longer list prices, and Plus has a 30-day trial"
+        ],
+        "us": "No licence or seat fee when you run it; you pay for models and infrastructure. Or $29 per person a month for a private server we run"
+      }
+    ],
+    "further": [
+      {
+        "title": "Every model, in every agent",
+        "body": [
+          "In Gemini Enterprise the app and Workflow Builder use Gemini models. Claude, Mistral and open-weight models are available only for custom agents built on Google's Agent Platform. In AgenticOS any agent can use any of the 28 providers, including Gemini and Vertex, and switch with one model profile."
+        ]
+      },
+      {
+        "title": "Agents beyond the employee's seat",
+        "body": [
+          "Gemini Enterprise serves employees through its own apps and Slack. Google's pages list no public widget or end-user API. An AgenticOS agent can also answer website visitors through a widget, anyone through a hosted page, your systems through the HTTP API, and chat users in Telegram or Mattermost."
+        ]
+      },
+      {
+        "title": "No quotas on building",
+        "body": [
+          "Standard edition allows one new agent a day across the pooled project, and Plus ten. AgenticOS has no seat fee and no creation quota. An agent costs what its model calls cost, capped by its budget."
+        ]
+      },
+      {
+        "title": "Governance that is the same for every agent",
+        "body": [
+          "In Gemini Enterprise, custom, partner and A2A agents and controls such as VPC-SC and CMEK need Standard or Plus. In AgenticOS every agent goes through the same runner, with the same permissions, approvals, budget checks and audit log, whatever surface starts it."
+        ]
+      },
+      {
+        "title": "Data where you decide",
+        "body": [
+          "Gemini Enterprise offers residency in the regions Google supports. AgenticOS keeps conversations, documents and vectors in your Postgres. With a self-hosted model, the whole path stays on your network."
+        ]
+      }
+    ],
+    "enough": [
+      "The main need is permission-aware search across Google Workspace, Microsoft 365 and many SaaS tools, with actions.",
+      "You want Google's own agents, such as Deep Research and Gemini Notebook.",
+      "Your organization runs on Google Cloud and governs through its IAM, audit logs and Model Armor."
+    ],
+    "together": [],
+    "trial": [
+      "Build the same document agent in Workflow Builder and in AgenticOS. Then switch each to a non-Gemini model, and publish it to someone without a seat."
+    ],
+    "faq": [
+      {
+        "q": "Is AgenticOS an alternative to Google Gemini Enterprise?",
+        "a": "For agents your organization owns and publishes, yes. AgenticOS runs on your infrastructure, uses any model in every agent and answers customers as well as employees. For enterprise search across Google Workspace and Microsoft 365, Gemini Enterprise fits better."
+      },
+      {
+        "q": "Can AgenticOS use Gemini models?",
+        "a": "Yes, through Google Gemini or Vertex AI model profiles, two of the 28 providers AgenticOS supports."
+      },
+      {
+        "q": "Does AgenticOS limit how many agents you can create?",
+        "a": "No. There is no seat fee and no creation quota. An agent costs what its model calls cost, up to its budget."
+      },
+      {
+        "q": "Where does AgenticOS store data?",
+        "a": "In stores you run, wherever you deploy it: conversations, documents and vectors in Postgres, and files in a media volume or your S3 bucket. With a self-hosted model, prompts do not leave your network."
+      }
+    ]
+  },
+  "microsoft-agent-365": {
+    "checked": "21 October 2026",
+    "glance": [
+      {
+        "area": "What you get",
+        "them": [
+          "A control plane over agents built elsewhere"
+        ],
+        "us": "The builder, the runtime and the governance in one layer"
+      },
+      {
+        "area": "Where it runs",
+        "them": [
+          "Microsoft's cloud"
+        ],
+        "us": "Your infrastructure, or a private server we run for you"
+      },
+      {
+        "area": "Source",
+        "them": [
+          "Proprietary"
+        ],
+        "us": "Apache-2.0"
+      },
+      {
+        "area": "Identity",
+        "them": [
+          "Microsoft Entra ID"
+        ],
+        "us": "OIDC single sign-on, LDAP and Kerberos, including Entra ID"
+      },
+      {
+        "area": "Policy and audit",
+        "them": [
+          "Purview, data loss prevention, lifecycle"
+        ],
+        "us": "Roles and per-resource grants, approvals, budgets before each model request, a tamper-evident audit log"
+      },
+      {
+        "area": "Models",
+        "them": [
+          "Through the agents it governs"
+        ],
+        "us": "28 providers, including local models"
+      },
+      {
+        "area": "Pricing",
+        "them": [
+          "Microsoft 365 licensing"
+        ],
+        "us": "No licence or seat fee when you run it; you pay for models and infrastructure. Or $29 per person a month for a private server we run"
+      }
+    ],
+    "further": [
+      {
+        "title": "Governance where the agent runs",
+        "body": [
+          "A control plane watches agents that run elsewhere. AgenticOS checks the budget and the approval in the same process that calls the model and the tool, so a rule is enforced at the moment it matters, not reported afterwards."
+        ]
+      },
+      {
+        "title": "Outside one vendor's cloud",
+        "body": [
+          "Agent 365 lives in Microsoft's cloud and its licensing. AgenticOS runs where you deploy it, signs in through your directory - Entra ID included - and works with any of 28 model providers."
+        ]
+      },
+      {
+        "title": "Open to read and extend",
+        "body": [
+          "AgenticOS is Apache-2.0. An auditor can read how a rule is enforced, and an engineer can add a capability in typed Python."
+        ]
+      }
+    ],
+    "enough": [
+      "Your company standardises on Microsoft 365, and your agents are built in Copilot Studio or Microsoft's products.",
+      "You need one inventory of agents across Microsoft tools with Purview's policies.",
+      "Your agents must be governed inside Microsoft 365 with Entra and Purview. AgenticOS answers in Microsoft Teams, but governs its agents in its own console and audit log."
+    ],
+    "together": [],
+    "trial": [],
+    "faq": [
+      {
+        "q": "Is AgenticOS an alternative to Microsoft Agent 365?",
+        "a": "For a company that wants its agents built, run and governed in one place it controls, yes. Agent 365 governs agents across Microsoft's estate; AgenticOS is the layer that builds and runs them, with the rules in the same place."
+      },
+      {
+        "q": "Can AgenticOS sign in with Microsoft Entra ID?",
+        "a": "Yes. AgenticOS signs in through OIDC, and Entra ID is an OIDC provider; directory groups map to roles."
+      }
+    ]
+  },
+  "viktor": {
+    "checked": "21 October 2026",
+    "glance": [
+      {
+        "area": "What you get",
+        "them": [
+          "One shared \"AI employee\" per workspace"
+        ],
+        "us": "Any number of agents, each a versioned spec"
+      },
+      {
+        "area": "Where it runs",
+        "them": [
+          "Viktor's cloud, US-hosted by default"
+        ],
+        "us": "Your infrastructure, or a private server we run for you"
+      },
+      {
+        "area": "Source",
+        "them": [
+          "Proprietary"
+        ],
+        "us": "Apache-2.0"
+      },
+      {
+        "area": "Models",
+        "them": [
+          "OpenAI, Anthropic, Google and xAI models in a picker; your own OpenRouter key"
+        ],
+        "us": "28 providers, including Ollama and LiteLLM on your own hardware"
+      },
+      {
+        "area": "Knowledge",
+        "them": [
+          "Workspace memory and connected tools"
+        ],
+        "us": "Document collections in your Postgres, with five sync connectors"
+      },
+      {
+        "area": "Surfaces",
+        "them": [
+          "Slack, Teams, Discord, its own email inbox, web, desktop and mobile apps, API"
+        ],
+        "us": "Web chat, widget, hosted page, API, Slack, Teams, WhatsApp, Telegram, Mattermost, Discord, Matrix, SMS, email, iMessage and telephone calls"
+      },
+      {
+        "area": "Access",
+        "them": [
+          "Workspace level; its pages differ on role-based access"
+        ],
+        "us": "Six built-in roles, custom roles and per-resource grants, per organization"
+      },
+      {
+        "area": "Spend control",
+        "them": [
+          "The credit pool with a monthly cap on auto top-ups; per-user caps on Enterprise"
+        ],
+        "us": "A monthly budget per agent and per organization, checked before each model request"
+      },
+      {
+        "area": "Pricing",
+        "them": [
+          "Free with up to $100 of credits; Team $100 a month for 40,000 shared credits; Enterprise custom"
+        ],
+        "us": "No licence or seat fee when you run it; you pay for models and infrastructure. Or $29 per person a month for a private server we run"
+      },
+      {
+        "area": "Compliance evidence",
+        "them": [
+          "SOC 2 Type 1; Type II and ISO 27001 in progress"
+        ],
+        "us": "Your controls on your infrastructure"
+      }
+    ],
+    "further": [
+      {
+        "title": "Many agents, each with a job",
+        "body": [
+          "Viktor is one teammate that the whole workspace shares. In AgenticOS each agent is built for its own task, such as an HR policy agent, a sales assistant or a support triage agent. Each one has its own instructions, capabilities, knowledge collections and budget.",
+          "An agent's spec is versioned on publish and exports as YAML into your git repository. Named environments let you test a version in staging before production answers with it."
+        ]
+      },
+      {
+        "title": "Access decided per agent and per person",
+        "body": [
+          "Viktor's homepage FAQ, checked on 21 October 2026, says all team members on a plan share one Viktor instance and context, and that a connected tool can be shared with the whole team or, in Slack workspaces, kept private. Its enterprise page lists role-based access. Ask which applies to your contract.",
+          "In AgenticOS, access comes from the permission catalog, and grants share one agent, skill or collection with a person or a group. An MCP binding can use each person's own account rather than one shared login. A linked Slack user runs as themselves."
+        ]
+      },
+      {
+        "title": "A budget per agent, not only a credit pool",
+        "body": [
+          "Viktor bills a workspace credit pool, and states that credits map to what model providers charge. AgenticOS has no credits. Each agent has a monthly budget checked before each model request. A failed run still records its spend, and an alert tells the people you choose when an agent reaches its cap."
+        ]
+      },
+      {
+        "title": "Your data stays where you put it",
+        "body": [
+          "Viktor is hosted in the US. Its pages differ on EU residency and configurable retention, so confirm both in writing. AgenticOS stores conversations, documents and vectors in your own Postgres. You set retention per class. With a local model, nothing needs to leave your network."
+        ]
+      },
+      {
+        "title": "Knowledge you can inspect",
+        "body": [
+          "Viktor learns from conversations and connected tools. AgenticOS adds managed document collections: you choose the parser and chunking per collection. You can sync from Google Drive, S3, SharePoint or OneDrive, a website or a git repository. A sync removes documents the source no longer lists."
+        ]
+      }
+    ],
+    "enough": [
+      "You want one assistant in Slack or Teams with no infrastructure to run.",
+      "Its catalog of more than 9,800 tools and its code sandbox cover your tasks.",
+      "Credit billing and US hosting meet your requirements.",
+      "You want one teammate that starts working in minutes without anyone running a server, with thousands of ready integrations. AgenticOS covers Microsoft Teams, email and telephone calls too, but you deploy and operate it."
+    ],
+    "together": [],
+    "trial": [
+      "Use the same handbook. Compare source access, the actual answer, a missing-policy question and a source update. Check which identity can retrieve the source, and how access is removed when someone leaves.",
+      "Then run a second agent for a different team in each product. Check whether it can see the first team's integrations and memory. That second agent is where a workspace teammate and an agent platform differ most."
+    ],
+    "faq": [
+      {
+        "q": "Is AgenticOS an alternative to Viktor?",
+        "a": "Yes, if you want more than one shared assistant. AgenticOS runs many agents, each with its own instructions, access, knowledge and budget, on your own infrastructure. Viktor is quicker to start in Slack or Teams and runs in its own cloud."
+      },
+      {
+        "q": "Can AgenticOS answer in Slack like Viktor?",
+        "a": "Yes. A published agent answers in Slack, and a linked user runs as themselves. AgenticOS also answers in Microsoft Teams, Telegram, Mattermost, Discord, Matrix, SMS, email, iMessage, a website widget, a hosted page and the HTTP API, and takes telephone calls."
+      },
+      {
+        "q": "How does pricing compare?",
+        "a": "Viktor sells workspace credits: Team is $100 a month for 40,000, shared across the workspace. AgenticOS has no licence fee: you pay model providers directly, and each agent has its own monthly budget."
+      },
+      {
+        "q": "Where is the data stored?",
+        "a": "Viktor says it is US-hosted by default, with EU residency offered on Enterprise contracts on one page and on its roadmap on another. AgenticOS stores conversations, documents and vectors in your own Postgres, wherever you deploy it."
+      }
+    ]
+  },
+  "claude-code": {
+    "checked": "21 October 2026",
+    "glance": [
+      {
+        "area": "Who it is for",
+        "them": [
+          "Software developers"
+        ],
+        "us": "Business teams who configure agents, and the engineers who extend them"
+      },
+      {
+        "area": "What it works on",
+        "them": [
+          "A code repository and a shell"
+        ],
+        "us": "Company documents, tools and systems, through capabilities and MCP"
+      },
+      {
+        "area": "Where it runs",
+        "them": [
+          "Developer machines; cloud sessions on Anthropic's infrastructure or your own"
+        ],
+        "us": "Your infrastructure, as a shared service"
+      },
+      {
+        "area": "Source",
+        "them": [
+          "Proprietary: \"All rights reserved\""
+        ],
+        "us": "Apache-2.0"
+      },
+      {
+        "area": "Models",
+        "them": [
+          "Claude only, through Anthropic, Amazon Bedrock, Claude Platform on AWS, Google Cloud's Agent Platform (formerly Vertex AI) or Microsoft Foundry"
+        ],
+        "us": "28 providers, Claude included"
+      },
+      {
+        "area": "End users",
+        "them": [
+          "The developer at the keyboard"
+        ],
+        "us": "Employees, customers and systems, on over a dozen surfaces"
+      },
+      {
+        "area": "Approvals",
+        "them": [
+          "The developer, or a classifier in auto mode"
+        ],
+        "us": "A person with approvals:decide, from a shared queue"
+      },
+      {
+        "area": "Spend control",
+        "them": [
+          "Plan allowance, usage credits with spend limits, or API billing; --max-budget-usd per run in print mode"
+        ],
+        "us": "A monthly budget per agent and per organization"
+      },
+      {
+        "area": "Pricing",
+        "them": [
+          "Included in Pro, Max, Team and Enterprise; Anthropic cites $150–250 per developer per month on API billing"
+        ],
+        "us": "No licence or seat fee when you run it; you pay for models and infrastructure. Or $29 per person a month for a private server we run"
+      }
+    ],
+    "further": [
+      {
+        "title": "An agent for people who never open a terminal",
+        "body": [
+          "Claude Code has no business-user builder and no publish flow for non-developers. Its Channels feature, in research preview, pushes events into a developer's own running session; it does not publish an agent to other people. In AgenticOS a business owner writes instructions, switches on capabilities, binds a knowledge collection and publishes a version. The same agent then answers in web chat, a widget, Slack, Microsoft Teams, Telegram, Mattermost, email, SMS and the API."
+        ]
+      },
+      {
+        "title": "Governance that sits on the server",
+        "body": [
+          "Anthropic says Claude Code's server-managed settings are \"a client-side control, not a security boundary\", and that a user who points it at another provider bypasses them. Anthropic recommends MDM delivery when stronger enforcement is needed.",
+          "In AgenticOS every rule lives on the server: permissions, budgets, approvals and the audit log. An agent cannot reach a capability that is switched off, whatever its instructions say."
+        ]
+      },
+      {
+        "title": "Many providers, one switch",
+        "body": [
+          "Claude Code runs Claude models. AgenticOS lets each agent use the model that fits the task and the budget: a frontier model for analysis, a cheaper one for triage, a local one for sensitive data. A model profile moves every agent using it in one change."
+        ]
+      },
+      {
+        "title": "Company knowledge, not only the repository",
+        "body": [
+          "Claude Code's context comes from the repository, CLAUDE.md files, skills and MCP servers. AgenticOS adds managed document collections with sync from Drive, S3, SharePoint, websites and git, skills and context files shared across agents."
+        ]
+      }
+    ],
+    "enough": [
+      "The work is software: features, fixes, reviews, refactors and CI tasks.",
+      "Its permission modes, OS-level sandbox, hooks and subagents are what you want at a developer's desk.",
+      "One developer at a time decides what the agent may do."
+    ],
+    "together": [
+      "AgenticOS is extended in typed Python, and Claude Code is good at writing it. A capability that Claude Code helps an engineer write, test and review becomes a switch in everybody's Builder once it merges. The repository ships agent skills and rules for exactly this work.",
+      "A spec also exports as YAML, so Claude Code can review a change to an agent in a pull request like any other file.",
+      "The two also meet at run time. An agent with the coding agent capability hands software work to Claude Code in its own sandbox, and each step shows up in the chat as it happens, so a business user can ask for a page or a script without opening a terminal. In the other direction, AgenticOS is an MCP server: Claude Code connects by signing in and can list and run the company's agents, read their runs and search their knowledge bases."
+    ],
+    "trial": [
+      "Give the same task to both: answer a question from the shared handbook. Then give the answer to a colleague outside engineering. Claude Code needs them to install it and sign in. AgenticOS needs a hosted page link or a Slack mention."
+    ],
+    "faq": [
+      {
+        "q": "Is AgenticOS an alternative to Claude Code?",
+        "a": "No, they do different jobs. Claude Code is a coding agent for developers. AgenticOS is a platform for the agents the rest of the company uses. Many teams use both, and an AgenticOS agent can hand coding work to Claude Code."
+      },
+      {
+        "q": "Can Claude Code help build on AgenticOS?",
+        "a": "Yes. AgenticOS is extended in typed Python, and a capability written with Claude Code's help becomes available in every agent builder once merged. The repository includes agent skills and rules for that work."
+      },
+      {
+        "q": "Can AgenticOS agents use Claude models?",
+        "a": "Yes, through the Anthropic API or Amazon Bedrock, two of the 28 providers AgenticOS supports."
+      },
+      {
+        "q": "Is Claude Code open source?",
+        "a": "No. Its repository states \"All rights reserved\", and use is under Anthropic's Commercial Terms. AgenticOS is Apache-2.0."
+      }
+    ]
+  },
+  "codex": {
+    "checked": "21 October 2026",
+    "glance": [
+      {
+        "area": "Who it is for",
+        "them": [
+          "Software engineers"
+        ],
+        "us": "Business teams who configure agents, and the engineers who extend them"
+      },
+      {
+        "area": "What it works on",
+        "them": [
+          "A code repository and a shell"
+        ],
+        "us": "Company documents, tools and systems"
+      },
+      {
+        "area": "Where it runs",
+        "them": [
+          "Developer machines; cloud tasks in OpenAI-managed containers"
+        ],
+        "us": "Your infrastructure, as a shared service"
+      },
+      {
+        "area": "Source",
+        "them": [
+          "CLI Apache-2.0; cloud, review and ChatGPT app proprietary"
+        ],
+        "us": "Apache-2.0"
+      },
+      {
+        "area": "Models",
+        "them": [
+          "OpenAI with a ChatGPT sign-in; the CLI also takes Ollama, LM Studio, Bedrock and custom providers"
+        ],
+        "us": "28 providers, set per model profile"
+      },
+      {
+        "area": "End users",
+        "them": [
+          "The developer"
+        ],
+        "us": "Employees, customers and systems, on over a dozen surfaces"
+      },
+      {
+        "area": "Approvals",
+        "them": [
+          "Sandbox modes and approval policies at the developer's desk"
+        ],
+        "us": "A person with approvals:decide, from a shared queue"
+      },
+      {
+        "area": "Spend control",
+        "them": [
+          "Limits per five-hour window on Plus and Standard Business seats, and credits shared with ChatGPT Work"
+        ],
+        "us": "A monthly budget per agent and per organization"
+      },
+      {
+        "area": "Pricing",
+        "them": [
+          "Included in every ChatGPT plan, Free to Enterprise; OpenAI estimates $100–$200 per developer per month on credits"
+        ],
+        "us": "No licence or seat fee when you run it; you pay for models and infrastructure. Or $29 per person a month for a private server we run"
+      }
+    ],
+    "further": [
+      {
+        "title": "Agents for people outside engineering",
+        "body": [
+          "Codex cloud features need a ChatGPT plan, and its users are developers. For company agents, OpenAI points to ChatGPT workspace agents instead. AgenticOS gives a business team the whole path: instructions, capabilities, knowledge, a budget, a published version and over a dozen surfaces."
+        ]
+      },
+      {
+        "title": "Rules that hold for everyone at once",
+        "body": [
+          "Codex enforces sandbox and approval policies on each developer's machine, with a managed requirements.toml for fleets. AgenticOS enforces them once, on the server. Permissions, budgets, approvals and the audit log apply to every run, whichever surface started it."
+        ]
+      },
+      {
+        "title": "Any model with every feature",
+        "body": [
+          "The Codex CLI can use other providers, but its cloud tasks, code review and Slack need a ChatGPT sign-in and OpenAI models. In AgenticOS every provider reaches the same platform: 28 providers, fallbacks, and cost recorded for every run of every agent."
+        ]
+      },
+      {
+        "title": "Code execution as a governed capability",
+        "body": [
+          "Codex runs commands in an OS sandbox on the developer's machine or in a cloud container. AgenticOS gives agents Calculations, a Monty interpreter with no network or filesystem, and a Sandbox workspace in sibling containers. Both are switched on per agent, with limits and an approval setting."
+        ]
+      }
+    ],
+    "enough": [
+      "The work is software: parallel cloud tasks, pull request reviews and CLI work in a repository.",
+      "You want an open-source coding CLI with OS-enforced sandboxing and network off by default.",
+      "Your developers already have ChatGPT seats."
+    ],
+    "together": [
+      "An engineer can use Codex to write, test and review a new capability: typed Python with tests, in a repository whose contributor rules are written down. Once merged, it is available to every agent builder in the organization. An agent spec exports as YAML, so Codex can review an agent change in a pull request too.",
+      "The two also meet at run time. An agent with the coding agent capability hands software work to Codex in its own sandbox, signed in with an OpenAI API key or a ChatGPT sign-in, and each step shows up in the chat as it happens. In the other direction, AgenticOS is an MCP server, so Codex can list and run the company's agents, read their runs and search their knowledge bases."
+    ],
+    "trial": [
+      "Give both the shared handbook question. Then give the answer to a colleague who does not code, and check what each needs before they can ask their own question."
+    ],
+    "faq": [
+      {
+        "q": "Is AgenticOS an alternative to OpenAI Codex?",
+        "a": "No, they solve different problems. Codex is a coding agent for developers. AgenticOS is a platform for governed agents that business teams build and everyone uses, and an AgenticOS agent can hand coding work to Codex."
+      },
+      {
+        "q": "Is OpenAI Codex open source?",
+        "a": "The Codex CLI is Apache-2.0. Codex cloud, code review and the ChatGPT app are proprietary services. AgenticOS is Apache-2.0 as a whole."
+      },
+      {
+        "q": "Can Codex help extend AgenticOS?",
+        "a": "Yes. An engineer can use Codex to write and review a new capability in typed Python. Once merged, it is a switch in every agent builder."
+      },
+      {
+        "q": "Can AgenticOS agents run code?",
+        "a": "Yes. Calculations runs Python with no network or filesystem, and the Sandbox gives an agent a workspace in isolated containers. Both are switched on per agent."
+      }
+    ]
+  },
+  "opencode": {
+    "checked": "21 October 2026",
+    "glance": [
+      {
+        "area": "Who it is for",
+        "them": [
+          "A developer, in a repository"
+        ],
+        "us": "An organization: business teams, end users and engineers"
+      },
+      {
+        "area": "Where it runs",
+        "them": [
+          "The developer's machine; opencode serve for a local HTTP server"
+        ],
+        "us": "A shared service on your infrastructure"
+      },
+      {
+        "area": "Source",
+        "them": [
+          "MIT"
+        ],
+        "us": "Apache-2.0"
+      },
+      {
+        "area": "Models",
+        "them": [
+          "75+ providers through Models.dev, including local"
+        ],
+        "us": "28 providers, including local"
+      },
+      {
+        "area": "Users and access",
+        "them": [
+          "One user; Console workspaces have owners, admins and members"
+        ],
+        "us": "Organizations, six built-in roles, custom roles, per-resource grants"
+      },
+      {
+        "area": "Approvals",
+        "them": [
+          "allow, ask or deny per tool, answered at the keyboard"
+        ],
+        "us": "A person with approvals:decide, from a shared queue"
+      },
+      {
+        "area": "Spend control",
+        "them": [
+          "Monthly budgets for a Console workspace and each member"
+        ],
+        "us": "A budget per agent and per organization, checked before each model request"
+      },
+      {
+        "area": "Audit",
+        "them": [
+          "Not documented"
+        ],
+        "us": "Tamper-evident audit log"
+      },
+      {
+        "area": "Pricing",
+        "them": [
+          "Free; optional pay-as-you-go Console credits, Go at $10 or Go Plus at $40 a month; Enterprise per seat"
+        ],
+        "us": "No licence or seat fee when you run it; you pay for models and infrastructure. Or $29 per person a month for a private server we run"
+      }
+    ],
+    "further": [
+      {
+        "title": "Built for many people, not one",
+        "body": [
+          "OpenCode stores provider keys in a file on the developer's machine and has no user or role model in the open-source tool. AgenticOS has organizations, roles and grants, and directory sign-in. Keys sit in a vault sealed per organization and are never returned by an endpoint."
+        ]
+      },
+      {
+        "title": "Agents that serve end users",
+        "body": [
+          "OpenCode's surfaces are for the developer: TUI, desktop, IDE and a local server. An AgenticOS agent answers people who never install anything, through a widget, a hosted page, Slack, Telegram or Mattermost, or the HTTP API."
+        ]
+      },
+      {
+        "title": "Governance recorded on the server",
+        "body": [
+          "OpenCode's permissions protect the developer's machine. AgenticOS records every run with its version, surface, cost and status in run history. Budgets stop an agent before the next model request, and the audit log records who changed what."
+        ]
+      },
+      {
+        "title": "Knowledge beyond the repository",
+        "body": [
+          "OpenCode reads the repository and whatever MCP servers return. AgenticOS keeps company documents in collections with per-collection parsing and sync from Drive, S3, SharePoint, websites and git."
+        ]
+      }
+    ],
+    "enough": [
+      "A developer wants an open-source coding agent with a free choice of provider.",
+      "The work is in a repository, and the person at the keyboard decides.",
+      "You want the agent to run entirely on the developer's own machine."
+    ],
+    "together": [
+      "A developer can use OpenCode with any model to write a new capability for AgenticOS. Once merged, business teams switch it on in their agents."
+    ],
+    "trial": [
+      "Answer the shared handbook question in both. Then hand the result to five colleagues and check who can ask a follow-up, what it costs, and what record remains."
+    ],
+    "faq": [
+      {
+        "q": "Is AgenticOS an alternative to OpenCode?",
+        "a": "Not for coding in a repository. OpenCode is a coding agent for one developer. AgenticOS is a platform for many agents and many users, with roles, budgets and audit logs."
+      },
+      {
+        "q": "Are OpenCode and AgenticOS both open source?",
+        "a": "Yes. OpenCode is MIT and AgenticOS is Apache-2.0, and both can use local models."
+      },
+      {
+        "q": "Can AgenticOS agents be shared with people who do not code?",
+        "a": "Yes. They answer through a widget, a hosted page, Slack, Microsoft Teams, Telegram, Mattermost, email or the HTTP API, with nothing to install."
+      },
+      {
+        "q": "Can OpenCode help build AgenticOS capabilities?",
+        "a": "Yes. A capability is typed Python in the repository, and OpenCode can help write and test it with any model."
+      }
+    ]
+  },
+  "openclaw": {
+    "checked": "21 October 2026",
+    "glance": [
+      {
+        "area": "What you get",
+        "them": [
+          "One personal agent; NemoClaw hardens it for companies"
+        ],
+        "us": "Any number of agents, each a versioned spec, for many teams"
+      },
+      {
+        "area": "Who builds",
+        "them": [
+          "The person who runs it, in files and skills"
+        ],
+        "us": "Anyone with the right role, in a browser; engineers extend it in Python"
+      },
+      {
+        "area": "Where it runs",
+        "them": [
+          "Your machine or server"
+        ],
+        "us": "Your infrastructure, or a private server we run for you"
+      },
+      {
+        "area": "Source",
+        "them": [
+          "Open source; NemoClaw is NVIDIA's distribution"
+        ],
+        "us": "Apache-2.0"
+      },
+      {
+        "area": "Skills",
+        "them": [
+          "Community skills"
+        ],
+        "us": "Skills from a gallery or your own, bound per agent; 4,700+ MCP servers"
+      },
+      {
+        "area": "Governance",
+        "them": [
+          "Minimal in OpenClaw; credential isolation, audit and RBAC in NemoClaw"
+        ],
+        "us": "Six built-in roles, custom roles and per-resource grants, approvals, budgets before each model request, a tamper-evident audit log"
+      },
+      {
+        "area": "Multi-tenant",
+        "them": [
+          "One person"
+        ],
+        "us": "Organizations isolated in one deployment"
+      }
+    ],
+    "further": [
+      {
+        "title": "Built for a company, not a person",
+        "body": [
+          "OpenClaw is one person's assistant. AgenticOS runs organizations with roles and grants, so an HR agent, a sales agent and a support agent live side by side, each visible to the people it is for."
+        ]
+      },
+      {
+        "title": "Governance in the open-source product",
+        "body": [
+          "Reporting on OpenClaw counted tens of thousands of instances exposed to the internet and community skills with security flaws, which is the gap NemoClaw exists to close. In AgenticOS, approvals, budgets, the vault and the audit log are in the Apache-2.0 product, and the sandbox runs code apart from the platform."
+        ]
+      },
+      {
+        "title": "Built in a browser",
+        "body": [
+          "An OpenClaw assistant is configured in files. An AgenticOS agent is built in the console - instructions, model, tools, knowledge, budget - and published in versions that answer in web chat, Slack, Microsoft Teams, Telegram, Mattermost, email, SMS, a widget and the API."
+        ]
+      }
+    ],
+    "enough": [
+      "You want one personal assistant on your own machine, and you are comfortable securing it yourself.",
+      "Its community skills cover what you need.",
+      "For a company deployment of OpenClaw itself, NemoClaw adds the controls AgenticOS ships with."
+    ],
+    "together": [],
+    "trial": [],
+    "faq": [
+      {
+        "q": "Is AgenticOS like OpenClaw?",
+        "a": "Both are open source and run on your own infrastructure. OpenClaw is one personal agent; AgenticOS runs many agents for a company's teams, with roles, budgets, approvals and an audit log built in."
+      },
+      {
+        "q": "Is AgenticOS an alternative to NemoClaw?",
+        "a": "For a company that wants governed agents it hosts itself, yes. NemoClaw hardens one personal agent for enterprise use; AgenticOS is built around many agents, teams and permissions from the start."
+      }
+    ]
   }
 };

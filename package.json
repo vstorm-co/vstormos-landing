@@ -8,6 +8,7 @@
     "build": "next build",
     "preview": "bunx serve@14.2.4 out -l 3100",
     "typecheck": "tsc --noEmit",
+    "gen:og": "node scripts/gen-og.mjs",
     "gen:logos": "node scripts/gen-logos.mjs",
     "gen:contributors": "node scripts/gen-contributors.mjs"
   },
@@ -23,6 +24,7 @@
     "@types/node": "^26.6.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.1",
     "simple-icons": "13.21.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3"

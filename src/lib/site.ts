@@ -21,3 +21,6 @@ export function asset(path: string): string {
 export function assetSet(set: string): string {
   return set.replace(/(^|,\s*)\//g, `$1${BASE_PATH}/`);
 }
+
+/** The day the site's content last changed in a way a reader would notice; not the time a host rebuilds the same pages. */
+export const CONTENT_UPDATED = "2026-12-29";
