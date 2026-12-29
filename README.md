@@ -142,6 +142,7 @@ src/
     home/             sections only the home page has
     folders/          the stacked folders: apps, tables, workflows, visuals, routines
     pages/            parts of the subpages
+    scenes/           plays the drawn scenes: loading, cropping, scroll progress
     shared/           agents, pricing, buttons, product fragments and the page frame
     nav.tsx, footer.tsx, brand-icon.tsx, logo.tsx
   content.ts          copy, figures and links
@@ -150,7 +151,8 @@ src/
   rivals.ts           their logos and groups
   lib/                base path helper, small hooks, generated logo and contributor tables
 public/
-  art/                the pixel skies, sun and moon
+  art/                the night sky of the 404 page
+  scenes/             the drawn scenes: kit.js is shared, each other file is one scene
   logos/rivals/       logos of the compared products
   images/             the social card
   screens/            screenshots of the AgenticOS console (demo organizations)

@@ -1,0 +1,5 @@
+(function(){
+const A=window.AOS;
+const {R}=A.parts;
+window.SCENES["dots"]={still:2,soft:.9,make:({W,H,m})=>{const G=m?26:32,P=[];for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G)P.push({x,y,dx:0,dy:0,vx:0,vy:0});let rip=[],nx=1;return{tap(p){rip.push({x:p.x,y:p.y,t:0})},frame(c,{t,dt,p}){nx-=dt;if(nx<0){nx=5.5;rip.push({x:R(t)*W,y:R(t+3)*H*.8,t:0})}for(const r of rip)r.t+=dt;rip=rip.filter(r=>r.t<2.2);const f=Math.min(2,dt*60),B=[[],[],[],[],[]];for(const q of P){let ax=0,ay=0;if(p.on){const a=q.x+q.dx-p.x,b=q.y+q.dy-p.y,d=Math.hypot(a,b)+1;if(d<170){const k=(1-d/170)*1.5;ax+=a/d*k;ay+=b/d*k}}for(const r of rip){const a=q.x-r.x,b=q.y-r.y,d=Math.hypot(a,b)+1,z=Math.abs(d-r.t*400);if(z<90){const k=(1-z/90)*.95*(1-r.t/2.2);ax+=a/d*k;ay+=b/d*k}}q.vx=(q.vx+(ax-q.dx*.07)*f)*.86;q.vy=(q.vy+(ay-q.dy*.07)*f)*.86;q.dx+=q.vx*f;q.dy+=q.vy*f;const s=Math.hypot(q.dx,q.dy);if(s>1.5)B[Math.min(4,Math.floor(s/5))].push(q)}const K=["#c6cfe5","#b9cbf8","#c8c3f6","#efbfd6","#aaa3f0"];B.forEach((b,i)=>{c.fillStyle=K[i];c.beginPath();for(const q of b){const x=q.x+q.dx,y=q.y+q.dy,r=1.7+i*.55;c.moveTo(x+r,y);c.arc(x,y,r,0,7)}c.fill()})}}}};
+})();

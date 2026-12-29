@@ -1,0 +1,20 @@
+(function(){
+const A=window.AOS;
+window.SCENES.plane={still:4.6,make(){
+const PT=[[250,560],[420,330],[640,300],[820,420],[700,560],[560,470],[660,330],[900,300],[1060,420],[1030,520]];const pos=u=>{u=A.clamp(u)*(PT.length-1);const i=Math.min(PT.length-2,Math.floor(u)),f=u-i,a=PT[Math.max(0,i-1)],b=PT[i],c=PT[i+1],d=PT[Math.min(PT.length-1,i+2)];return[0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*f+(2*a[k]-5*b[k]+4*c[k]-d[k])*f*f+(3*b[k]-a[k]-3*c[k]+d[k])*f*f*f))};
+const HELP=[[420,650,3,.13],[690,676,1,.47],[930,650,2,.78]];let extra=[],off=0;this.poke=(p)=>{for(let i=0;i<5;i++)extra.push({x:p.x,y:p.y,a:-1.2+i*.5+A.rnd(p.x+i)*.3,l:2.4,s:320+A.rnd(p.y+i)*220})};
+return(c,{t,dt,p})=>{for(let i=0;i<8;i++){const w=130+A.rnd(i)*150,x=(A.rnd(i*3)*1700+t*(14+i*3))%1700-240,y=190+A.rnd(i+9)*430;c.fillStyle="rgba(255,255,255,.62)";A.rr(c,x,y,w,50,25);c.fill();A.rr(c,x+w*.25,y-26,w*.45,56,28);c.fill()}
+ const T=10,u=this.progress!=null?.3+this.progress*8.3:t%T,fold=A.smooth((u-1.3)/1),fly=A.clamp((u-2.3)/4),un=A.smooth((u-6.3)/.7);
+ const plane=(x,y,a,s,flap,col="#fff")=>{c.save();c.translate(x,y);c.rotate(a);c.scale(s,s*(Math.cos(a)<0?-1:1));c.shadowColor="rgba(30,50,110,.25)";c.shadowBlur=18;c.shadowOffsetY=12;c.fillStyle=col;c.beginPath();c.moveTo(74,0);c.lineTo(-62,-40-flap*10);c.lineTo(-34,-2);c.closePath();c.fill();c.shadowColor="transparent";c.fillStyle="#c9d5ee";c.beginPath();c.moveTo(74,0);c.lineTo(-34,-2);c.lineTo(-40,26);c.closePath();c.fill();c.fillStyle="#e8eefb";c.beginPath();c.moveTo(74,0);c.lineTo(-22,2);c.lineTo(-66,26+flap*8);c.closePath();c.fill();c.restore()};
+ if(fly>0&&u<9.4){c.save();c.strokeStyle="#4f3fd9";c.lineWidth=4;c.lineCap="round";c.setLineDash([2,14]);c.globalAlpha=.55*(1-A.smooth((u-8.6)/.7));c.beginPath();for(let i=0;i<=80*fly;i++){const q=pos(i/80);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.stroke();c.restore()}
+ const P=pos(fly),Q=pos(Math.min(1,fly+.012)),Pp=pos(Math.max(0,fly-.012));
+ HELP.forEach((h,i)=>{const d=(fly-h[3])*4,on=d>0&&d<.8,hop=on?Math.sin(d/.8*3.14)*92:0;c.fillStyle="rgba(30,50,110,.14)";c.beginPath();c.ellipse(h[0],h[1]+58,50-hop*.2,8,0,0,7);c.fill();const n=u<2.3?[250,520]:P;A.agent(c,h[2],h[0],h[1]-hop,104,{t,lx:(n[0]-h[0])/240,ly:(n[1]-h[1])/240,sy:1+hop*.0012,rot:on?Math.sin(d*8)*.12:0})});
+ const paper=(x,y,w,h,s)=>{c.save();c.translate(x,y);c.scale(s,1);A.card(c,-w/2,-h/2,w,h,20,"#fff",.2);c.restore()};
+ if(u<2.3){const e=A.outBack(u/.45);c.save();c.translate(250,500);c.rotate(-.05-fold*.5);c.scale(e*(1-fold*.55),e*(1-fold*.75));if(fold<.9){A.card(c,-170,-90,340,180,22,"#fff",.2);const f=A.clamp(fold*2)*88;if(f>1){c.fillStyle="#c9d5ee";c.beginPath();c.moveTo(170-f,-90);c.lineTo(170,-90+f);c.lineTo(170-f,-90+f);c.fill();c.fillStyle="#dde6f7";c.beginPath();c.moveTo(170-f,90);c.lineTo(170,90-f);c.lineTo(170-f,90-f);c.fill()}const s="Compare our three suppliers.",n=Math.floor(s.length*A.clamp(u/1));c.globalAlpha=1-fold;A.text(c,s.slice(0,Math.min(n,18)),-140,-24,29);A.text(c,s.slice(18,Math.max(18,n)),-140,18,29)}c.restore();if(fold>.6)plane(250,540,-.9,(fold-.6)*2.5*1.15,0)}
+ else if(un<1){const a=Math.atan2(Q[1]-Pp[1],Q[0]-Pp[0]);if(fly<1||un<.5)plane(P[0],P[1]+Math.sin(t*8)*3,a,1.15*(1-A.clamp(un*2)),Math.sin(t*14)*.6);
+  HELP.forEach((h,i)=>{if(fly>h[3]+.05&&fly<1){c.fillStyle=A.AGENTS[h[2]].color;c.beginPath();c.arc(P[0]-Math.cos(a)*(40+i*22),P[1]-Math.sin(a)*(40+i*22)+Math.sin(t*9+i)*4,9,0,7);c.fill()}})}
+ if(un>.4){const e=A.outBack((un-.4)/.6)*(1-A.smooth((u-9.3)/.5));c.save();c.translate(1050,470);c.rotate(.04);c.scale(e,e);A.card(c,-165,-150,330,300,24,"#fff",.24);A.text(c,"Supplier report",-136,-112,25);const g=A.clamp((u-7)/.9);[[1,"#bbd1ff",.62],[2,"#5fe0b4",1],[3,"#ffc24b",.44]].forEach((b,i)=>{c.fillStyle=b[1];A.rr(c,-136,-76+i*52,272*b[2]*A.outBack(g*1.4-i*.15)+.1,36,12);c.fill()});if(g>.7){A.card(c,-136,92,186,40,20,"#101216",0);A.tick(c,-114,112,14,"#5fe0b4");A.text(c,"Second one wins",-94,113,16,{c:"#fff"})}c.restore()}
+ for(const e of extra){e.l-=dt;e.a+=Math.sin(e.l*5+e.s)*dt*1.6;e.x+=Math.cos(e.a)*e.s*dt;e.y+=Math.sin(e.a)*e.s*dt;plane(e.x,e.y,e.a,.5*A.clamp(e.l*2),0)}extra=extra.filter(e=>e.l>0)}
+
+}};
+})();

@@ -495,24 +495,10 @@ a.card {
   animation: spin 0.9s linear infinite;
 }
 
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee var(--speed, 50s) linear infinite;
-}
-
-.marquee-back { animation-direction: reverse; }
-
-.fade-edges {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-}
-
 @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
 @keyframes bob { 50% { transform: translateY(-7px); } }
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 @keyframes pop { from { opacity: 0; transform: scale(0.6); } }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Blocks below the first screen wait, then rise as they come into view (see motion.tsx, which sets the attribute). */
 [data-rise="wait"] { opacity: 0; }
@@ -773,3 +759,48 @@ a.card {
 .stream-flow { animation: stream-flow 1.4s linear infinite; }
 
 @keyframes stream-flow { to { stroke-dashoffset: -22.1; } }
+
+/* One folder whose tabs are switched by clicking. */
+.tab-folder .folder-anchor { top: 0; }
+.tab-folder .folder-tab { position: relative; top: auto; width: auto; flex: 1 1 0; margin: 0; padding: 0; cursor: pointer; }
+.tab-folder .folder-label { transition: box-shadow 0.2s; }
+.tab-folder .folder-tab:hover .folder-peek > span { transform: translateY(45%); }
+.tab-folder .folder-tab[data-top="true"] .folder-peek > span { transform: none; }
+.tab-folder .folder-tab .folder-label::before, .tab-folder .folder-tab .folder-label::after { display: none; }
+.tab-folder .folder-tab[data-top="true"]:not(:first-child) .folder-label::before, .tab-folder .folder-tab[data-top="true"]:not(:last-child) .folder-label::after { display: block; }
+.tab-folder .folder-tab[data-top="true"] { z-index: 1; }
+.tab-folder .folder-body { height: calc(var(--folder-height) - var(--folder-tab)); transition: background 0.3s; }
+.tab-folder .folder-body[data-first="true"] { border-top-left-radius: 0; }
+.tab-folder .folder-body[data-last="true"] { border-top-right-radius: 0; }
+.tab-folder.solo .folder-tab { flex: 0 0 min(46%, 260px); }
+.tab-folder.solo .folder-tab .folder-label::after { display: block; }
+.tab-folder.solo .folder-body { border-top-right-radius: 26px; }
+@media (min-width: 1100px) { .tab-folder.solo .folder-body { border-top-right-radius: 48px; } }
+
+/* ---------- drawn scenes: a canvas of 1280 by 760, cropped by the page ---------- */
+
+.scene {
+  --ratio: var(--phone-ratio);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+}
+
+.scene > canvas {
+  position: absolute;
+  top: var(--phone-top);
+  left: var(--phone-left);
+  width: var(--phone-scale);
+  max-width: none;
+  height: auto;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+@media (min-width: 720px) {
+  .scene { --ratio: var(--wide-ratio); }
+  .scene > canvas { top: var(--wide-top); left: var(--wide-left); width: var(--wide-scale); }
+}
+
+/* The written title steps aside once the scene has started to draw it. */
+.headline:has([data-playing]) h1 { opacity: 0; }

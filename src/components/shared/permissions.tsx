@@ -1,10 +1,11 @@
 "use client";
 
 import { Check, Pause, X, type LucideIcon } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { ServiceIcon, type LogoName } from "@/components/brand-icon";
-import { Character } from "@/components/shared/character";
+import { Scene } from "@/components/scenes/scene";
+import { useSceneLink } from "@/components/scenes/use-playing";
 import { Section } from "@/components/shared/section";
 
 const LEVELS: readonly { name: string; color: string; Icon: LucideIcon }[] = [
@@ -25,13 +26,19 @@ const TOOLS: readonly { logo: LogoName; name: string; start: number; can: readon
 export function Permissions() {
   const [levels, setLevels] = useState<readonly number[]>(TOOLS.map((tool) => tool.start));
   const [budget, setBudget] = useState(40);
+  const balloon = useSceneLink(() => ({ limit: 40 }));
+
+  useEffect(() => {
+    balloon.limit = budget;
+    balloon.setLimit?.(budget);
+  }, [balloon, budget]);
 
   return (
     <Section title="You stay in charge." lead="Change what Support may do. It follows from the very next message.">
       <div className="bento">
         <div className="card span-7 px-[18px] pb-[18px] pt-4 desk:px-[34px] desk:pb-7 desk:pt-[22px]">
           {TOOLS.map((tool, row) => (
-            <div key={tool.name} className="flex flex-col gap-2.5 border-b border-ink/[0.08] py-3.5 last-of-type:border-0 desk:flex-row desk:items-center desk:gap-[18px] desk:py-[17px]">
+            <div key={tool.name} className="flex flex-col gap-2.5 border-b border-ink/[0.08] py-3.5 last-of-type:border-0 desk:flex-1 desk:flex-row desk:items-center desk:gap-[18px] desk:py-[17px]">
               <b className="flex flex-1 items-center gap-2.5 text-[18px]">
                 <ServiceIcon name={tool.logo} className="size-[26px]" />
                 {tool.name}
@@ -63,10 +70,8 @@ export function Permissions() {
             <input type="range" min={10} max={200} step={10} value={budget} onChange={(event) => setBudget(Number(event.target.value))} aria-label="Monthly budget in dollars" className="slider text-[#cfd3dc]" style={{ "--thumb": "#101216" }} />
           </div>
         </div>
-        <div className="card span-5 justify-end px-3.5 pb-3.5 pt-5 desk:px-[26px] desk:pb-[26px] desk:pt-[30px]" style={{ background: "#ff9fc6" }}>
-          <span aria-hidden className="bob mx-auto mb-3.5 block w-[120px] desk:mb-6 desk:w-[176px]">
-            <Character agent={1} />
-          </span>
+        <div className="card span-5 justify-end px-3.5 pb-3.5 pt-5 desk:px-[26px] desk:pb-[26px] desk:pt-[30px]" style={{ background: "#dfeaff" }}>
+          <Scene name="balloon" crop={[70, 165, 860, 560]} link={balloon} className="-mx-3.5 -mt-5 mb-3 desk:-mx-[26px] desk:-mt-[30px] desk:mb-4" />
           <ul aria-live="polite" className="grid gap-2">
             {TOOLS.map((tool, row) => {
               const value = levels[row] ?? 0;

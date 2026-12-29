@@ -1,5 +1,6 @@
 import { FolderStack } from "@/components/folders/folder-stack";
 import { JsonLd } from "@/components/json-ld";
+import { SceneHead, ScrollScene } from "@/components/scenes/scene";
 import { Everywhere } from "@/components/pages/everywhere";
 import { GuideTiles, SmallerIdeas } from "@/components/pages/use-cases";
 import { PriceButton, SelfHostButton } from "@/components/shared/links";
@@ -41,6 +42,9 @@ export default function ProductPage() {
           <GuideTiles />
         </Section>
         <SmallerIdeas />
+        <ScrollScene name="plane" color="#d5e6ff" label="Send it off">
+          <SceneHead title="Send it off. Get on with your day." lead="A request leaves as a paper plane and lands as a finished report." />
+        </ScrollScene>
         <Section title="They get better at your job." lead="Teach them once, then let them work on their own.">
           <div className="bento">
             <SceneCard span="span-7" title="Let them use the web" body="An agent opens a real browser and clicks through for you. Take the wheel at any moment.">

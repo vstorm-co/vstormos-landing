@@ -1,6 +1,7 @@
 import { Plus } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { DotsBackdrop } from "@/components/scenes/fluid-scene";
 import { Character, type AgentIndex } from "@/components/shared/character";
 
 export function SectionHead({ title, lead, as: Heading = "h2" }: { title: ReactNode; lead?: ReactNode; as?: "h1" | "h2" }) {
@@ -27,7 +28,8 @@ export function Section({ id, title, lead, children, className = "" }: { id?: st
 export function PageTop({ title, lead, actions, children }: { title: ReactNode; lead: ReactNode; actions?: ReactNode; children?: ReactNode }) {
   return (
     <section className="relative pt-10 desk:pt-[88px]">
-      <div className="wrap">
+      <DotsBackdrop />
+      <div className="wrap relative">
         <div className="mx-auto mb-9 flex max-w-[1000px] flex-col items-center gap-4 text-center desk:mb-16 desk:gap-6">
           <h1 className="display">{title}</h1>
           <p className="lead text-balance">{lead}</p>

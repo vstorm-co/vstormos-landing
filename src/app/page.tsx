@@ -1,12 +1,14 @@
 import { FolderStack } from "@/components/folders/folder-stack";
+import { PhonesFolder } from "@/components/folders/phones-folder";
+import { PlugFolder } from "@/components/folders/plug-folder";
 import { AgentRecipe } from "@/components/home/agent-recipe";
-import { AroundTheClock } from "@/components/home/around-the-clock";
+import { FinalCrowd } from "@/components/home/final-crowd";
 import { Hero } from "@/components/home/hero";
-import { PlansStrip } from "@/components/home/plans-strip";
 import { Teamwork } from "@/components/home/teamwork";
 import { ToolWall } from "@/components/home/tool-wall";
 import { JsonLd } from "@/components/json-ld";
-import { Closing } from "@/components/shared/closing";
+import { PhoneScroll } from "@/components/scenes/fluid-scene";
+import { ScrollScene } from "@/components/scenes/scene";
 import { Permissions } from "@/components/shared/permissions";
 import { Pricing } from "@/components/shared/pricing";
 import { Proof } from "@/components/shared/proof";
@@ -37,20 +39,21 @@ export default function Home() {
       <JsonLd data={{ "@context": "https://schema.org", ...faqData("", QUESTIONS) }} />
       <SitePage>
         <Hero />
-        <PlansStrip />
+        <PlugFolder />
         <Section title="Ask for it. Watch it get built." lead="Whatever your agents make stays in your workspace, ready for the whole team.">
           <FolderStack />
         </Section>
         <Teamwork />
-        <AroundTheClock />
+        <PhoneScroll name="eye-tall" label="Through the agent’s eye" screens={3.4} wide={<ScrollScene name="eye" color="#171c42" label="Through the agent’s eye" screens={3.4} />} />
         <AgentRecipe />
         <Pricing />
         <Permissions />
         <ToolWall />
         <Proof />
         <RivalTiles />
+        <PhonesFolder />
         <Questions items={QUESTIONS} />
-        <Closing />
+        <FinalCrowd />
       </SitePage>
     </>
   );

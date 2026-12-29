@@ -1,4 +1,4 @@
-import { AgentPit } from "@/components/shared/agent-pit";
+import { Scene } from "@/components/scenes/scene";
 import { linkProps, PayButton } from "@/components/shared/links";
 import { links, vstorm } from "@/content";
 
@@ -37,7 +37,7 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink pt-14 text-white desk:pt-[90px]">
+    <footer className="relative overflow-hidden bg-[linear-gradient(#6a55ff,#3a2bb4)] pt-14 text-white desk:pt-[90px]">
       <div className="wrap grid grid-cols-2 gap-x-5 gap-y-9 tab:grid-cols-3 desk:grid-cols-[1.5fr_1fr_1fr_1fr] desk:gap-10">
         <div className="col-span-full desk:col-span-1">
           <h2 className="mb-6 max-w-[340px] text-[33px] font-semibold leading-[1.04] tracking-[-0.045em] desk:text-[46px]">Drop by. They’re friendly.</h2>
@@ -54,7 +54,7 @@ export function Footer() {
           </nav>
         ))}
       </div>
-      <AgentPit />
+      <Scene name="letters" crop={[0, 215, 1280, 435]} />
     </footer>
   );
 }
